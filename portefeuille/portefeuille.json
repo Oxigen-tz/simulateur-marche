@@ -1,16 +1,49 @@
 {
  "capitalDepart": 100,
  "depart": "2026-11-28",
- "cash": 100,
+ "cash": 99.9875,
  "pic": 100,
- "positions": [],
- "attente": [],
+ "positions": [
+  {
+   "sym": "EURUSD=X",
+   "sens": -1,
+   "qty": 22.84565475646532,
+   "entree": 1.0943,
+   "dateEntree": "2026-11-29T22:19:00.000Z",
+   "stop": 1.10848,
+   "stopInitial": 1.10848,
+   "frais": 0.0125,
+   "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
+   "verif": 1795990768405
+  }
+ ],
+ "attente": [
+  {
+   "action": "ouvrir",
+   "symbole": "GC=F",
+   "sens": "vente",
+   "stop": 3743.64,
+   "risque_pct": 1,
+   "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
+   "recu": "2026-11-29T22:19:28.173Z"
+  }
+ ],
  "historique": [],
  "journal": [
   {
    "t": "2026-11-28T00:31:33.979Z",
    "type": "trader",
    "msg": "Décision du 2026-11-28 : Aucun ordre aujourd'hui. Le portefeuille fictif n'existe pas encore : il démarre avec 100 € et aucune position. La fiche (Donchian 55/20 + filtre SMA50/200, datée du 28/11, valide car VIX à 23,81) et l'analyse du jour (samedi, dernières clôtures du 27/11) ne constatent aucun signal d'entrée sur les 6 actifs, et l'alternative RSI(2) n'en donne aucun non plus. Les shorts sur l'or (entrée le 17/11) et sur l'EUR/USD (entrée vers le 13/11) sont des positions théoriques ouvertes avant le démarrage du portefeuille : la fiche n'autorise pas à les rattraper, il n'y a donc ni stop à déplacer ni position à fermer."
+  },
+  {
+   "t": "2026-11-29T22:19:28.173Z",
+   "type": "trader",
+   "msg": "Décision du 2026-11-29 : Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal."
+  },
+  {
+   "t": "2026-11-29T22:19:28.173Z",
+   "type": "entrée",
+   "msg": "EUR/USD : VENTE à découvert de 22,85 à 1,0943, stop 1,1085 (risque +1 % du capital). Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux."
   }
  ],
  "courbe": [
@@ -20,13 +53,22 @@
   ],
   [
    "2026-11-29",
-   100
+   99.9875
   ]
  ],
- "maj": "2026-11-29T22:12:30.559Z",
- "cours": {},
+ "maj": "2026-11-29T22:19:28.173Z",
+ "cours": {
+  "GC=F": {
+   "prix": 3668.5,
+   "heure": "2026-11-27T19:44:58.000Z"
+  },
+  "EURUSD=X": {
+   "prix": 1.0943,
+   "heure": "2026-11-29T22:19:00.000Z"
+  }
+ },
  "dernierResume": {
-  "date": "2026-11-28",
-  "texte": "Aucun ordre aujourd'hui. Le portefeuille fictif n'existe pas encore : il démarre avec 100 € et aucune position. La fiche (Donchian 55/20 + filtre SMA50/200, datée du 28/11, valide car VIX à 23,81) et l'analyse du jour (samedi, dernières clôtures du 27/11) ne constatent aucun signal d'entrée sur les 6 actifs, et l'alternative RSI(2) n'en donne aucun non plus. Les shorts sur l'or (entrée le 17/11) et sur l'EUR/USD (entrée vers le 13/11) sont des positions théoriques ouvertes avant le démarrage du portefeuille : la fiche n'autorise pas à les rattraper, il n'y a donc ni stop à déplacer ni position à fermer."
+  "date": "2026-11-29",
+  "texte": "Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal."
  }
 }
