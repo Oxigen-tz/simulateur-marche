@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trades en cours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : tableau de bord mobile d'abord — bandeau total, une carte par trade ouvert, ordres en attente, trades clôturés */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#14202b; --muted:#5d6b78; --line:#dde3e9; --soft:#eef2f5;
+  --accent:#1f6fb2; --up:#13844f; --down:#c4362f; --warn:#a86a00; --live:#13844f;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e141a; --panel:#151d25; --ink:#e3e9ef; --muted:#93a1ae; --line:#26323d; --soft:#1b252f;
+  --accent:#5aa9e6; --up:#3ccf8e; --down:#ff6b5e; --warn:#e6a33a; --live:#3ccf8e; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:1.6rem} h2{font-size:1.05rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .up{color:var(--up)} .down{color:var(--down)} .warn{color:var(--warn)}
+a{color:var(--accent)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--live);box-shadow:0 0 0 0 var(--live);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.big{font-family:var(--mono);font-size:1.7rem;font-weight:500;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;border-left:4px solid var(--line)}
+.card.gain{border-left-color:var(--up)} .card.perte{border-left-color:var(--down)}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.asset{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600;border:1px solid currentColor}
+.pnl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pnl .pct{font-family:var(--mono);font-size:2rem;font-weight:500}
+.pnl .eur{font-family:var(--mono);font-size:1rem}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.kv div{display:grid;gap:1px}
+.kv span:first-child{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kv span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--soft);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--warn);border-radius:3px}
+.small{font-size:.8rem}
+.empty{color:var(--muted);padding:8px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{font-size:.8rem;color:var(--muted);max-width:75ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Portefeuille fictif · vrais prix · aucun ordre réel</div>
+      <h1>Trades en cours</h1>
+      <div class="small muted"><a href="./">← Simulateur</a> · <a href="portefeuille.html">Journal complet</a></div>
+    </div>
+    <span class="status"><span class="dot" id="dot"></span><span id="statusTxt">Chargement…</span></span>
+  </header>
+
+  <section class="panel totals" aria-label="Totaux">
+    <div><div class="eyebrow">Valeur du portefeuille</div><div class="big" id="tVal">…</div><div class="mono small" id="tVar"></div></div>
+    <div><div class="eyebrow">Gain ou perte des trades en cours</div><div class="big" id="tPnl">…</div><div class="mono small" id="tPnlPct"></div></div>
+    <div><div class="eyebrow">Montant misé en ce moment</div><div class="big" id="tMise">…</div><div class="small muted" id="tMiseSub"></div></div>
+  </section>
+
+  <section aria-labelledby="hOpen">
+    <h2 id="hOpen" style="margin-bottom:10px">Positions ouvertes</h2>
+    <div class="cards" id="cards"><div class="empty">Chargement…</div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hWait">
+    <h2 id="hWait">Ordres en attente</h2>
+    <div id="wait" class="small" style="margin-top:6px"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hDone">
+    <h2 id="hDone">Trades clôturés</h2>
+    <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Marché</th><th>Sens</th><th class="num">Misé</th><th>Entrée</th><th>Sortie</th><th class="num">Résultat</th><th>Motif</th></tr></thead><tbody id="done"></tbody></table></div>
+  </section>
+
+  <p class="note">
+    <b>Comment lire les chiffres.</b> « Misé » = montant engagé à l'entrée (quantité × prix d'entrée). Le pourcentage est le gain ou la perte de ce montant, frais d'entrée déduits.
+    Le courtier fictif tourne sur GitHub toutes les 5 à 15 minutes environ : c'est lui qui exécute les ordres et déclenche les stops.
+    Entre deux passages, la page estime le prix <b>en direct</b> (actualisé toutes les 5 secondes) à partir de Binance : PAXG pour l'or, EUR/USDT pour l'EUR/USD, BTC et ETH. Pour les indices boursiers, il n'existe pas de source en direct gratuite : leur prix est celui du dernier passage du courtier.
+    Les prix sont comptés en € sans conversion de devise (simplification). Argent fictif. Ceci n'est pas un conseil financier.
+  </p>
+</div>
+
+<script>
+const NOMS={'^GSPC':'S&P 500','^FCHI':'CAC 40','^IXIC':'Nasdaq','^NDX':'Nasdaq-100','^GDAXI':'DAX','^STOXX50E':'Euro Stoxx 50','BTC-USD':'Bitcoin','ETH-USD':'Ethereum','GC=F':'Or','CL=F':'Pétrole WTI','EURUSD=X':'EUR/USD'};
+const LIVE={'GC=F':'PAXGUSDT','EURUSD=X':'EURUSDT','BTC-USD':'BTCUSDT','ETH-USD':'ETHUSDT'}; // proxys en direct (Binance, CORS ouvert)
+const API='https://data-api.binance.vision/api/v3/';
+const $=id=>document.getElementById(id);
+const eur=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct=v=>(v>=0?'+':'')+(v*100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
+const num=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(v)<10?5:2});
+const cls=v=>v>0?'up':v<0?'down':'';
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'à l’instant':m<60?`il y a ${m} min`:`il y a ${Math.floor(m/60)} h ${m%60} min`};
+const dateFr=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+
+let P=null, ref={}, live={}, liveOk=false;
+
+async function loadPortfolio(){
+  try{const r=await fetch('portefeuille.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;P=await r.json()}catch(e){if(!P){$('statusTxt').textContent='Portefeuille indisponible, nouvel essai dans 30 s';}return}
+  await loadRefs();render();
+}
+// Prix Binance au moment où le courtier a relevé son prix : sert de base pour l'estimation en direct.
+async function loadRefs(){
+  for(const s of Object.keys(LIVE)){
+    const c=(P.cours||{})[s];if(!c||!c.heure)continue;
+    const key=s+c.heure;if(ref[s]&&ref[s].key===key)continue;
+    try{const t=new Date(c.heure).getTime();const r=await fetch(`${API}klines?symbol=${LIVE[s]}&interval=1m&startTime=${t-60000}&limit=1`);const k=await r.json();
+      if(Array.isArray(k)&&k.length)ref[s]={key,base:+k[0][4]};}catch(e){}
+  }
+}
+async function loadLive(){
+  const syms=[...new Set(Object.values(LIVE))];
+  try{const r=await fetch(`${API}ticker/price?symbols=${encodeURIComponent(JSON.stringify(syms))}`);if(!r.ok)throw 0;const d=await r.json();
+    for(const x of d)live[x.symbol]=+x.price;liveOk=true}catch(e){liveOk=false}
+  if(P)render();
+}
+// Prix du moment : prix du courtier, ajusté du mouvement Binance depuis son relevé.
+function prixActuel(sym){
+  const c=(P.cours||{})[sym];const base=c?c.prix:null;
+  const L=LIVE[sym];
+  if(base!=null&&L&&live[L]&&ref[sym]&&ref[sym].key===sym+c.heure)return{prix:base*live[L]/ref[sym].base,direct:true};
+  return{prix:base,direct:false,heure:c&&c.heure};
+}
+
+function render(){
+  const pos=P.positions.map(p=>{const a=prixActuel(p.sym),pr=a.prix??p.entree,mise=p.qty*p.entree,pl=p.sens*p.qty*(pr-p.entree)-p.frais;
+    const distStop=Math.abs(pr-p.stop)/pr,distInit=Math.abs(p.entree-p.stopInitial)/p.entree;return{...p,pr,mise,pl,plPct:pl/mise,direct:a.direct,heure:a.heure,distStop,distInit}});
+  const pnl=pos.reduce((s,p)=>s+p.pl,0),mise=pos.reduce((s,p)=>s+p.mise,0);
+  const V=P.cash+pos.reduce((s,p)=>s+p.sens*p.qty*(p.pr-p.entree),0),varT=V/P.capitalDepart-1;
+  $('tVal').textContent=eur(V);$('tVar').textContent=pct(varT)+' depuis le '+P.depart;$('tVar').className='mono small '+cls(varT);
+  $('tPnl').textContent=(pnl>=0?'+':'')+eur(pnl);$('tPnl').className='big '+cls(pnl);
+  $('tPnlPct').textContent=mise?pct(pnl/mise)+' du montant misé':'';$('tPnlPct').className='mono small '+cls(pnl);
+  $('tMise').textContent=eur(mise);$('tMiseSub').textContent=pos.length?`${pos.length} position${pos.length>1?'s':''} · ${Math.round(mise/V*100)} % du portefeuille · sans levier`:'Aucune position';
+
+  const box=$('cards');box.replaceChildren();
+  if(!pos.length){const d=document.createElement('div');d.className='empty';d.textContent='Aucun trade ouvert pour l’instant. Les ordres en attente sont listés plus bas.';box.append(d)}
+  for(const p of pos){
+    const c=document.createElement('article');c.className='card '+(p.pl>=0?'gain':'perte');
+    const h=document.createElement('div');h.className='card-head';
+    const n=document.createElement('div');n.className='asset';n.textContent=NOMS[p.sym]||p.sym;
+    const s=document.createElement('span');s.className='pill '+(p.sens>0?'up':'down');s.textContent=p.sens>0?'Achat':'Vente à découvert';
+    h.append(n,s);
+    const pl=document.createElement('div');pl.className='pnl';
+    const a=document.createElement('span');a.className='pct '+cls(p.pl);a.textContent=pct(p.plPct);
+    const b=document.createElement('span');b.className='eur '+cls(p.pl);b.textContent=(p.pl>=0?'+':'')+eur(p.pl);
+    pl.append(a,b);
+    const kv=document.createElement('div');kv.className='kv';
+    const add=(k,v,x)=>{const d=document.createElement('div');const s1=document.createElement('span');s1.textContent=k;const s2=document.createElement('span');s2.textContent=v;if(x)s2.className=x;d.append(s1,s2);kv.append(d)};
+    add('Misé',eur(p.mise));add('Prix d’entrée',num(p.entree));
+    add(p.direct?'Prix en direct':'Prix (courtier)',num(p.pr));add('Stop',num(p.stop));
+    add('Ouvert le',dateFr(p.dateEntree));add('Distance au stop',(p.distStop*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' %',p.distStop<0.005?'warn':'');
+    const bar=document.createElement('div');bar.className='bar';bar.title='Marge restante avant le stop, par rapport au stop initial';
+    const i=document.createElement('i');i.style.width=Math.max(2,Math.min(100,p.distStop/(p.distInit||p.distStop)*100))+'%';bar.append(i);
+    const foot=document.createElement('div');foot.className='small muted';
+    foot.textContent=(p.direct?'Estimation en direct · ':'Prix du courtier, '+(p.heure?ago(p.heure):'')+' · ')+(p.raison||'');
+    c.append(h,pl,kv,bar,foot);box.append(c);
+  }
+
+  const w=$('wait');w.replaceChildren();
+  if(!P.attente.length)w.textContent='Aucun.';
+  for(const o of P.attente){const d=document.createElement('div');d.style.padding='4px 0';
+    d.textContent=`${NOMS[o.symbole]||o.symbole} : ${o.action}${o.sens?' '+o.sens:''}${o.stop?', stop '+num(+o.stop):''} — reçu ${ago(o.recu)}, exécuté dès l’ouverture du marché.`;w.append(d)}
+
+  const tb=$('done');tb.replaceChildren();
+  if(!P.historique.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='Aucun trade clôturé pour l’instant.';tr.append(td);tb.append(tr)}
+  for(const h of P.historique.slice().reverse()){const tr=document.createElement('tr');const m=h.qty*h.entree;
+    [[h.nom||NOMS[h.sym],''],[h.sens>0?'Achat':'Vente',h.sens>0?'up':'down'],[eur(m),'num'],[num(h.entree)+' · '+h.dateEntree.slice(0,10),''],[num(h.sortie)+' · '+h.dateSortie.slice(0,10),''],[(h.resultat>=0?'+':'')+eur(h.resultat)+' ('+pct(h.resultat/m)+')','num '+cls(h.resultat)],[h.motif,'muted']]
+      .forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;td.className=c;tr.append(td)});tb.append(tr)}
+
+  const anyLive=pos.some(p=>p.direct);
+  $('dot').className='dot'+(anyLive&&liveOk?' on':'');
+  $('statusTxt').textContent=(anyLive&&liveOk?'En direct · ':'')+'courtier passé '+(P.maj?ago(P.maj):'?');
+}
+
+loadPortfolio();loadLive();
+setInterval(loadLive,5000);
+setInterval(loadPortfolio,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadPortfolio();loadLive()}});
+</script>
+</body>
+</html>
