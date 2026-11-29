@@ -22,19 +22,19 @@ window.AGENT_CONTENT = {
     why: "à préférer si les indices continuent d'alterner chutes et rebonds sans direction. Achat si RSI(2) < 10 au-dessus de la MM 200, revente au-dessus de la MM 5 ou après 10 séances ; vente à découvert à demi-taille si RSI(2) > 95 sous la MM 200. Niveau de preuve plus faible (sources de praticiens)."
   },
   analysis: {
-    date: '28/11/2026',
-    intro: "Aucun nouveau signal ni aucune sortie aujourd'hui (samedi : seul le bitcoin a coté, les données des autres actifs sont identiques à la clôture du 27/11). Les deux ventes à découvert ouvertes plus tôt en novembre, sur l'or et l'EUR/USD, restent en cours. Les autres actifs n'ont aucun signal, ni avec la stratégie principale ni avec l'alternative RSI(2).",
+    date: '29/11/2026',
+    intro: "Dimanche : aucune nouvelle séance, seul le bitcoin a coté, les autres prix sont ceux du 27/11. Le trader ouvre deux ventes à découvert par rattrapage (or, stop 3 743,64 ; EUR/USD, stop 1,10848), exécutées par le courtier à l'ouverture de lundi sous réserve du filtre de gap ; aucun autre ordre.",
     rows: [
-      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Prix ≈ 0,7 % sous la MM 200 (≈ 7 349), MM 50 au-dessus (≈ 7 576) : signaux contradictoires, on ne trade pas. RSI(2) ≈ 78 : pas de vente RSI(2).' },
-      { asset: 'CAC 40', price: '8 156,09', signal: 'Conditions partielles', cls: 'warn', detail: "2 conditions sur 3 pour vendre (MM 50 ≈ 8 016 sous la MM 200 ≈ 8 199). Il manque une clôture sous 7 679 (plus bas 55 j)." },
-      { asset: 'Or', price: '3 668,50', signal: 'Vente en cours', cls: 'down', detail: "Entrée le 17/11 vers 3 860. Stop suiveur à 3 770 (≈ 2,8 % au-dessus du cours), gain latent ≈ +191 points." },
-      { asset: 'EUR/USD', price: '1,0939', signal: 'Vente en cours', cls: 'down', detail: 'Entrée vers 1,105 mi-novembre. Stop suiveur vers 1,1107, inchangé.' },
-      { asset: 'Bitcoin', price: '59 894', signal: 'Pas de position', cls: 'muted', detail: 'MM 50 (≈ 73 800) toujours au-dessus de la MM 200 (≈ 71 700), écart qui continue de fondre. Un short exigerait le croisement et une clôture sous 55 150.' },
-      { asset: 'Pétrole WTI', price: '83,08', signal: 'Pas de position', cls: 'muted', detail: 'Prix sous la MM 200 (≈ 88,3) mais MM 50 au-dessus (≈ 92,5) : signaux contradictoires.' },
-      { asset: 'DAX (RSI 2)', price: '25 441,24', signal: 'Aucun', cls: 'muted', detail: 'Au-dessus de la MM 200 (≈ 25 000), RSI(2) ≈ 77 : pas de survente.' },
-      { asset: 'Nasdaq-100 (RSI 2)', price: '26 726,39', signal: 'Aucun', cls: 'muted', detail: 'Sous la MM 200 (≈ 28 150), RSI(2) ≈ 72 : il faudrait > 95 pour vendre.' },
+      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Prix sous la MM 200 mais MM 50 au-dessus : signaux contradictoires. RSI(2) ≈ 79 : pas de vente RSI(2).' },
+      { asset: 'CAC 40', price: '8 156,09', signal: 'Conditions partielles', cls: 'warn', detail: 'Alignement baissier mais la clôture reste au-dessus du plus bas 20 j (7 928) : pas de cassure. RSI(2) ≈ 84.' },
+      { asset: 'Or', price: '3 668,50', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Vente théorique du 17/11 vers 3 859,5, stop suiveur 3 743,64 (très proche, 0,69 ATR). Taille plafonnée à 25 % du capital, risque réel ≈ 0,5 %.' },
+      { asset: 'EUR/USD', price: '1,0942', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Vente théorique du 17/09 vers 1,1475, stop suiveur 1,10848 (2,14 ATR). Risque réel ≈ 0,3 % ; barre du dimanche à reconfirmer lundi.' },
+      { asset: 'Bitcoin', price: '59 263', signal: 'Pas de position', cls: 'muted', detail: 'MM 50 au-dessus de la MM 200 : pas d\'alignement vendeur, pas de cassure basse.' },
+      { asset: 'Pétrole WTI', price: '83,08', signal: 'Pas de position', cls: 'muted', detail: 'Structure contradictoire, aucun signal.' },
+      { asset: 'DAX (RSI 2)', price: '—', signal: 'Aucun', cls: 'muted', detail: 'Au-dessus de la MM 200, RSI(2) ≈ 78 : pas de survente.' },
+      { asset: 'Nasdaq-100 (RSI 2)', price: '26 726,39', signal: 'Aucun', cls: 'muted', detail: 'RSI(2) ≈ 73 : il faudrait > 95 pour vendre.' },
     ],
-    watch: "À surveiller : écart d'ouverture possible lundi 30/11, surtout sur le CAC 40, car aucune source ne confirme encore la décision de S&P sur la note de la France. Emploi US le 4/12, Fed le 9/12, BCE le 17/12. Les stops de l'or (3 770) et de l'EUR/USD (1,1107) seraient exécutés au prix d'ouverture en cas de gap au-delà. Limites : indicateurs de l'analyste repris de la veille faute de nouvelle clôture et en partie estimés (le simulateur, lui, les recalcule sur tout l'historique), bitcoin du 28/11 provisoire (barre en cours), divergence entre bougie (1,0972) et dernier cours (1,0939) sur l'EUR/USD."
+    watch: "À surveiller : écart d'ouverture lundi 30/11 (filtre de gap sur les rattrapages), puis emploi US le 4/12, Fed le 9/12, BCE le 17/12. Le stop de l'or est très serré : sortie rapide possible."
   }
 };
 

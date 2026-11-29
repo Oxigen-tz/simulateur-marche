@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-29",
+  "resume": "Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal.",
+  "ordres": [
+    { "action": "ouvrir", "symbole": "GC=F", "sens": "vente", "stop": 3743.64, "risque_pct": 1, "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux." },
+    { "action": "ouvrir", "symbole": "EURUSD=X", "sens": "vente", "stop": 1.10848, "risque_pct": 1, "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux." }
+  ]
+}
