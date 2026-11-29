@@ -59,6 +59,11 @@ th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06e
 td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .note{font-size:.8rem;color:var(--muted);max-width:75ch}
+.mkts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mkt{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:2px;min-width:0}
+.mkt-name{font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.mkt-price{font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.mkt-chg{font-family:var(--mono);font-size:.75rem}
 </style>
 </head>
 <body>
@@ -76,6 +81,11 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
     <div><div class="eyebrow">Valeur du portefeuille</div><div class="big" id="tVal">…</div><div class="mono small" id="tVar"></div></div>
     <div><div class="eyebrow">Gain ou perte des trades en cours</div><div class="big" id="tPnl">…</div><div class="mono small" id="tPnlPct"></div></div>
     <div><div class="eyebrow">Montant misé en ce moment</div><div class="big" id="tMise">…</div><div class="small muted" id="tMiseSub"></div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hMkt">
+    <h2 id="hMkt">Marchés</h2>
+    <div class="mkts" id="markets" style="margin-top:10px"></div>
   </section>
 
   <section aria-labelledby="hOpen">
@@ -96,7 +106,10 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
   <p class="note">
     <b>Comment lire les chiffres.</b> « Misé » = montant engagé à l'entrée (quantité × prix d'entrée). Le pourcentage est le gain ou la perte de ce montant, frais d'entrée déduits.
     Le courtier fictif tourne sur GitHub toutes les 5 à 15 minutes environ : c'est lui qui exécute les ordres et déclenche les stops.
-    Entre deux passages, la page estime le prix <b>en direct</b> (actualisé toutes les 5 secondes) à partir de Binance : PAXG pour l'or, EUR/USDT pour l'EUR/USD, BTC et ETH. Pour les indices boursiers, il n'existe pas de source en direct gratuite : leur prix est celui du dernier passage du courtier.
+    Entre deux passages, la page affiche le prix <b>en direct</b> :
+    pour les <b>indices et le pétrole</b>, les vrais cours Yahoo (la même source que le courtier), relus toutes les 20 secondes environ via un relais public gratuit (allorigins.win) ; Yahoo peut avoir jusqu'à 15 minutes de retard selon la bourse, et quand le relais ne répond pas, la page garde le dernier prix du courtier (« pas à jour ») ;
+    pour l'<b>or, l'EUR/USD, le bitcoin et l'ether</b>, une estimation toutes les 5 secondes à partir de Binance (PAXG pour l'or, EUR/USDT pour l'EUR/USD).
+    La pastille verte d'un marché indique un prix récent ; « marché fermé » indique qu'il n'y a pas de cotation en ce moment.
     Les prix sont comptés en € sans conversion de devise (simplification). Argent fictif. Ceci n'est pas un conseil financier.
   </p>
 </div>
@@ -113,7 +126,25 @@ const cls=v=>v>0?'up':v<0?'down':'';
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'à l’instant':m<60?`il y a ${m} min`:`il y a ${Math.floor(m/60)} h ${m%60} min`};
 const dateFr=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
-let P=null, ref={}, live={}, liveOk=false;
+let P=null, ref={}, live={}, live24={}, liveOk=false, YQ={};
+// Indices et pétrole : vrais prix Yahoo (même source que le courtier) via un relais qui ajoute l'autorisation CORS.
+// Relais public gratuit, parfois lent ou indisponible : la page retombe alors sur le dernier prix du courtier.
+const YSYMS=['^GSPC','^IXIC','^NDX','^FCHI','^GDAXI','^STOXX50E','CL=F'];
+const RELAIS=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+async function getJSON(url,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+let yBusy=false;
+async function loadYahoo(){
+  if(yBusy||document.hidden)return;yBusy=true;
+  const prio=P?[...new Set([...P.positions.map(p=>p.sym),...P.attente.map(a=>a.symbole)])].filter(s=>YSYMS.includes(s)):[];
+  for(const s of [...prio,...YSYMS.filter(x=>!prio.includes(x))]){
+    const u=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1d&interval=1m`;
+    for(const R of RELAIS){try{const j=await getJSON(R(u),12000);const m=j.chart.result[0].meta;
+      YQ[s]={prix:m.regularMarketPrice,prev:m.chartPreviousClose??m.previousClose,t:(m.regularMarketTime||0)*1000,recu:Date.now()};break}catch(e){}}
+    if(P)render();
+  }
+  yBusy=false;
+}
+const yFrais=s=>YQ[s]&&Date.now()-YQ[s].recu<3*60000;
 
 async function loadPortfolio(){
   try{const r=await fetch('portefeuille.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;P=await r.json()}catch(e){if(!P){$('statusTxt').textContent='Portefeuille indisponible, nouvel essai dans 30 s';}return}
@@ -130,21 +161,39 @@ async function loadRefs(){
 }
 async function loadLive(){
   const syms=[...new Set(Object.values(LIVE))];
-  try{const r=await fetch(`${API}ticker/price?symbols=${encodeURIComponent(JSON.stringify(syms))}`);if(!r.ok)throw 0;const d=await r.json();
-    for(const x of d)live[x.symbol]=+x.price;liveOk=true}catch(e){liveOk=false}
+  try{const r=await fetch(`${API}ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(syms))}`);if(!r.ok)throw 0;const d=await r.json();
+    for(const x of d){live[x.symbol]=+x.lastPrice;live24[x.symbol]=+x.priceChangePercent/100}liveOk=true}catch(e){liveOk=false}
   if(P)render();
 }
 // Prix du moment : prix du courtier, ajusté du mouvement Binance depuis son relevé.
 function prixActuel(sym){
   const c=(P.cours||{})[sym];const base=c?c.prix:null;
+  if(yFrais(sym))return{prix:YQ[sym].prix,direct:true,src:'Yahoo'};
   const L=LIVE[sym];
-  if(base!=null&&L&&live[L]&&ref[sym]&&ref[sym].key===sym+c.heure)return{prix:base*live[L]/ref[sym].base,direct:true};
+  if(base!=null&&L&&live[L]&&ref[sym]&&ref[sym].key===sym+c.heure)return{prix:base*live[L]/ref[sym].base,direct:true,src:'Binance'};
   return{prix:base,direct:false,heure:c&&c.heure};
+}
+// Bandeau des marchés : tous les marchés suivis, avec la variation du jour.
+const ORDRE=['^GSPC','^NDX','^IXIC','^FCHI','^GDAXI','^STOXX50E','GC=F','CL=F','EURUSD=X','BTC-USD','ETH-USD'];
+function renderMarkets(){
+  const box=$('markets');box.replaceChildren();
+  for(const s of ORDRE){
+    let prix=null,chg=null,src='',etat='off';
+    if(YQ[s]){prix=YQ[s].prix;chg=YQ[s].prev?YQ[s].prix/YQ[s].prev-1:null;src='Yahoo';etat=yFrais(s)?(Date.now()-YQ[s].t<20*60000?'on':'ferme'):'vieux'}
+    else if(LIVE[s]&&live[LIVE[s]]){const est=prixActuel(s);prix=est.direct?est.prix:live[LIVE[s]];chg=live24[LIVE[s]];src=s==='GC=F'&&!est.direct?'Binance (PAXG)':'Binance';etat=liveOk?'on':'vieux'}
+    else if(P&&P.cours[s]){prix=P.cours[s].prix;src='courtier';etat='vieux'}
+    const t=document.createElement('div');t.className='mkt';
+    const n=document.createElement('div');n.className='mkt-name';const d=document.createElement('span');d.className='dot'+(etat==='on'?' on':'');n.append(d,document.createTextNode(' '+NOMS[s]));
+    const p=document.createElement('div');p.className='mkt-price';p.textContent=prix!=null?num(prix):'…';
+    const c=document.createElement('div');c.className='mkt-chg '+(chg!=null?cls(chg):'muted');
+    c.textContent=(chg!=null?pct(chg)+(src.startsWith('Binance')?' (24 h)':' (jour)'):'')+(etat==='ferme'?' · marché fermé':etat==='vieux'?' · pas à jour':'');
+    t.title='Source : '+(src||'en attente');t.append(n,p,c);box.append(t);
+  }
 }
 
 function render(){
   const pos=P.positions.map(p=>{const a=prixActuel(p.sym),pr=a.prix??p.entree,mise=p.qty*p.entree,pl=p.sens*p.qty*(pr-p.entree)-p.frais;
-    const distStop=Math.abs(pr-p.stop)/pr,distInit=Math.abs(p.entree-p.stopInitial)/p.entree;return{...p,pr,mise,pl,plPct:pl/mise,direct:a.direct,heure:a.heure,distStop,distInit}});
+    const distStop=Math.abs(pr-p.stop)/pr,distInit=Math.abs(p.entree-p.stopInitial)/p.entree;return{...p,pr,mise,pl,plPct:pl/mise,direct:a.direct,src:a.src,heure:a.heure,distStop,distInit}});
   const pnl=pos.reduce((s,p)=>s+p.pl,0),mise=pos.reduce((s,p)=>s+p.mise,0);
   const V=P.cash+pos.reduce((s,p)=>s+p.sens*p.qty*(p.pr-p.entree),0),varT=V/P.capitalDepart-1;
   $('tVal').textContent=eur(V);$('tVar').textContent=pct(varT)+' depuis le '+P.depart;$('tVar').className='mono small '+cls(varT);
@@ -172,7 +221,7 @@ function render(){
     const bar=document.createElement('div');bar.className='bar';bar.title='Marge restante avant le stop, par rapport au stop initial';
     const i=document.createElement('i');i.style.width=Math.max(2,Math.min(100,p.distStop/(p.distInit||p.distStop)*100))+'%';bar.append(i);
     const foot=document.createElement('div');foot.className='small muted';
-    foot.textContent=(p.direct?'Estimation en direct · ':'Prix du courtier, '+(p.heure?ago(p.heure):'')+' · ')+(p.raison||'');
+    foot.textContent=(p.direct?(p.src==='Yahoo'?'Prix en direct (Yahoo) · ':'Estimation en direct (Binance) · '):'Prix du courtier, '+(p.heure?ago(p.heure):'')+' · ')+(p.raison||'');
     c.append(h,pl,kv,bar,foot);box.append(c);
   }
 
@@ -187,15 +236,17 @@ function render(){
     [[h.nom||NOMS[h.sym],''],[h.sens>0?'Achat':'Vente',h.sens>0?'up':'down'],[eur(m),'num'],[num(h.entree)+' · '+h.dateEntree.slice(0,10),''],[num(h.sortie)+' · '+h.dateSortie.slice(0,10),''],[(h.resultat>=0?'+':'')+eur(h.resultat)+' ('+pct(h.resultat/m)+')','num '+cls(h.resultat)],[h.motif,'muted']]
       .forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;td.className=c;tr.append(td)});tb.append(tr)}
 
-  const anyLive=pos.some(p=>p.direct);
-  $('dot').className='dot'+(anyLive&&liveOk?' on':'');
-  $('statusTxt').textContent=(anyLive&&liveOk?'En direct · ':'')+'courtier passé '+(P.maj?ago(P.maj):'?');
+  const anyLive=pos.some(p=>p.direct)||liveOk||YSYMS.some(yFrais);
+  $('dot').className='dot'+(anyLive?' on':'');
+  $('statusTxt').textContent=(anyLive?'En direct · ':'')+'courtier passé '+(P.maj?ago(P.maj):'?');
+  renderMarkets();
 }
 
-loadPortfolio();loadLive();
+loadPortfolio().then(loadYahoo);loadLive();
 setInterval(loadLive,5000);
 setInterval(loadPortfolio,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadPortfolio();loadLive()}});
+setInterval(loadYahoo,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadPortfolio();loadLive();loadYahoo()}});
 </script>
 </body>
 </html>
