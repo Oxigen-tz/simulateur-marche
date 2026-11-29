@@ -1,12 +1,12 @@
-# Portefeuille fictif — 99,99 € (-0,01 %)
-Mis à jour le 2026-11-29 22:35 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 100,00 € (-0 %)
+Mis à jour le 2026-11-29 22:48 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
 **Dernière décision du trader (2026-11-29)** : Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal.
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,0942 | 1,1085 | -0,01 € |
+| EUR/USD | Vente | 22,85 | 1,0943 | 1,0939 | 1,1085 | -0,00 € |
 
 ## Ordres en attente (marché fermé)
 - Or : ouvrir vente, stop 3743.64 (reçu le 2026-11-29 22:19 UTC)
