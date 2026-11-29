@@ -143,16 +143,17 @@ th.num{text-align:right}
 
   <section class="panel" id="livePanel" aria-labelledby="liveTitle" hidden>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
-      <div><div class="eyebrow">Suivi fictif automatique · mis à jour toutes les heures</div><h2 id="liveTitle">…</h2></div>
+      <div><div class="eyebrow">Portefeuille fictif · décisions de l'agent trading-trader · stops vérifiés en continu</div><h2 id="liveTitle">…</h2></div>
       <span class="chip">Mis à jour <b class="mono" id="liveMaj">…</b></span>
     </div>
     <div class="live-grid">
-      <div><div class="eyebrow">Valeur de la mise</div><div class="big" id="liveVal">…</div><div class="mono" id="liveVar"></div></div>
-      <div><div class="eyebrow">Position</div><div id="livePos" style="margin-top:6px"></div><div class="muted mono" id="liveStop" style="font-size:.82rem;margin-top:4px"></div></div>
-      <div><div class="eyebrow">Ordre prévu</div><div id="liveOrder" style="margin-top:6px"></div></div>
-      <div><div class="eyebrow">Acheter et garder</div><div class="mono" id="liveBh" style="margin-top:6px"></div><div class="muted" id="liveTrades" style="font-size:.82rem;margin-top:4px"></div></div>
+      <div><div class="eyebrow">Valeur du portefeuille</div><div class="big" id="liveVal">…</div><div class="mono" id="liveVar"></div></div>
+      <div><div class="eyebrow">Trades clôturés</div><div class="big" id="liveTrades">…</div><div class="muted" id="liveWin" style="font-size:.82rem"></div></div>
+      <div><div class="eyebrow">Ordres en attente</div><div id="liveOrder" style="margin-top:6px;font-size:.88rem"></div></div>
     </div>
-    <p class="note" id="liveNote" style="margin-top:10px"></p>
+    <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Position ouverte</th><th>Sens</th><th class="num">Entrée</th><th class="num">Prix actuel</th><th class="num">Stop</th><th class="num">Résultat</th></tr></thead><tbody id="livePos"></tbody></table></div>
+    <p class="note" style="margin-top:10px"><b>Dernière décision du trader</b> <span id="liveDecDate" class="mono muted"></span><br><span id="liveDec"></span></p>
+    <p class="note" id="liveNote"><a href="portefeuille.html">Voir le détail complet du portefeuille et le journal</a> · Argent fictif, aucun ordre réel.</p>
   </section>
 
   <section class="panel" aria-labelledby="rankTitle">
@@ -390,16 +391,22 @@ async function init(){AGENT=window.AGENT_CONTENT;fillAgent();STRATS=[...A_STRATS
   $('play').onclick=play;$('step').onclick=()=>{stop();if(sim.step())render()};$('toEnd').onclick=toEnd;$('reset').onclick=reset;
   $('mBuy').onclick=()=>{sim.order(1);render()};$('mShort').onclick=()=>{sim.order(-1);render()};$('mClose').onclick=()=>{sim.order(0);render()};
   autoPick();play();loadLive()}
-async function loadLive(){let L;try{const r=await fetch('suivi-fictif.json',{cache:'no-store'});if(!r.ok)return;L=await r.json()}catch(e){return}
+const NOMS={'^GSPC':'S&P 500','^FCHI':'CAC 40','^IXIC':'Nasdaq','^NDX':'Nasdaq-100','^GDAXI':'DAX','^STOXX50E':'Euro Stoxx 50','BTC-USD':'Bitcoin','ETH-USD':'Ethereum','GC=F':'Or','CL=F':'Pétrole WTI','EURUSD=X':'EUR/USD'};
+async function loadLive(){let P;try{const r=await fetch('portefeuille.json',{cache:'no-store'});if(!r.ok)return;P=await r.json()}catch(e){return}
   const m=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-  $('liveTitle').textContent=`${L.nom} · ${m(L.config.mise)} fictifs depuis le ${L.config.depart}`;
-  $('liveMaj').textContent=(L.majUtc||'').replace('T',' ').slice(0,16)+' UTC';
-  $('liveVal').textContent=m(L.valeur);const v=L.valeur/L.config.mise-1;$('liveVar').textContent=fmtP(v);$('liveVar').className='mono '+(v>=0?'up':'down');
-  const pill=document.createElement('span');pill.className='pos-pill '+(L.position>0?'up':L.position<0?'down':'muted');pill.textContent=L.position>0?'Acheteur':L.position<0?'Vendeur':'Hors marché';$('livePos').replaceChildren(pill);
-  $('liveStop').textContent=L.position&&L.stop?'Stop à '+L.stop.toFixed(2):'';
-  $('liveOrder').textContent=L.ordrePrevu==='aucun'?'Aucun':L.ordrePrevu;
-  $('liveBh').textContent=m(L.bh);$('liveTrades').textContent=L.trades.length+' trade(s) clôturé(s)';
-  $('liveNote').textContent=`Décisions prises sur la dernière séance terminée (${L.date}). Les prix du jour en cours sont provisoires et ne déclenchent rien. Argent fictif, aucun ordre réel.`;
+  const num=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(v)<10?4:2});
+  const prixDe=p=>(P.cours[p.sym]||{}).prix??p.entree;
+  const V=P.cash+P.positions.reduce((s,p)=>s+p.sens*p.qty*(prixDe(p)-p.entree),0);
+  $('liveTitle').textContent=`${m(P.capitalDepart)} fictifs depuis le ${P.depart}`;
+  $('liveMaj').textContent=(P.maj||'').replace('T',' ').slice(0,16)+' UTC';
+  $('liveVal').textContent=m(V);const v=V/P.capitalDepart-1;$('liveVar').textContent=fmtP(v);$('liveVar').className='mono '+(v>=0?'up':'down');
+  const H=P.historique;$('liveTrades').textContent=H.length;$('liveWin').textContent=H.length?Math.round(H.filter(h=>h.resultat>0).length/H.length*100)+' % gagnants':'';
+  $('liveOrder').textContent=P.attente.length?P.attente.map(a=>`${NOMS[a.symbole]||a.symbole} : ${a.action}${a.sens?' '+a.sens:''}${a.stop?' (stop '+a.stop+')':''}`).join(' · ')+' — exécuté à l’ouverture du marché':'Aucun';
+  const tb=$('livePos');tb.replaceChildren();
+  if(!P.positions.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Aucune position ouverte pour l’instant.';tr.append(td);tb.append(tr)}
+  for(const p of P.positions){const pr=prixDe(p),pl=p.sens*p.qty*(pr-p.entree)-p.frais;const tr=document.createElement('tr');
+    [[NOMS[p.sym]||p.sym,''],[p.sens>0?'Achat':'Vente',p.sens>0?'up':'down'],[num(p.entree),'num'],[num(pr),'num'],[num(p.stop),'num'],[m(pl),'num '+(pl>=0?'up':'down')]].forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;td.className=c;tr.append(td)});tb.append(tr)}
+  if(P.dernierResume){$('liveDecDate').textContent='('+P.dernierResume.date+')';$('liveDec').textContent=P.dernierResume.texte}
   $('livePanel').hidden=false}
 </script>
 <script src="agent-content.js"></script>

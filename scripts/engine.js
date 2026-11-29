@@ -82,7 +82,7 @@ const AGENT_CONTENT = {
   fees: { '^GSPC': 0.05, '^FCHI': 0.05, '^GDAXI': 0.05, '^NDX': 0.05, '^IXIC': 0.05, '^STOXX50E': 0.05, 'EURUSD=X': 0.05, 'GC=F': 0.08, 'CL=F': 0.08, 'BTC-USD': 0.15, 'ETH-USD': 0.15 },
   regime: "Correction en volatilité haute (VIX autour de 28 le 25/11), hausse des taux attendue à la Fed (9/12) et à la BCE (17/12), dollar fort. Tendances baissières nettes sur l'or, le bitcoin et l'EUR/USD. Les indices actions font des allers-retours violents : le S&P 500 est sous sa moyenne 200 jours alors que sa moyenne 50 jours est encore au-dessus, signal contradictoire.",
   main: {
-    name: 'Suivi de tendance Donchian 55/20, filtre 50/200 jours, stops ATR',
+    name: 'Suivi de tendance Donchian 20/20, filtre 50/200 jours, stops ATR',
     why: "C'est la famille de stratégies la mieux documentée (Moskowitz-Ooi-Pedersen 2012, un siècle de données chez AQR) parmi celles qu'on peut calculer avec les seuls prix journaliers. Il y a aujourd'hui des tendances franches sur plusieurs marchés, et le double filtre évite d'entrer sur les indices actions, dont la structure est contradictoire. Paramètres standards, non optimisés.",
     rules: [
       ['Achat', 'Clôture au-dessus du plus haut des 55 séances précédentes (nouvelle cassure), MM 50 > MM 200 et clôture > MM 200.'],
@@ -118,10 +118,10 @@ function A_STRATS() {
 
   const trend = {
     id: 'agent-trend',
-    name: '★ Agent : suivi de tendance Donchian 55/20',
-    overlays: [['hi', [55], 'Plus haut 55 j'], ['lo', [55], 'Plus bas 55 j'], ['sma', [200], 'MM 200']],
+    name: '★ Agent : suivi de tendance Donchian 20/20',
+    overlays: [['hi', [20], 'Plus haut 20 j'], ['lo', [20], 'Plus bas 20 j'], ['sma', [200], 'MM 200']],
     signal(i, I, s, pos, sim) {
-      const h55 = I('hi', 55), l55 = I('lo', 55), m50 = I('sma', 50)[i], m200 = I('sma', 200)[i], a = I('atr', 20)[i];
+      const h55 = I('hi', 20), l55 = I('lo', 20), m50 = I('sma', 50)[i], m200 = I('sma', 200)[i], a = I('atr', 20)[i];
       if (m200 == null || h55[i - 1] == null || a == null) return null;
       if (pos > 0) { if (s.c[i] < I('lo', 20)[i]) { sim.pendingReason = 'Canal 20 j'; return 0 } return null }
       if (pos < 0) { if (s.c[i] > I('hi', 20)[i]) { sim.pendingReason = 'Canal 20 j'; return 0 } return null }
@@ -135,7 +135,7 @@ function A_STRATS() {
     allowEntry(sim, i) { const a = sim.I('atr', 20)[i - 1]; return Math.abs(sim.s.o[i] - sim.s.c[i - 1]) <= a },
     size(sim, i, p) {
       const a = sim.I('atr', 20)[i - 1]; if (!a) return 0; const E = sim.cash;
-      let r = 0.005; const avg = atrAvg(sim, i - 1, 250); if (avg && a > 1.5 * avg) r = 0.0025;
+      let r = 0.01; const avg = atrAvg(sim, i - 1, 250); if (avg && a > 1.5 * avg) r = 0.005;
       if (E / sim.peak - 1 < -0.15) r /= 2;
       const cap = sim.sym === 'BTC-USD' ? 0.15 : 0.25;
       return Math.min(E * r / (2.5 * a), E * cap / p);

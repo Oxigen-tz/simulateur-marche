@@ -1,23 +1,24 @@
-name: Suivi fictif et page
+name: Courtier fictif, données et page
 
 on:
   schedule:
-    - cron: '17 * * * *'   # toutes les heures (UTC)
+    - cron: '*/5 * * * *'   # le plus fréquent autorisé par GitHub (il peut retarder certains passages)
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore: ['portefeuille/portefeuille.*', 'portefeuille/ordres-traites/**', 'donnees/**']
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: trading
   cancel-in-progress: false
 
 jobs:
-  build-deploy:
+  courtier:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -27,8 +28,21 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Vrais prix + portefeuille fictif
+      - name: Courtier fictif (ordres du trader, stops, valorisation aux vrais prix)
+        run: node portefeuille/courtier.js portefeuille/ordres.json
+      - name: Prix, indicateurs pour les agents et site
         run: node scripts/suivi.js
+      - name: Page du portefeuille
+        run: cp portefeuille/portefeuille.html portefeuille/portefeuille.json portefeuille/portefeuille.md site/
+      - name: Enregistrer l'état du portefeuille et les indicateurs
+        run: |
+          git config user.name "courtier-fictif[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A portefeuille donnees
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git commit -q -m "Courtier fictif : mise à jour automatique"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
+          echo "Push impossible après 3 essais"; exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

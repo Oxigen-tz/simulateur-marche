@@ -1,6 +1,6 @@
 ---
 name: trading-analyste-marche
-description: Lit la stratégie retenue par l'agent trading-stratege (fichier strategie/strategie-du-moment.md), récupère les données de marché actuelles sur le web et applique cette méthode pour dire quels actifs remplissent ou non ses conditions aujourd'hui. À utiliser quand on demande « analyse le marché avec la stratégie du moment » ou « qu'est-ce que la stratégie donne aujourd'hui sur <actif> ».
+description: Lit la stratégie retenue par l'agent trading-stratege (fichier strategie/strategie-du-moment.md), lit les indicateurs du jour (donnees/indicateurs.json) et l'actualité sur le web, et applique cette méthode pour dire quels actifs remplissent ou non ses conditions aujourd'hui. À utiliser quand on demande « analyse le marché avec la stratégie du moment » ou « qu'est-ce que la stratégie donne aujourd'hui sur <actif> ».
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 model: inherit
 ---
@@ -27,7 +27,8 @@ Lis `strategie/strategie-du-moment.md`.
 Utilise les actifs demandés par l'utilisateur. Sinon, ceux listés dans « Marchés / actifs cibles » de la fiche.
 
 ## 3. Récupérer les données
-Pour chaque actif, récupère tout ce que la section « Données nécessaires » demande (prix, moyennes mobiles, RSI, volatilité, volume, niveaux clés, actualité…). Préfère les sources fiables et récentes (sites de bourses, Investing, TradingView, Yahoo Finance, Boursorama, banques centrales). Note la source et l'heure de chaque donnée.
+**Source principale : `donnees/indicateurs.json` dans le dépôt.** GitHub Actions le recalcule plusieurs fois par heure à partir des vrais prix Yahoo Finance : clôture de la dernière séance terminée, prix du moment, SMA5/50/200, Donchian 20 et 55, ATR20, moyenne d'ATR sur 250 séances, RSI(2), alignement, signal d'entrée du jour, position « théorique » de la stratégie (date et prix d'entrée, stop suiveur) et signal de l'alternative RSI(2). Cite-le comme « Yahoo Finance via donnees/indicateurs.json, généré le <champ genere> ». N'essaie pas de télécharger Yahoo toi-même : depuis le cloud, l'accès est bloqué.
+Complète avec WebSearch pour le contexte : actualité, VIX, banques centrales, événements à venir. Note la source et la date de chaque information.
 
 ## 4. Appliquer les règles
 Pour chaque actif, passe les règles une par une :
