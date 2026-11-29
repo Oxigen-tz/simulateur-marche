@@ -1,5 +1,5 @@
 {
- "genere": "2026-11-29T22:12:06.141Z",
+ "genere": "2026-11-29T22:12:31.572Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "marches": {
   "^GSPC": {
@@ -264,8 +264,8 @@
    "nom": "Bitcoin",
    "derniereSeance": "2026-11-28",
    "cloture": 59321.4,
-   "prixDuMoment": 59312.3,
-   "heurePrix": "2026-11-29T22:11:59.000Z",
+   "prixDuMoment": 59262.7,
+   "heurePrix": "2026-11-29T22:12:29.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -307,8 +307,8 @@
    "nom": "Ethereum",
    "derniereSeance": "2026-11-28",
    "cloture": 1645.99,
-   "prixDuMoment": 1635.62,
-   "heurePrix": "2026-11-29T22:11:59.000Z",
+   "prixDuMoment": 1634.31,
+   "heurePrix": "2026-11-29T22:12:23.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
