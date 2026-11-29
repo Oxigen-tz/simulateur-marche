@@ -14,7 +14,7 @@
    "stopInitial": 1.10848,
    "frais": 0.0125,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1795991005808
+   "verif": 1795991437649
   }
  ],
  "attente": [
@@ -53,18 +53,18 @@
   ],
   [
    "2026-11-29",
-   99.9875
+   99.98978456547565
   ]
  ],
- "maj": "2026-11-29T22:23:25.649Z",
+ "maj": "2026-11-29T22:30:37.202Z",
  "cours": {
   "GC=F": {
    "prix": 3668.5,
    "heure": "2026-11-27T19:44:58.000Z"
   },
   "EURUSD=X": {
-   "prix": 1.0943,
-   "heure": "2026-11-29T22:23:00.000Z"
+   "prix": 1.0942,
+   "heure": "2026-11-29T22:30:00.000Z"
   }
  },
  "dernierResume": {

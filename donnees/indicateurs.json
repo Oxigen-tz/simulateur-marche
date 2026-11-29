@@ -1,5 +1,5 @@
 {
- "genere": "2026-11-29T22:23:26.656Z",
+ "genere": "2026-11-29T22:30:38.967Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "marches": {
   "^GSPC": {
@@ -264,8 +264,8 @@
    "nom": "Bitcoin",
    "derniereSeance": "2026-11-28",
    "cloture": 59321.4,
-   "prixDuMoment": 59390.6,
-   "heurePrix": "2026-11-29T22:23:21.000Z",
+   "prixDuMoment": 59387.7,
+   "heurePrix": "2026-11-29T22:30:32.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -307,8 +307,8 @@
    "nom": "Ethereum",
    "derniereSeance": "2026-11-28",
    "cloture": 1645.99,
-   "prixDuMoment": 1638.26,
-   "heurePrix": "2026-11-29T22:23:19.000Z",
+   "prixDuMoment": 1638.01,
+   "heurePrix": "2026-11-29T22:30:32.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -442,9 +442,9 @@
   "EURUSD=X": {
    "nom": "EUR/USD",
    "derniereSeance": "2026-11-29",
-   "cloture": 1.09433,
-   "prixDuMoment": 1.0943,
-   "heurePrix": "2026-11-29T22:23:00.000Z",
+   "cloture": 1.09421,
+   "prixDuMoment": 1.0942,
+   "heurePrix": "2026-11-29T22:30:00.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -464,10 +464,10 @@
     ],
     [
      "2026-11-29",
-     1.09433
+     1.09421
     ]
    ],
-   "sma5": 1.09512,
+   "sma5": 1.09509,
    "sma50": 1.11765,
    "sma200": 1.14801,
    "donchianHaut20": 1.12752,
@@ -476,7 +476,7 @@
    "donchianBas55": 1.08844,
    "atr20": 0.0066823,
    "atrMoy250": 0.00673988,
-   "rsi2": 22.8467,
+   "rsi2": 22.2265,
    "alignement": "baissier",
    "signalEntreeDuJour": null,
    "theorique": {
@@ -484,7 +484,7 @@
     "dateEntree": "2026-09-17",
     "prixEntree": 1.14749,
     "stopSuiveur": 1.10848,
-    "distanceStopEnATR": 2.11767,
+    "distanceStopEnATR": 2.1356,
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun"
