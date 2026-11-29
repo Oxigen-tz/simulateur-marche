@@ -9,10 +9,12 @@ const ETAT = path.join(DIR, 'portefeuille.json');
 const DEST = process.env.TRADING_DEST || (process.env.USERPROFILE ? path.join(process.env.USERPROFILE, 'OneDrive', 'Documents', 'Trading Simulateur') : null);
 const CAPITAL = 100;                 // mise fictive de départ (€)
 const EXPIRE_JOURS = 4;              // un ordre en attente (marché fermé) expire après ce délai
-const NOMS = { '^GSPC': 'S&P 500', '^FCHI': 'CAC 40', '^IXIC': 'Nasdaq', '^NDX': 'Nasdaq-100', '^GDAXI': 'DAX', '^STOXX50E': 'Euro Stoxx 50', 'BTC-USD': 'Bitcoin', 'ETH-USD': 'Ethereum', 'GC=F': 'Or', 'CL=F': 'Pétrole WTI', 'EURUSD=X': 'EUR/USD' };
-const FRAIS = { '^GSPC': 0.05, '^FCHI': 0.05, '^GDAXI': 0.05, '^NDX': 0.05, '^IXIC': 0.05, '^STOXX50E': 0.05, 'EURUSD=X': 0.05, 'GC=F': 0.08, 'CL=F': 0.08, 'BTC-USD': 0.15, 'ETH-USD': 0.15 }; // % par passage d'ordre
-const CAP = sym => sym === 'BTC-USD' || sym === 'ETH-USD' ? 0.15 : 0.25; // exposition max par position (fraction du capital)
-const MAX_POS = 6;
+const { UNIVERS, PAR_SYM } = require('../scripts/univers.js'); // 96 marchés : indices, matières premières, devises, cryptos, actions
+const NOMS = Object.fromEntries(UNIVERS.map(u => [u.sym, u.nom]));
+const FRAIS = Object.fromEntries(UNIVERS.map(u => [u.sym, u.frais])); // % par passage d'ordre
+const CAP = sym => PAR_SYM[sym] && PAR_SYM[sym].type === 'crypto' ? 0.05 : 0.10; // montant max par position (fraction du capital)
+const EXPO_MAX = 1.0;  // somme des montants engagés ≤ 100 % du capital : aucun effet de levier
+const MAX_POS = 12;
 
 const now = new Date(), nowIso = now.toISOString();
 const eur = v => v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -54,7 +56,10 @@ function ouvrir(o, c) {
   if (etat.positions.length >= MAX_POS) return log('refus', `${NOMS[sym]} : déjà ${MAX_POS} positions ouvertes.`);
   if (!(stop > 0) || sens * (prix - stop) <= 0) return log('refus', `${NOMS[sym]} : stop ${o.stop} du mauvais côté du prix ${num(prix)}.`);
   const E = valeur(etat.cours), risque = Math.min(Math.max(+o.risque_pct || 1, 0.05), 1) / 100;
-  const qty = Math.min(E * risque / Math.abs(prix - stop), E * CAP(sym) / prix);
+  const ideal = Math.min(E * risque / Math.abs(prix - stop), E * CAP(sym) / prix);
+  const engage = etat.positions.reduce((s, p) => s + p.qty * ((etat.cours[p.sym] || {}).prix ?? p.entree), 0);
+  const qty = Math.min(ideal, Math.max(0, E * EXPO_MAX - engage) / prix);
+  if (qty < ideal * 0.25) return log('refus', `${NOMS[sym]} : plus assez de capital disponible (${eur(engage)} déjà engagés sur ${eur(E)}).`);
   const frais = qty * prix * FRAIS[sym] / 100;
   etat.cash -= frais;
   etat.positions.push({ sym, sens, qty, entree: prix, dateEntree: new Date(c.heure || Date.now()).toISOString(), stop, stopInitial: stop, frais, raison: o.raison || '', verif: Date.now() });

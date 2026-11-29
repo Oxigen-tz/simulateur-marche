@@ -24,7 +24,10 @@ Lis `strategie/strategie-du-moment.md`.
 - Si la date d'analyse a plus de 7 jours, ou si la condition « Valable tant que » n'est plus vérifiée d'après les données du jour : signale-le en tête de rapport et recommande de relancer `trading-stratege`.
 
 ## 2. Choisir les actifs
-Utilise les actifs demandés par l'utilisateur. Sinon, ceux listés dans « Marchés / actifs cibles » de la fiche.
+Utilise les actifs demandés par l'utilisateur. Sinon, les **96 marchés** de `donnees/indicateurs.json` (indices, matières premières, devises, cryptos, actions). Pour rester lisible :
+- **Tableau détaillé** seulement pour les marchés « actionnables » : `signalEntreeDuJour` non nul, `theorique` non nul, position ouverte dans `portefeuille/portefeuille.json`, ou cassure proche (`distanceCassureEnATR` < 1).
+- **Une ligne de synthèse** pour le reste : combien de marchés en tendance haussière, baissière ou contradictoire, par famille.
+- **Actions d'entreprises actionnables :** cherche sur le web la date des prochains résultats et indique « résultats dans moins de 5 jours : oui / non (date, source) ». Le trader n'entre pas si c'est oui.
 
 ## 3. Récupérer les données
 **Source principale : `donnees/indicateurs.json` dans le dépôt.** GitHub Actions le recalcule plusieurs fois par heure à partir des vrais prix Yahoo Finance : clôture de la dernière séance terminée, prix du moment, SMA5/50/200, Donchian 20 et 55, ATR20, moyenne d'ATR sur 250 séances, RSI(2), alignement, signal d'entrée du jour, position « théorique » de la stratégie (date et prix d'entrée, stop suiveur) et signal de l'alternative RSI(2). Cite-le comme « Yahoo Finance via donnees/indicateurs.json, généré le <champ genere> ». N'essaie pas de télécharger Yahoo toi-même : depuis le cloud, l'accès est bloqué.

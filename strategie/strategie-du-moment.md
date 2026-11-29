@@ -32,13 +32,14 @@ Le 28/11/2026 est un samedi : aucune séance actions, taux ou devises n'a eu lie
 - **Modification du 29/11/2026, demandée par le propriétaire du portefeuille :** entrée sur cassure du canal de **20** jours au lieu de 55 (environ 40 % de trades en plus sur un an de test, 22 contre 16 sur les 6 actifs), **rattrapage** des tendances déjà en cours et risque de **1 %** par trade. Le propriétaire veut que le portefeuille fictif trade réellement. Le stratège garde ces trois paramètres dans ses prochaines fiches, sauf demande contraire du propriétaire.
 - **Famille :** suivi de tendance / time-series momentum, long et short.
 - **Horizon :** moyen terme. Durée typique d'une position de quelques semaines à quelques mois. Calcul en clôture journalière, exécution à l'ouverture suivante.
-- **Marchés / actifs cibles (symboles Yahoo Finance) :**
-  1. `^GSPC` : S&P 500
-  2. `^FCHI` : CAC 40
-  3. `GC=F` : or (future continu)
-  4. `EURUSD=X` : EUR/USD
-  5. `BTC-USD` : Bitcoin
-  6. `CL=F` : pétrole WTI (future continu)
+- **Marchés / actifs cibles (paramètre du propriétaire, 29/11/2026, à conserver) :** les **96 marchés** de `scripts/univers.js`, tous présents dans `donnees/indicateurs.json` :
+  - 21 indices boursiers (États-Unis, Europe, Asie, Amériques) ;
+  - 13 matières premières (métaux, énergie, agricoles) ;
+  - 10 paires de devises ;
+  - 7 cryptos ;
+  - 45 actions de grandes entreprises américaines et européennes.
+
+  Le propriétaire veut ne manquer aucune occasion : la même méthode s'applique à chaque marché, indépendamment.
 
 **Pourquoi cette stratégie :**
 1. **Niveau de preuve le plus élevé** parmi les stratégies applicables avec des données OHLC seules. Le time-series momentum est documenté sur 58 instruments liquides (Moskowitz, Ooi et Pedersen, 2012) et sur plus d'un siècle (Hurst, Ooi et Pedersen, 2017).
@@ -73,7 +74,9 @@ Toutes les valeurs sont calculées sur la **clôture du jour J**. Les ordres son
   La vente a lieu à l'ouverture de J+1.
 - Une seule position par actif, sans pyramidage.
 - Après une sortie, une nouvelle entrée dans le même sens exige une **nouvelle** cassure du canal à 20 jours, survenue après la date de sortie.
-- **Rattrapage d'une tendance déjà en cours (paramètre du propriétaire, à conserver) :** si la stratégie détient une position « théorique » sur un actif (entrée passée selon ces règles, aucune condition de sortie déclenchée depuis, voir `donnees/indicateurs.json`, champ `theorique`), le portefeuille peut la prendre maintenant, au prix du moment, avec comme stop le **stop suiveur actuel** de cette position théorique, à condition que ce stop soit à au plus 4 × ATR20 du prix et que les trois conditions d'alignement (SMA50/SMA200 et prix/SMA200) soient toujours vraies.
+- **Rattrapage d'une tendance déjà en cours (paramètre du propriétaire, à conserver) :** si la stratégie détient une position « théorique » sur un actif (entrée passée selon ces règles, aucune condition de sortie déclenchée depuis, voir `donnees/indicateurs.json`, champ `theorique`), le portefeuille peut la prendre maintenant, au prix du moment, avec comme stop le **stop suiveur actuel** de cette position théorique, à condition que ce stop soit à au plus 4 × ATR20 et au moins 0,5 × ATR20 du prix (un stop plus proche serait touché presque aussitôt), et que les trois conditions d'alignement (SMA50/SMA200 et prix/SMA200) soient toujours vraies.
+- **Actions d'entreprises :** pas de nouvelle entrée dans les 5 jours qui précèdent la publication de résultats de l'entreprise (l'analyste le vérifie par recherche web), car l'action peut alors sauter de 5 à 15 % d'un coup.
+- **Priorité quand il y a plus d'occasions que de place :** d'abord les signaux du jour, puis les rattrapages dont le stop est entre 1 et 3 × ATR20. On diversifie : au plus 3 positions par famille (indices, matières premières, devises, cryptos, actions) et jamais deux positions qui font presque le même pari (par exemple EUR/USD et EUR/GBP en vente, ou S&P 500 et Nasdaq-100 dans le même sens).
 
 **Conditions de sortie (la première condition remplie s'applique) :**
 1. **Stop initial (en séance) :**
@@ -93,8 +96,8 @@ Toutes les valeurs sont calculées sur la **clôture du jour J**. Les ordres son
 **Gestion du risque :**
 - **Risque par trade (paramètre du propriétaire, à conserver) :** 1 % du capital courant. Taille = (0,01 × capital) / (distance entre le prix d'entrée et le stop), en fractions (le courtier fictif accepte les fractions).
 - **Réduction en volatilité extrême :** si `ATR20 > 1,5 × ATRmoy250` le jour du signal, le risque par trade passe à 0,5 %.
-- **Plafond par position :** la valeur notionnelle est limitée à 25 % du capital (15 % pour `BTC-USD`).
-- **Plafond global :** exposition brute (somme des notionnels longs et courts en valeur absolue) ≤ 100 % du capital, et risque ouvert total (somme des distances aux stops × tailles) ≤ 3 % du capital. Si une nouvelle entrée dépasse un plafond, on réduit sa taille jusqu'à respecter le plafond. Si la taille obtenue est inférieure à 25 % de la taille théorique, on n'entre pas.
+- **Plafond par position (29/11/2026, élargissement à 96 marchés) :** la valeur notionnelle est limitée à 10 % du capital (5 % pour les cryptos), avec au plus 12 positions ouvertes.
+- **Plafond global :** exposition brute (somme des notionnels longs et courts en valeur absolue) ≤ 100 % du capital (aucun effet de levier), et risque ouvert total (somme des distances aux stops × tailles) ≤ 6 % du capital. Si une nouvelle entrée dépasse un plafond, on réduit sa taille jusqu'à respecter le plafond. Si la taille obtenue est inférieure à 25 % de la taille théorique, on n'entre pas.
 - **Stop maximum :** la perte sur un trade ne doit jamais dépasser 2,5 × ATR20 d'entrée, hors gap. En cas de gap, on accepte la perte à l'ouverture.
 - **Coupe-circuit :** si la courbe de capital recule de 15 % depuis son plus haut, toutes les tailles de nouvelles positions sont divisées par 2 jusqu'à un nouveau plus haut de capital.
 - **Coûts à simuler :**

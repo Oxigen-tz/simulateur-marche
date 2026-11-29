@@ -1,22 +1,23 @@
 /* Données du simulateur. Lancé par GitHub Actions (node scripts/suivi.js) :
-   1. télécharge 5 ans de prix journaliers Yahoo Finance pour 11 marchés ;
-   2. construit le site dans site/ (page + market-data.json) ;
+   1. télécharge les prix journaliers Yahoo Finance des 96 marchés de scripts/univers.js
+      (5 ans pour les 11 marchés du simulateur, à chaque passage ; 2 ans pour les autres, rafraîchis toutes les ~50 min) ;
+   2. construit le site dans site/ (page + market-data.json + univers.json) ;
    3. écrit donnees/indicateurs.json : indicateurs calculés sur les séances TERMINÉES + position « théorique »
       de la stratégie de l'agent sur chaque marché. Les agents lisent ce fichier (le cloud de Claude n'a pas accès à Yahoo).
    Argent fictif, aucun ordre réel. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { Sim, setCapital } = require('./engine.js');
-const ROOT = path.join(__dirname, '..'), SITE = path.join(ROOT, 'site'), DONNEES = path.join(ROOT, 'donnees');
+const { UNIVERS, PAR_SYM, CORE } = require('./univers.js');
+const ROOT = path.join(__dirname, '..'), SITE = path.join(ROOT, 'site'), DONNEES = path.join(ROOT, 'donnees'), FICHIER = path.join(DONNEES, 'indicateurs.json');
 vm.runInThisContext('var window = globalThis;\n' + fs.readFileSync(path.join(ROOT, 'web', 'agent-content.js'), 'utf8')); // A_STRATS + AGENT_CONTENT
-const SYMS = { '^GSPC': 'S&P 500', '^FCHI': 'CAC 40', '^IXIC': 'Nasdaq', '^NDX': 'Nasdaq-100', '^GDAXI': 'DAX', '^STOXX50E': 'Euro Stoxx 50', 'BTC-USD': 'Bitcoin', 'ETH-USD': 'Ethereum', 'GC=F': 'Or', 'CL=F': 'Pétrole WTI', 'EURUSD=X': 'EUR/USD' };
-const r6 = x => x == null ? null : +x.toPrecision(6);
+const r6 = x => x == null || !isFinite(x) ? null : +x.toPrecision(6);
 
-async function load(sym) {
-  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=5y&interval=1d`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+async function load(sym, range) {
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=1d`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   if (!r.ok) throw new Error(sym + ' HTTP ' + r.status);
   const j = (await r.json()).chart.result[0], q = j.indicators.quote[0], off = j.meta.gmtoffset || 0;
-  const s = { d: [], o: [], h: [], l: [], c: [], v: [], prix: j.meta.regularMarketPrice, heure: (j.meta.regularMarketTime || 0) * 1000 };
-  j.timestamp.forEach((t, i) => {
+  const s = { d: [], o: [], h: [], l: [], c: [], v: [], prix: j.meta.regularMarketPrice, heure: (j.meta.regularMarketTime || 0) * 1000, devise: j.meta.currency };
+  (j.timestamp || []).forEach((t, i) => {
     if ([q.open[i], q.high[i], q.low[i], q.close[i]].some(x => x == null)) return;
     const d = new Date((t + off) * 1000).toISOString().slice(0, 10);
     if (s.d.length && s.d[s.d.length - 1] === d) ['d', 'o', 'h', 'l', 'c', 'v'].forEach(k => s[k].pop());
@@ -31,47 +32,60 @@ function completed(sym, s) {
   if (!drop) return s;
   const n = s.d.length - 1, o = {}; for (const k of ['d', 'o', 'h', 'l', 'c', 'v']) o[k] = s[k].slice(0, n); return o;
 }
+async function parallele(items, n, f) { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await f(q.shift()) })) }
+
+function indicateurs(sym, s, prix, heure) {
+  const [trend, rsi2] = A_STRATS();
+  const n = s.c.length, i = n - 1;
+  if (n < 260) return null;
+  const sim = new Sim(s, trend, Math.max(260, n - 500), 0); sim.sym = sym; sim.sizing = 'full'; while (sim.step());
+  const I = sim.I, a = I('atr', 20);
+  let sA = 0, kA = 0; for (let k = Math.max(0, i - 249); k <= i; k++) if (a[k] != null) { sA += a[k]; kA++ }
+  const m50 = I('sma', 50)[i], m200 = I('sma', 200)[i], c = s.c[i], h20 = I('hi', 20), l20 = I('lo', 20);
+  const signalLong = c > h20[i] && s.c[i - 1] <= h20[i - 1] && m50 > m200 && c > m200;
+  const signalShort = c < l20[i] && s.c[i - 1] >= l20[i - 1] && m50 < m200 && c < m200;
+  const alt = new Sim(s, rsi2, Math.max(260, n - 60), 0); alt.sym = sym; while (alt.step());
+  const u = PAR_SYM[sym];
+  return {
+    nom: u.nom, type: u.type, frais: u.frais, derniereSeance: s.d[i], cloture: r6(c), prixDuMoment: r6(prix), heurePrix: new Date(heure).toISOString(),
+    dernieresClotures: s.d.slice(-5).map((d, k) => [d, r6(s.c[n - 5 + k])]),
+    sma5: r6(I('sma', 5)[i]), sma50: r6(m50), sma200: r6(m200),
+    donchianHaut20: r6(h20[i]), donchianBas20: r6(l20[i]), donchianHaut55: r6(I('hi', 55)[i]), donchianBas55: r6(I('lo', 55)[i]),
+    atr20: r6(a[i]), atrMoy250: r6(sA / kA), rsi2: r6(I('rsi', 2)[i]),
+    alignement: m50 > m200 && c > m200 ? 'haussier' : m50 < m200 && c < m200 ? 'baissier' : 'contradictoire',
+    distanceCassureEnATR: r6(m50 > m200 && c > m200 ? (h20[i] - c) / a[i] : m50 < m200 && c < m200 ? (c - l20[i]) / a[i] : null),
+    signalEntreeDuJour: signalLong ? 'achat' : signalShort ? 'vente' : null,
+    theorique: sim.pos ? { sens: sim.pos > 0 ? 'achat' : 'vente', dateEntree: s.d[sim.entry.i], prixEntree: r6(sim.entry.p), stopSuiveur: r6(sim.stop), distanceStopEnATR: r6(Math.abs(c - sim.stop) / a[i]), sortiePrevue: sim.pending === 0 } : null,
+    alternativeRSI2: alt.pos ? (alt.pos > 0 ? 'achat en cours' : 'vente en cours') : (alt.pending === 1 ? 'signal achat' : alt.pending === -1 ? 'signal vente' : 'aucun'),
+    maj: new Date().toISOString(),
+  };
+}
 
 (async () => {
   setCapital(100);
-  const raw = {}, done = {};
-  for (const sym of Object.keys(SYMS)) { try { raw[sym] = await load(sym); done[sym] = completed(sym, raw[sym]) } catch (e) { console.error('Données indisponibles pour', sym, e.message) } }
-  if (Object.keys(raw).length < 8) { console.error('Trop peu de marchés téléchargés, arrêt.'); process.exit(1) }
+  let ancien = { marches: {} }; try { ancien = JSON.parse(fs.readFileSync(FICHIER, 'utf8')) } catch (e) { }
+  const vieux = sym => { const m = ancien.marches[sym]; return !m || !m.maj || Date.now() - new Date(m.maj) > 50 * 60e3 };
+  const raw = {}, out = { genere: new Date().toISOString(), note: 'Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.', nbMarches: UNIVERS.length, marches: {} };
+  const aCharger = UNIVERS.filter(u => u.core || vieux(u.sym));
+  await parallele(aCharger, 8, async u => { try { raw[u.sym] = await load(u.sym, u.core ? '5y' : '2y') } catch (e) { console.error('Données indisponibles pour', u.sym, e.message) } });
+  if (CORE.filter(s => raw[s]).length < 8) { console.error('Trop peu de marchés téléchargés, arrêt.'); process.exit(1) }
 
   // Site
   fs.mkdirSync(SITE, { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, 'web'))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(SITE, f));
   const pageData = {};
-  for (const sym of Object.keys(raw)) { const x = raw[sym]; pageData[sym] = { name: SYMS[sym], rows: x.d.map((d, k) => [d, r6(x.o[k]), r6(x.h[k]), r6(x.l[k]), r6(x.c[k]), x.v[k]]) } }
+  for (const sym of CORE) { const x = raw[sym]; if (x) pageData[sym] = { name: PAR_SYM[sym].nom, rows: x.d.map((d, k) => [d, r6(x.o[k]), r6(x.h[k]), r6(x.l[k]), r6(x.c[k]), x.v[k]]) } }
   fs.writeFileSync(path.join(SITE, 'market-data.json'), JSON.stringify(pageData));
+  fs.writeFileSync(path.join(SITE, 'univers.json'), JSON.stringify(UNIVERS));
 
-  // Indicateurs pour les agents
-  const [trend, rsi2] = A_STRATS();
-  const out = { genere: new Date().toISOString(), note: 'Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. Calculés par scripts/suivi.js à partir de Yahoo Finance.', marches: {} };
-  for (const sym of Object.keys(done)) {
-    const s = done[sym], n = s.c.length, i = n - 1;
-    const sim = new Sim(s, trend, Math.max(260, n - 500), 0); sim.sym = sym; sim.sizing = 'full'; while (sim.step());
-    const I = sim.I, a = I('atr', 20);
-    let sA = 0, kA = 0; for (let k = Math.max(0, i - 249); k <= i; k++) if (a[k] != null) { sA += a[k]; kA++ }
-    const m50 = I('sma', 50)[i], m200 = I('sma', 200)[i], c = s.c[i];
-    const h20 = I('hi', 20), l20 = I('lo', 20);
-    const signalLong = c > h20[i] && s.c[i - 1] <= h20[i - 1] && m50 > m200 && c > m200;
-    const signalShort = c < l20[i] && s.c[i - 1] >= l20[i - 1] && m50 < m200 && c < m200;
-    const alt = new Sim(s, rsi2, Math.max(260, n - 60), 0); alt.sym = sym; while (alt.step());
-    out.marches[sym] = {
-      nom: SYMS[sym], derniereSeance: s.d[i], cloture: r6(c), prixDuMoment: r6(raw[sym].prix), heurePrix: new Date(raw[sym].heure).toISOString(),
-      dernieresClotures: s.d.slice(-5).map((d, k) => [d, r6(s.c[n - 5 + k])]),
-      sma5: r6(I('sma', 5)[i]), sma50: r6(m50), sma200: r6(m200),
-      donchianHaut20: r6(h20[i]), donchianBas20: r6(l20[i]), donchianHaut55: r6(I('hi', 55)[i]), donchianBas55: r6(I('lo', 55)[i]),
-      atr20: r6(a[i]), atrMoy250: r6(sA / kA), rsi2: r6(I('rsi', 2)[i]),
-      alignement: m50 > m200 && c > m200 ? 'haussier' : m50 < m200 && c < m200 ? 'baissier' : 'contradictoire',
-      signalEntreeDuJour: signalLong ? 'achat' : signalShort ? 'vente' : null,
-      theorique: sim.pos ? { sens: sim.pos > 0 ? 'achat' : 'vente', dateEntree: s.d[sim.entry.i], prixEntree: r6(sim.entry.p), stopSuiveur: r6(sim.stop), distanceStopEnATR: r6(Math.abs(c - sim.stop) / a[i]), sortiePrevue: sim.pending === 0 } : null,
-      alternativeRSI2: alt.pos ? (alt.pos > 0 ? 'achat en cours' : 'vente en cours') : (alt.pending === 1 ? 'signal achat' : alt.pending === -1 ? 'signal vente' : 'aucun'),
-    };
+  // Indicateurs pour les agents (anciennes valeurs conservées pour les marchés non rafraîchis ce passage)
+  for (const u of UNIVERS) {
+    const x = raw[u.sym];
+    if (x) { try { const m = indicateurs(u.sym, completed(u.sym, x), x.prix, x.heure); if (m) { out.marches[u.sym] = m; continue } } catch (e) { console.error('Calcul impossible pour', u.sym, e.message) } }
+    if (ancien.marches[u.sym]) out.marches[u.sym] = ancien.marches[u.sym];
   }
   fs.mkdirSync(DONNEES, { recursive: true });
-  fs.writeFileSync(path.join(DONNEES, 'indicateurs.json'), JSON.stringify(out, null, 1));
-  const resume = Object.values(out.marches).map(m => `${m.nom}: ${m.alignement}${m.signalEntreeDuJour ? ', SIGNAL ' + m.signalEntreeDuJour : ''}${m.theorique ? ', théorique ' + m.theorique.sens + ' (stop ' + m.theorique.stopSuiveur + ')' : ''}`).join(' | ');
-  console.log('Site et indicateurs à jour. ' + resume);
+  fs.writeFileSync(FICHIER, JSON.stringify(out, null, 1));
+  const M = Object.values(out.marches);
+  console.log(`Site et indicateurs à jour : ${M.length}/${UNIVERS.length} marchés (${aCharger.length} téléchargés). Tendance nette : ${M.filter(m => m.alignement !== 'contradictoire').length}. Signaux du jour : ${M.filter(m => m.signalEntreeDuJour).map(m => m.nom + ' ' + m.signalEntreeDuJour).join(', ') || 'aucun'}. Positions théoriques : ${M.filter(m => m.theorique).map(m => m.nom + ' ' + m.theorique.sens).join(', ') || 'aucune'}.`);
 })();
