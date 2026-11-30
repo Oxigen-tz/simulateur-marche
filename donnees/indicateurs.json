@@ -1,5 +1,5 @@
 {
- "genere": "2026-11-30T03:27:08.325Z",
+ "genere": "2026-11-30T07:31:25.543Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "nbMarches": 96,
  "marches": {
@@ -48,7 +48,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.448Z"
+   "maj": "2026-11-30T07:31:26.507Z"
   },
   "^NDX": {
    "nom": "Nasdaq-100",
@@ -95,7 +95,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.451Z"
+   "maj": "2026-11-30T07:31:26.510Z"
   },
   "^IXIC": {
    "nom": "Nasdaq",
@@ -142,7 +142,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.454Z"
+   "maj": "2026-11-30T07:31:26.512Z"
   },
   "^DJI": {
    "nom": "Dow Jones",
@@ -189,7 +189,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.455Z"
+   "maj": "2026-11-30T07:31:26.513Z"
   },
   "^RUT": {
    "nom": "Russell 2000",
@@ -236,7 +236,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.457Z"
+   "maj": "2026-11-30T07:31:26.514Z"
   },
   "^FCHI": {
    "nom": "CAC 40",
@@ -283,7 +283,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.460Z"
+   "maj": "2026-11-30T07:31:26.517Z"
   },
   "^GDAXI": {
    "nom": "DAX",
@@ -330,7 +330,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.465Z"
+   "maj": "2026-11-30T07:31:26.521Z"
   },
   "^STOXX50E": {
    "nom": "Euro Stoxx 50",
@@ -377,7 +377,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.468Z"
+   "maj": "2026-11-30T07:31:26.523Z"
   },
   "^FTSE": {
    "nom": "FTSE 100",
@@ -424,7 +424,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.470Z"
+   "maj": "2026-11-30T07:31:26.524Z"
   },
   "^IBEX": {
    "nom": "IBEX 35",
@@ -471,7 +471,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.471Z"
+   "maj": "2026-11-30T07:31:26.525Z"
   },
   "FTSEMIB.MI": {
    "nom": "FTSE MIB",
@@ -518,7 +518,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.472Z"
+   "maj": "2026-11-30T07:31:26.527Z"
   },
   "^AEX": {
    "nom": "AEX",
@@ -565,7 +565,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.472Z"
+   "maj": "2026-11-30T07:31:26.529Z"
   },
   "^SSMI": {
    "nom": "SMI",
@@ -612,7 +612,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.473Z"
+   "maj": "2026-11-30T07:31:26.530Z"
   },
   "^N225": {
    "nom": "Nikkei 225",
@@ -620,8 +620,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 58711.1,
-   "prixDuMoment": 59465.3,
-   "heurePrix": "2026-11-30T02:35:03.000Z",
+   "prixDuMoment": 60070.8,
+   "heurePrix": "2026-11-30T06:45:03.000Z",
    "dernieresClotures": [
     [
      "2026-11-20",
@@ -659,7 +659,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.475Z"
+   "maj": "2026-11-30T07:31:26.531Z"
   },
   "^HSI": {
    "nom": "Hang Seng",
@@ -667,8 +667,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 22694.8,
-   "prixDuMoment": 22738.2,
-   "heurePrix": "2026-11-30T03:12:06.000Z",
+   "prixDuMoment": 22871.4,
+   "heurePrix": "2026-11-30T07:16:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -713,7 +713,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.476Z"
+   "maj": "2026-11-30T07:31:26.531Z"
   },
   "000001.SS": {
    "nom": "Shanghai",
@@ -721,8 +721,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 3606.49,
-   "prixDuMoment": 3628.17,
-   "heurePrix": "2026-11-30T03:12:00.000Z",
+   "prixDuMoment": 3674.49,
+   "heurePrix": "2026-11-30T07:00:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -767,7 +767,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.477Z"
+   "maj": "2026-11-30T07:31:26.532Z"
   },
   "^KS11": {
    "nom": "KOSPI",
@@ -775,8 +775,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 4915.68,
-   "prixDuMoment": 5116.5,
-   "heurePrix": "2026-11-30T03:07:00.000Z",
+   "prixDuMoment": 5221.17,
+   "heurePrix": "2026-11-30T06:32:40.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -821,7 +821,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.478Z"
+   "maj": "2026-11-30T07:31:26.533Z"
   },
   "^AXJO": {
    "nom": "ASX 200",
@@ -829,8 +829,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 8833.6,
-   "prixDuMoment": 8930.5,
-   "heurePrix": "2026-11-30T03:06:44.000Z",
+   "prixDuMoment": 8929,
+   "heurePrix": "2026-11-30T05:59:15.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -868,7 +868,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.478Z"
+   "maj": "2026-11-30T07:31:26.533Z"
   },
   "^BSESN": {
    "nom": "Sensex",
@@ -876,8 +876,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-27",
    "cloture": 83339.3,
-   "prixDuMoment": 83339.3,
-   "heurePrix": "2026-11-27T10:02:25.000Z",
+   "prixDuMoment": 84428.9,
+   "heurePrix": "2026-11-30T07:16:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-20",
@@ -915,7 +915,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.479Z"
+   "maj": "2026-11-30T07:31:26.534Z"
   },
   "^BVSP": {
    "nom": "Bovespa",
@@ -962,7 +962,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "vente en cours",
-   "maj": "2026-11-30T03:27:09.480Z"
+   "maj": "2026-11-30T07:31:26.535Z"
   },
   "^GSPTSE": {
    "nom": "TSX",
@@ -1009,17 +1009,21 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.481Z"
+   "maj": "2026-11-30T07:31:26.536Z"
   },
   "GC=F": {
    "nom": "Or",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 3703.9,
-   "prixDuMoment": 3703.9,
-   "heurePrix": "2026-11-30T03:17:06.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 3639.6,
+   "prixDuMoment": 3692.3,
+   "heurePrix": "2026-11-30T07:21:22.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     3515.4
+    ],
     [
      "2026-11-23",
      3651.4
@@ -1035,45 +1039,45 @@
     [
      "2026-11-27",
      3639.6
-    ],
-    [
-     "2026-11-29",
-     3703.9
     ]
    ],
-   "sma5": 3618.52,
-   "sma50": 4034.78,
-   "sma200": 4409.46,
+   "sma5": 3580.82,
+   "sma50": 4049.2,
+   "sma200": 4415.68,
    "donchianHaut20": 4157.7,
    "donchianBas20": 3425.2,
-   "donchianHaut55": 4444.9,
+   "donchianHaut55": 4479.9,
    "donchianBas55": 3425.2,
-   "atr20": 107.397,
-   "atrMoy250": 121.73,
-   "rsi2": 83.3025,
+   "atr20": 108.223,
+   "atrMoy250": 121.661,
+   "rsi2": 70.7386,
    "alignement": "baissier",
-   "distanceCassureEnATR": 2.59504,
+   "distanceCassureEnATR": 1.98109,
    "signalEntreeDuJour": null,
    "theorique": {
     "sens": "vente",
     "dateEntree": "2026-11-17",
     "prixEntree": 3859.5,
     "stopSuiveur": 3743.64,
-    "distanceStopEnATR": 0.370002,
+    "distanceStopEnATR": 0.961317,
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.483Z"
+   "maj": "2026-11-30T07:31:26.537Z"
   },
   "SI=F": {
    "nom": "Argent",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 44.625,
-   "prixDuMoment": 44.625,
-   "heurePrix": "2026-11-30T03:17:05.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 43.167,
+   "prixDuMoment": 44.515,
+   "heurePrix": "2026-11-30T07:21:12.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     41.035
+    ],
     [
      "2026-11-23",
      43.147
@@ -1089,38 +1093,45 @@
     [
      "2026-11-27",
      43.167
-    ],
-    [
-     "2026-11-29",
-     44.625
     ]
    ],
-   "sma5": 42.3502,
-   "sma50": 54.1559,
-   "sma200": 66.577,
-   "donchianHaut20": 53.21,
+   "sma5": 41.6322,
+   "sma50": 54.5945,
+   "sma200": 66.7316,
+   "donchianHaut20": 53.22,
    "donchianBas20": 40.052,
    "donchianHaut55": 66.94,
    "donchianBas55": 40.052,
-   "atr20": 1.76645,
-   "atrMoy250": 3.2245,
-   "rsi2": 83.7102,
+   "atr20": 1.75084,
+   "atrMoy250": 3.22361,
+   "rsi2": 73.4047,
    "alignement": "baissier",
-   "distanceCassureEnATR": 2.58881,
+   "distanceCassureEnATR": 1.77915,
    "signalEntreeDuJour": null,
-   "theorique": null,
+   "theorique": {
+    "sens": "vente",
+    "dateEntree": "2026-11-17",
+    "prixEntree": 47.375,
+    "stopSuiveur": 44.9102,
+    "distanceStopEnATR": 0.995652,
+    "sortiePrevue": false
+   },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.485Z"
+   "maj": "2026-11-30T07:31:26.538Z"
   },
   "PL=F": {
    "nom": "Platine",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 1331.4,
-   "prixDuMoment": 1331.4,
-   "heurePrix": "2026-11-30T03:17:05.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 1313.9,
+   "prixDuMoment": 1331,
+   "heurePrix": "2026-11-30T07:21:12.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     1289.4
+    ],
     [
      "2026-11-23",
      1323.2
@@ -1136,38 +1147,38 @@
     [
      "2026-11-27",
      1313.9
-    ],
-    [
-     "2026-11-29",
-     1331.4
     ]
    ],
-   "sma5": 1293.72,
-   "sma50": 1558.37,
-   "sma200": 1798.88,
+   "sma5": 1285.32,
+   "sma50": 1567.81,
+   "sma200": 1802.29,
    "donchianHaut20": 1580,
    "donchianBas20": 1241.4,
    "donchianHaut55": 1822.6,
    "donchianBas55": 1241.4,
-   "atr20": 35.9307,
-   "atrMoy250": 53.4871,
-   "rsi2": 78.6951,
+   "atr20": 36.1744,
+   "atrMoy250": 53.4755,
+   "rsi2": 71.7249,
    "alignement": "baissier",
-   "distanceCassureEnATR": 2.50482,
+   "distanceCassureEnATR": 2.00418,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.486Z"
+   "maj": "2026-11-30T07:31:26.539Z"
   },
   "HG=F": {
    "nom": "Cuivre",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 5.6265,
-   "prixDuMoment": 5.6265,
-   "heurePrix": "2026-11-30T03:17:03.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 5.517,
+   "prixDuMoment": 5.635,
+   "heurePrix": "2026-11-30T07:20:07.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     5.477
+    ],
     [
      "2026-11-23",
      5.627
@@ -1183,38 +1194,38 @@
     [
      "2026-11-27",
      5.517
-    ],
-    [
-     "2026-11-29",
-     5.6265
     ]
    ],
-   "sma5": 5.4931,
-   "sma50": 6.33046,
-   "sma200": 6.21399,
-   "donchianHaut20": 6.549,
+   "sma5": 5.4632,
+   "sma50": 6.35023,
+   "sma200": 6.21471,
+   "donchianHaut20": 6.636,
    "donchianBas20": 5.305,
    "donchianHaut55": 6.83,
    "donchianBas55": 5.305,
-   "atr20": 0.131857,
-   "atrMoy250": 0.118113,
-   "rsi2": 81.2874,
+   "atr20": 0.131639,
+   "atrMoy250": 0.117911,
+   "rsi2": 67.6502,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.488Z"
+   "maj": "2026-11-30T07:31:26.539Z"
   },
   "CL=F": {
    "nom": "Pétrole WTI",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 83.79,
-   "prixDuMoment": 83.79,
-   "heurePrix": "2026-11-30T03:17:04.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 83.08,
+   "prixDuMoment": 84.01,
+   "heurePrix": "2026-11-30T07:21:19.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     83.98
+    ],
     [
      "2026-11-23",
      80.17
@@ -1230,38 +1241,38 @@
     [
      "2026-11-27",
      83.08
-    ],
-    [
-     "2026-11-29",
-     83.79
     ]
    ],
-   "sma5": 82.554,
-   "sma50": 92.1672,
-   "sma200": 88.7604,
+   "sma5": 82.592,
+   "sma50": 92.4974,
+   "sma200": 88.6557,
    "donchianHaut20": 104.99,
    "donchianBas20": 79.07,
    "donchianHaut55": 110.48,
    "donchianBas55": 79.07,
-   "atr20": 3.96273,
-   "atrMoy250": 4.46261,
-   "rsi2": 70.8795,
+   "atr20": 4.11287,
+   "atrMoy250": 4.45307,
+   "rsi2": 54.1446,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.490Z"
+   "maj": "2026-11-30T07:31:26.541Z"
   },
   "BZ=F": {
    "nom": "Pétrole Brent",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 91.5,
-   "prixDuMoment": 91.5,
-   "heurePrix": "2026-11-30T03:17:04.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 95.44,
+   "prixDuMoment": 91.89,
+   "heurePrix": "2026-11-30T07:20:43.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     92.57
+    ],
     [
      "2026-11-23",
      89.37
@@ -1277,38 +1288,38 @@
     [
      "2026-11-27",
      95.44
-    ],
-    [
-     "2026-11-29",
-     91.5
     ]
    ],
-   "sma5": 92.464,
-   "sma50": 102.018,
-   "sma200": 95.196,
+   "sma5": 92.678,
+   "sma50": 102.265,
+   "sma200": 95.0761,
    "donchianHaut20": 118,
    "donchianBas20": 88.11,
    "donchianHaut55": 118,
    "donchianBas55": 88.11,
-   "atr20": 4.49843,
-   "atrMoy250": 4.50201,
-   "rsi2": 26.4501,
-   "alignement": "contradictoire",
-   "distanceCassureEnATR": null,
+   "atr20": 4.45888,
+   "atrMoy250": 4.48997,
+   "rsi2": 87.3477,
+   "alignement": "haussier",
+   "distanceCassureEnATR": 5.05957,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.491Z"
+   "maj": "2026-11-30T07:31:26.542Z"
   },
   "NG=F": {
    "nom": "Gaz naturel",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 3.443,
-   "prixDuMoment": 3.443,
-   "heurePrix": "2026-11-30T03:16:18.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 3.491,
+   "prixDuMoment": 3.432,
+   "heurePrix": "2026-11-30T07:21:25.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     3.411
+    ],
     [
      "2026-11-23",
      3.184
@@ -1324,45 +1335,38 @@
     [
      "2026-11-27",
      3.491
-    ],
-    [
-     "2026-11-29",
-     3.443
     ]
    ],
-   "sma5": 3.342,
-   "sma50": 3.0877,
-   "sma200": 2.96948,
-   "donchianHaut20": 3.696,
+   "sma5": 3.3356,
+   "sma50": 3.07708,
+   "sma200": 2.96835,
+   "donchianHaut20": 3.469,
    "donchianBas20": 2.83,
-   "donchianHaut55": 3.696,
+   "donchianHaut55": 3.469,
    "donchianBas55": 2.497,
-   "atr20": 0.184433,
-   "atrMoy250": 0.222055,
-   "rsi2": 63.4064,
+   "atr20": 0.189824,
+   "atrMoy250": 0.22217,
+   "rsi2": 81.942,
    "alignement": "haussier",
-   "distanceCassureEnATR": 1.37177,
-   "signalEntreeDuJour": null,
-   "theorique": {
-    "sens": "achat",
-    "dateEntree": "2026-11-29",
-    "prixEntree": 3.449,
-    "stopSuiveur": 2.97444,
-    "distanceStopEnATR": 2.54055,
-    "sortiePrevue": false
-   },
+   "distanceCassureEnATR": -0.115896,
+   "signalEntreeDuJour": "achat",
+   "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.491Z"
+   "maj": "2026-11-30T07:31:26.542Z"
   },
   "ZC=F": {
    "nom": "Maïs",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 463,
+   "derniereSeance": "2026-11-27",
+   "cloture": 446.75,
    "prixDuMoment": 463,
-   "heurePrix": "2026-11-30T03:16:38.000Z",
+   "heurePrix": "2026-11-30T07:21:11.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     434.5
+    ],
     [
      "2026-11-23",
      434.25
@@ -1378,38 +1382,38 @@
     [
      "2026-11-27",
      446.75
-    ],
-    [
-     "2026-11-29",
-     463
     ]
    ],
-   "sma5": 443.55,
-   "sma50": 470.45,
-   "sma200": 458.228,
+   "sma5": 437.85,
+   "sma50": 471.74,
+   "sma200": 458.069,
    "donchianHaut20": 455.5,
    "donchianBas20": 430.25,
    "donchianHaut55": 544.5,
    "donchianBas55": 430.25,
-   "atr20": 9.16375,
-   "atrMoy250": 8.42727,
-   "rsi2": 98.6705,
-   "alignement": "haussier",
-   "distanceCassureEnATR": -0.818442,
-   "signalEntreeDuJour": "achat",
+   "atr20": 8.725,
+   "atrMoy250": 8.41634,
+   "rsi2": 94.5858,
+   "alignement": "contradictoire",
+   "distanceCassureEnATR": null,
+   "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.492Z"
+   "maj": "2026-11-30T07:31:26.543Z"
   },
   "ZW=F": {
    "nom": "Blé",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 595,
-   "prixDuMoment": 595,
-   "heurePrix": "2026-11-30T03:16:30.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 566.5,
+   "prixDuMoment": 600,
+   "heurePrix": "2026-11-30T07:21:11.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     574.25
+    ],
     [
      "2026-11-23",
      577
@@ -1425,38 +1429,38 @@
     [
      "2026-11-27",
      566.5
-    ],
-    [
-     "2026-11-29",
-     595
     ]
    ],
-   "sma5": 574.75,
-   "sma50": 634.175,
-   "sma200": 630.236,
+   "sma5": 570.6,
+   "sma50": 636.56,
+   "sma200": 630.024,
    "donchianHaut20": 610,
    "donchianBas20": 558,
    "donchianHaut55": 736,
    "donchianBas55": 558,
-   "atr20": 15.7486,
-   "atrMoy250": 15.3474,
-   "rsi2": 92.699,
+   "atr20": 15.0512,
+   "atrMoy250": 15.3267,
+   "rsi2": 26.7509,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.493Z"
+   "maj": "2026-11-30T07:31:26.544Z"
   },
   "ZS=F": {
    "nom": "Soja",
    "type": "matiere",
    "frais": 0.08,
-   "derniereSeance": "2026-11-29",
-   "cloture": 1271.75,
-   "prixDuMoment": 1271.75,
-   "heurePrix": "2026-11-30T03:16:43.000Z",
+   "derniereSeance": "2026-11-27",
+   "cloture": 1266.25,
+   "prixDuMoment": 1269.5,
+   "heurePrix": "2026-11-30T07:21:01.000Z",
    "dernieresClotures": [
+    [
+     "2026-11-20",
+     1220.75
+    ],
     [
      "2026-11-23",
      1228.75
@@ -1472,35 +1476,24 @@
     [
      "2026-11-27",
      1266.25
-    ],
-    [
-     "2026-11-29",
-     1271.75
     ]
    ],
-   "sma5": 1248.95,
-   "sma50": 1253.95,
-   "sma200": 1201.93,
-   "donchianHaut20": 1273.5,
+   "sma5": 1238.75,
+   "sma50": 1254.59,
+   "sma200": 1201.25,
+   "donchianHaut20": 1247.75,
    "donchianBas20": 1178,
    "donchianHaut55": 1332.25,
    "donchianBas55": 1178,
-   "atr20": 18.9285,
-   "atrMoy250": 17.4821,
-   "rsi2": 98.7813,
+   "atr20": 19.5169,
+   "atrMoy250": 17.4733,
+   "rsi2": 98.3481,
    "alignement": "haussier",
-   "distanceCassureEnATR": 0.0924531,
-   "signalEntreeDuJour": null,
-   "theorique": {
-    "sens": "achat",
-    "dateEntree": "2026-11-29",
-    "prixEntree": 1265.75,
-    "stopSuiveur": 1216.96,
-    "distanceStopEnATR": 2.89469,
-    "sortiePrevue": false
-   },
+   "distanceCassureEnATR": -0.947899,
+   "signalEntreeDuJour": "achat",
+   "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.494Z"
+   "maj": "2026-11-30T07:31:26.544Z"
   },
   "KC=F": {
    "nom": "Café",
@@ -1554,14 +1547,14 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.494Z"
+   "maj": "2026-11-30T07:31:26.545Z"
   },
   "SB=F": {
    "nom": "Sucre",
    "type": "matiere",
    "frais": 0.08,
    "derniereSeance": "2026-11-27",
-   "cloture": 18.81,
+   "cloture": 18.77,
    "prixDuMoment": 18.81,
    "heurePrix": "2026-11-27T17:59:59.000Z",
    "dernieresClotures": [
@@ -1583,25 +1576,25 @@
     ],
     [
      "2026-11-27",
-     18.81
+     18.77
     ]
    ],
-   "sma5": 17.89,
-   "sma50": 18.9594,
-   "sma200": 16.0483,
+   "sma5": 17.882,
+   "sma50": 18.9586,
+   "sma200": 16.0481,
    "donchianHaut20": 19.8,
    "donchianBas20": 16.82,
    "donchianHaut55": 21.29,
    "donchianBas55": 16.82,
-   "atr20": 0.578183,
-   "atrMoy250": 0.415188,
-   "rsi2": 95.8109,
+   "atr20": 0.578683,
+   "atrMoy250": 0.41519,
+   "rsi2": 95.6237,
    "alignement": "haussier",
-   "distanceCassureEnATR": 1.71226,
+   "distanceCassureEnATR": 1.7799,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.495Z"
+   "maj": "2026-11-30T07:31:26.545Z"
   },
   "CC=F": {
    "nom": "Cacao",
@@ -1648,7 +1641,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.495Z"
+   "maj": "2026-11-30T07:31:26.546Z"
   },
   "EURUSD=X": {
    "nom": "EUR/USD",
@@ -1656,8 +1649,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 1.09721,
-   "prixDuMoment": 1.0917,
-   "heurePrix": "2026-11-30T03:27:01.000Z",
+   "prixDuMoment": 1.0921,
+   "heurePrix": "2026-11-30T07:31:02.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1702,7 +1695,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.497Z"
+   "maj": "2026-11-30T07:31:26.547Z"
   },
   "GBPUSD=X": {
    "nom": "GBP/USD",
@@ -1710,8 +1703,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 1.31074,
-   "prixDuMoment": 1.3081,
-   "heurePrix": "2026-11-30T03:27:01.000Z",
+   "prixDuMoment": 1.3079,
+   "heurePrix": "2026-11-30T07:31:02.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1756,7 +1749,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.497Z"
+   "maj": "2026-11-30T07:31:26.547Z"
   },
   "USDJPY=X": {
    "nom": "USD/JPY",
@@ -1764,8 +1757,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 159.281,
-   "prixDuMoment": 159.529,
-   "heurePrix": "2026-11-30T03:27:07.000Z",
+   "prixDuMoment": 159.623,
+   "heurePrix": "2026-11-30T07:31:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1803,7 +1796,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.498Z"
+   "maj": "2026-11-30T07:31:26.547Z"
   },
   "AUDUSD=X": {
    "nom": "AUD/USD",
@@ -1811,8 +1804,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 0.663596,
-   "prixDuMoment": 0.6644,
-   "heurePrix": "2026-11-30T03:26:01.000Z",
+   "prixDuMoment": 0.6633,
+   "heurePrix": "2026-11-30T07:30:02.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1857,7 +1850,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.498Z"
+   "maj": "2026-11-30T07:31:26.548Z"
   },
   "USDCAD=X": {
    "nom": "USD/CAD",
@@ -1866,7 +1859,7 @@
    "derniereSeance": "2026-11-27",
    "cloture": 1.42453,
    "prixDuMoment": 1.4263,
-   "heurePrix": "2026-11-30T03:27:07.000Z",
+   "heurePrix": "2026-11-30T07:31:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1904,7 +1897,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "achat en cours",
-   "maj": "2026-11-30T03:27:09.499Z"
+   "maj": "2026-11-30T07:31:26.548Z"
   },
   "USDCHF=X": {
    "nom": "USD/CHF",
@@ -1912,8 +1905,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 0.8345,
-   "prixDuMoment": 0.8379,
-   "heurePrix": "2026-11-30T03:27:07.000Z",
+   "prixDuMoment": 0.8388,
+   "heurePrix": "2026-11-30T07:31:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1958,7 +1951,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "achat en cours",
-   "maj": "2026-11-30T03:27:09.500Z"
+   "maj": "2026-11-30T07:31:26.549Z"
   },
   "NZDUSD=X": {
    "nom": "NZD/USD",
@@ -1966,8 +1959,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 0.547073,
-   "prixDuMoment": 0.5457,
-   "heurePrix": "2026-11-30T03:26:01.000Z",
+   "prixDuMoment": 0.5452,
+   "heurePrix": "2026-11-30T07:30:02.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -2012,7 +2005,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.500Z"
+   "maj": "2026-11-30T07:31:26.549Z"
   },
   "EURGBP=X": {
    "nom": "EUR/GBP",
@@ -2020,8 +2013,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 0.83689,
-   "prixDuMoment": 0.8343,
-   "heurePrix": "2026-11-30T03:27:07.000Z",
+   "prixDuMoment": 0.8347,
+   "heurePrix": "2026-11-30T07:31:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -2066,7 +2059,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.501Z"
+   "maj": "2026-11-30T07:31:26.550Z"
   },
   "EURJPY=X": {
    "nom": "EUR/JPY",
@@ -2074,8 +2067,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 174.724,
-   "prixDuMoment": 174.116,
-   "heurePrix": "2026-11-30T03:27:08.000Z",
+   "prixDuMoment": 174.24,
+   "heurePrix": "2026-11-30T07:31:25.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -2113,7 +2106,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.501Z"
+   "maj": "2026-11-30T07:31:26.550Z"
   },
   "EURCHF=X": {
    "nom": "EUR/CHF",
@@ -2121,8 +2114,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-27",
    "cloture": 0.9155,
-   "prixDuMoment": 0.9145,
-   "heurePrix": "2026-11-30T03:27:07.000Z",
+   "prixDuMoment": 0.9156,
+   "heurePrix": "2026-11-30T07:31:25.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -2160,21 +2153,17 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.502Z"
+   "maj": "2026-11-30T07:31:26.551Z"
   },
   "BTC-USD": {
    "nom": "Bitcoin",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 59321.4,
-   "prixDuMoment": 60343.3,
-   "heurePrix": "2026-11-30T03:27:06.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 59959.5,
+   "prixDuMoment": 59788.9,
+   "heurePrix": "2026-11-30T07:31:20.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     59747.8
-    ],
     [
      "2026-11-25",
      60378.2
@@ -2190,38 +2179,38 @@
     [
      "2026-11-28",
      59321.4
+    ],
+    [
+     "2026-11-29",
+     59959.5
     ]
    ],
-   "sma5": 59961.7,
-   "sma50": 73777.8,
-   "sma200": 71705.1,
-   "donchianHaut20": 76096.7,
+   "sma5": 60004,
+   "sma50": 73318.8,
+   "sma200": 71608.6,
+   "donchianHaut20": 75505.3,
    "donchianBas20": 55149.6,
    "donchianHaut55": 86971.8,
    "donchianBas55": 55149.6,
-   "atr20": 2736.47,
-   "atrMoy250": 2193.84,
-   "rsi2": 12.3625,
+   "atr20": 2730.76,
+   "atrMoy250": 2192.8,
+   "rsi2": 59.3578,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.504Z"
+   "maj": "2026-11-30T07:31:26.552Z"
   },
   "ETH-USD": {
    "nom": "Ethereum",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 1645.99,
-   "prixDuMoment": 1670.11,
-   "heurePrix": "2026-11-30T03:26:59.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 1654.65,
+   "prixDuMoment": 1665.91,
+   "heurePrix": "2026-11-30T07:31:15.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     1677.69
-    ],
     [
      "2026-11-25",
      1690.77
@@ -2237,38 +2226,38 @@
     [
      "2026-11-28",
      1645.99
+    ],
+    [
+     "2026-11-29",
+     1654.65
     ]
    ],
-   "sma5": 1672.66,
-   "sma50": 2134.17,
-   "sma200": 2103.09,
-   "donchianHaut20": 2242.64,
+   "sma5": 1668.05,
+   "sma50": 2117.18,
+   "sma200": 2100.08,
+   "donchianHaut20": 2157.23,
    "donchianBas20": 1538.6,
-   "donchianHaut55": 2738.26,
+   "donchianHaut55": 2736.79,
    "donchianBas55": 1538.6,
-   "atr20": 98.9112,
-   "atrMoy250": 86.8863,
-   "rsi2": 7.8607,
+   "atr20": 97.6355,
+   "atrMoy250": 86.7918,
+   "rsi2": 38.4346,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.506Z"
+   "maj": "2026-11-30T07:31:26.554Z"
   },
   "SOL-USD": {
    "nom": "Solana",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 70.4583,
-   "prixDuMoment": 71.87,
-   "heurePrix": "2026-11-30T03:27:01.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 71.3433,
+   "prixDuMoment": 71.82,
+   "heurePrix": "2026-11-30T07:31:18.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     69.6358
-    ],
     [
      "2026-11-25",
      70.3932
@@ -2284,38 +2273,38 @@
     [
      "2026-11-28",
      70.4583
+    ],
+    [
+     "2026-11-29",
+     71.3433
     ]
    ],
-   "sma5": 70.6001,
-   "sma50": 89.7462,
-   "sma200": 87.639,
-   "donchianHaut20": 89.753,
+   "sma5": 70.9416,
+   "sma50": 88.9723,
+   "sma200": 87.5403,
+   "donchianHaut20": 88.2285,
    "donchianBas20": 65.2031,
-   "donchianHaut55": 122.161,
+   "donchianHaut55": 121.944,
    "donchianBas55": 65.2031,
-   "atr20": 4.21068,
-   "atrMoy250": 3.7971,
-   "rsi2": 32.3547,
+   "atr20": 4.16952,
+   "atrMoy250": 3.79374,
+   "rsi2": 64.9312,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.507Z"
+   "maj": "2026-11-30T07:31:26.554Z"
   },
   "XRP-USD": {
    "nom": "XRP",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 0.939012,
-   "prixDuMoment": 0.9425,
-   "heurePrix": "2026-11-30T03:27:02.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 0.93899,
+   "prixDuMoment": 0.9437,
+   "heurePrix": "2026-11-30T07:31:20.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     0.924372
-    ],
     [
      "2026-11-25",
      0.936945
@@ -2331,38 +2320,38 @@
     [
      "2026-11-28",
      0.939012
+    ],
+    [
+     "2026-11-29",
+     0.93899
     ]
    ],
-   "sma5": 0.938247,
-   "sma50": 1.1625,
-   "sma200": 1.22399,
-   "donchianHaut20": 1.16735,
+   "sma5": 0.941171,
+   "sma50": 1.15324,
+   "sma200": 1.22155,
+   "donchianHaut20": 1.12267,
    "donchianBas20": 0.866374,
    "donchianHaut55": 1.52854,
    "donchianBas55": 0.866374,
-   "atr20": 0.0535357,
-   "atrMoy250": 0.0533432,
-   "rsi2": 37.6384,
+   "atr20": 0.052595,
+   "atrMoy250": 0.0532665,
+   "rsi2": 37.5379,
    "alignement": "baissier",
-   "distanceCassureEnATR": 1.35681,
+   "distanceCassureEnATR": 1.38066,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.508Z"
+   "maj": "2026-11-30T07:31:26.555Z"
   },
   "BNB-USD": {
    "nom": "BNB",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 551.68,
-   "prixDuMoment": 558.3,
-   "heurePrix": "2026-11-30T03:26:49.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 554.541,
+   "prixDuMoment": 554.65,
+   "heurePrix": "2026-11-30T07:30:40.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     547.74
-    ],
     [
      "2026-11-25",
      553.567
@@ -2378,38 +2367,38 @@
     [
      "2026-11-28",
      551.68
+    ],
+    [
+     "2026-11-29",
+     554.541
     ]
    ],
-   "sma5": 552.066,
-   "sma50": 670.313,
-   "sma200": 653.045,
-   "donchianHaut20": 700.671,
+   "sma5": 553.426,
+   "sma50": 666.408,
+   "sma200": 652.461,
+   "donchianHaut20": 691.392,
    "donchianBas20": 506.438,
    "donchianHaut55": 808.433,
    "donchianBas55": 506.438,
-   "atr20": 23.6135,
-   "atrMoy250": 19.0492,
-   "rsi2": 30.4951,
+   "atr20": 23.3836,
+   "atrMoy250": 19.0528,
+   "rsi2": 68.089,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.509Z"
+   "maj": "2026-11-30T07:31:26.556Z"
   },
   "ADA-USD": {
    "nom": "Cardano",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 0.145568,
-   "prixDuMoment": 0.14506,
-   "heurePrix": "2026-11-30T03:26:45.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 0.144215,
+   "prixDuMoment": 0.14452,
+   "heurePrix": "2026-11-30T07:31:20.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     0.144353
-    ],
     [
      "2026-11-25",
      0.145761
@@ -2425,38 +2414,38 @@
     [
      "2026-11-28",
      0.145568
+    ],
+    [
+     "2026-11-29",
+     0.144215
     ]
    ],
-   "sma5": 0.146468,
-   "sma50": 0.187515,
-   "sma200": 0.196587,
+   "sma5": 0.14644,
+   "sma50": 0.185414,
+   "sma200": 0.195984,
    "donchianHaut20": 0.182658,
    "donchianBas20": 0.134019,
    "donchianHaut55": 0.281267,
    "donchianBas55": 0.134019,
-   "atr20": 0.00983192,
-   "atrMoy250": 0.011395,
-   "rsi2": 24.1065,
+   "atr20": 0.00967033,
+   "atrMoy250": 0.0113722,
+   "rsi2": 14.3978,
    "alignement": "baissier",
-   "distanceCassureEnATR": 1.17464,
+   "distanceCassureEnATR": 1.05436,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.510Z"
+   "maj": "2026-11-30T07:31:26.556Z"
   },
   "DOGE-USD": {
    "nom": "Dogecoin",
    "type": "crypto",
    "frais": 0.15,
-   "derniereSeance": "2026-11-28",
-   "cloture": 0.056697,
-   "prixDuMoment": 0.05776,
-   "heurePrix": "2026-11-30T03:26:38.000Z",
+   "derniereSeance": "2026-11-29",
+   "cloture": 0.057421,
+   "prixDuMoment": 0.0579,
+   "heurePrix": "2026-11-30T07:30:40.000Z",
    "dernieresClotures": [
-    [
-     "2026-11-24",
-     0.055248
-    ],
     [
      "2026-11-25",
      0.055968
@@ -2472,31 +2461,35 @@
     [
      "2026-11-28",
      0.056697
+    ],
+    [
+     "2026-11-29",
+     0.057421
     ]
    ],
-   "sma5": 0.056393,
-   "sma50": 0.0707313,
-   "sma200": 0.0807658,
-   "donchianHaut20": 0.071525,
+   "sma5": 0.0568276,
+   "sma50": 0.0701654,
+   "sma200": 0.0804894,
+   "donchianHaut20": 0.070753,
    "donchianBas20": 0.051139,
-   "donchianHaut55": 0.097357,
+   "donchianHaut55": 0.097027,
    "donchianBas55": 0.051139,
-   "atr20": 0.0033526,
-   "atrMoy250": 0.00382912,
-   "rsi2": 45.4078,
+   "atr20": 0.00333602,
+   "atrMoy250": 0.00382054,
+   "rsi2": 68.8023,
    "alignement": "baissier",
-   "distanceCassureEnATR": 1.65782,
+   "distanceCassureEnATR": 1.88308,
    "signalEntreeDuJour": null,
    "theorique": {
     "sens": "vente",
     "dateEntree": "2026-11-06",
     "prixEntree": 0.071002,
-    "stopSuiveur": 0.0611968,
-    "distanceStopEnATR": 1.34218,
+    "stopSuiveur": 0.0611471,
+    "distanceStopEnATR": 1.11692,
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.511Z"
+   "maj": "2026-11-30T07:31:26.557Z"
   },
   "AAPL": {
    "nom": "Apple",
@@ -2550,7 +2543,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.511Z"
+   "maj": "2026-11-30T07:31:26.558Z"
   },
   "MSFT": {
    "nom": "Microsoft",
@@ -2597,7 +2590,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.512Z"
+   "maj": "2026-11-30T07:31:26.559Z"
   },
   "NVDA": {
    "nom": "Nvidia",
@@ -2644,7 +2637,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.513Z"
+   "maj": "2026-11-30T07:31:26.559Z"
   },
   "AMZN": {
    "nom": "Amazon",
@@ -2691,7 +2684,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.513Z"
+   "maj": "2026-11-30T07:31:26.560Z"
   },
   "GOOGL": {
    "nom": "Alphabet",
@@ -2745,7 +2738,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.514Z"
+   "maj": "2026-11-30T07:31:26.560Z"
   },
   "META": {
    "nom": "Meta",
@@ -2792,7 +2785,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.514Z"
+   "maj": "2026-11-30T07:31:26.561Z"
   },
   "TSLA": {
    "nom": "Tesla",
@@ -2839,7 +2832,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.515Z"
+   "maj": "2026-11-30T07:31:26.561Z"
   },
   "AVGO": {
    "nom": "Broadcom",
@@ -2886,7 +2879,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.516Z"
+   "maj": "2026-11-30T07:31:26.562Z"
   },
   "AMD": {
    "nom": "AMD",
@@ -2933,7 +2926,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.516Z"
+   "maj": "2026-11-30T07:31:26.562Z"
   },
   "NFLX": {
    "nom": "Netflix",
@@ -2987,7 +2980,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.517Z"
+   "maj": "2026-11-30T07:31:26.563Z"
   },
   "ORCL": {
    "nom": "Oracle",
@@ -3041,7 +3034,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.517Z"
+   "maj": "2026-11-30T07:31:26.563Z"
   },
   "JPM": {
    "nom": "JPMorgan",
@@ -3088,7 +3081,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.518Z"
+   "maj": "2026-11-30T07:31:26.564Z"
   },
   "BAC": {
    "nom": "Bank of America",
@@ -3142,7 +3135,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.519Z"
+   "maj": "2026-11-30T07:31:26.564Z"
   },
   "V": {
    "nom": "Visa",
@@ -3189,7 +3182,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.519Z"
+   "maj": "2026-11-30T07:31:26.565Z"
   },
   "MA": {
    "nom": "Mastercard",
@@ -3236,7 +3229,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.520Z"
+   "maj": "2026-11-30T07:31:26.565Z"
   },
   "UNH": {
    "nom": "UnitedHealth",
@@ -3283,7 +3276,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.521Z"
+   "maj": "2026-11-30T07:31:26.566Z"
   },
   "LLY": {
    "nom": "Eli Lilly",
@@ -3330,7 +3323,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.521Z"
+   "maj": "2026-11-30T07:31:26.566Z"
   },
   "JNJ": {
    "nom": "Johnson & Johnson",
@@ -3377,7 +3370,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.522Z"
+   "maj": "2026-11-30T07:31:26.566Z"
   },
   "XOM": {
    "nom": "ExxonMobil",
@@ -3424,7 +3417,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "achat en cours",
-   "maj": "2026-11-30T03:27:09.522Z"
+   "maj": "2026-11-30T07:31:26.567Z"
   },
   "WMT": {
    "nom": "Walmart",
@@ -3471,7 +3464,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.523Z"
+   "maj": "2026-11-30T07:31:26.567Z"
   },
   "COST": {
    "nom": "Costco",
@@ -3518,7 +3511,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.523Z"
+   "maj": "2026-11-30T07:31:26.568Z"
   },
   "PG": {
    "nom": "Procter & Gamble",
@@ -3572,7 +3565,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.524Z"
+   "maj": "2026-11-30T07:31:26.568Z"
   },
   "KO": {
    "nom": "Coca-Cola",
@@ -3619,7 +3612,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.525Z"
+   "maj": "2026-11-30T07:31:26.569Z"
   },
   "PEP": {
    "nom": "PepsiCo",
@@ -3666,7 +3659,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.525Z"
+   "maj": "2026-11-30T07:31:26.569Z"
   },
   "HD": {
    "nom": "Home Depot",
@@ -3713,7 +3706,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.526Z"
+   "maj": "2026-11-30T07:31:26.569Z"
   },
   "MC.PA": {
    "nom": "LVMH",
@@ -3760,7 +3753,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.526Z"
+   "maj": "2026-11-30T07:31:26.570Z"
   },
   "TTE.PA": {
    "nom": "TotalEnergies",
@@ -3807,7 +3800,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.527Z"
+   "maj": "2026-11-30T07:31:26.570Z"
   },
   "AIR.PA": {
    "nom": "Airbus",
@@ -3854,7 +3847,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.527Z"
+   "maj": "2026-11-30T07:31:26.571Z"
   },
   "OR.PA": {
    "nom": "L'Oréal",
@@ -3908,7 +3901,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.528Z"
+   "maj": "2026-11-30T07:31:26.571Z"
   },
   "SAN.PA": {
    "nom": "Sanofi",
@@ -3955,7 +3948,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.529Z"
+   "maj": "2026-11-30T07:31:26.572Z"
   },
   "BNP.PA": {
    "nom": "BNP Paribas",
@@ -4002,7 +3995,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.529Z"
+   "maj": "2026-11-30T07:31:26.572Z"
   },
   "SU.PA": {
    "nom": "Schneider Electric",
@@ -4056,7 +4049,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.530Z"
+   "maj": "2026-11-30T07:31:26.573Z"
   },
   "RMS.PA": {
    "nom": "Hermès",
@@ -4110,7 +4103,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.530Z"
+   "maj": "2026-11-30T07:31:26.573Z"
   },
   "SAF.PA": {
    "nom": "Safran",
@@ -4157,7 +4150,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.531Z"
+   "maj": "2026-11-30T07:31:26.574Z"
   },
   "SAP.DE": {
    "nom": "SAP",
@@ -4204,7 +4197,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.532Z"
+   "maj": "2026-11-30T07:31:26.574Z"
   },
   "SIE.DE": {
    "nom": "Siemens",
@@ -4251,7 +4244,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.532Z"
+   "maj": "2026-11-30T07:31:26.575Z"
   },
   "ALV.DE": {
    "nom": "Allianz",
@@ -4298,7 +4291,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.533Z"
+   "maj": "2026-11-30T07:31:26.575Z"
   },
   "ASML.AS": {
    "nom": "ASML",
@@ -4345,7 +4338,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.534Z"
+   "maj": "2026-11-30T07:31:26.576Z"
   },
   "NESN.SW": {
    "nom": "Nestlé",
@@ -4392,7 +4385,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.534Z"
+   "maj": "2026-11-30T07:31:26.576Z"
   },
   "NOVN.SW": {
    "nom": "Novartis",
@@ -4439,7 +4432,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.535Z"
+   "maj": "2026-11-30T07:31:26.576Z"
   },
   "SHEL.L": {
    "nom": "Shell",
@@ -4486,7 +4479,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.535Z"
+   "maj": "2026-11-30T07:31:26.577Z"
   },
   "AZN.L": {
    "nom": "AstraZeneca",
@@ -4533,7 +4526,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.536Z"
+   "maj": "2026-11-30T07:31:26.577Z"
   },
   "HSBA.L": {
    "nom": "HSBC",
@@ -4580,7 +4573,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.537Z"
+   "maj": "2026-11-30T07:31:26.578Z"
   },
   "TSM": {
    "nom": "TSMC",
@@ -4627,7 +4620,7 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.537Z"
+   "maj": "2026-11-30T07:31:26.578Z"
   },
   "NVO": {
    "nom": "Novo Nordisk",
@@ -4681,7 +4674,7 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-11-30T03:27:09.538Z"
+   "maj": "2026-11-30T07:31:26.579Z"
   }
  }
 }

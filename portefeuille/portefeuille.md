@@ -1,14 +1,14 @@
 # Portefeuille fictif — 100,06 € (+0,06 %)
-Mis à jour le 2026-11-30 03:27 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+Mis à jour le 2026-11-30 07:31 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
 **Dernière décision du trader (2026-11-30)** : Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment.
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,0917 | 1,1085 | 0,05 € |
-| Or | Vente | 0,002701 | 3 703,2 | 3 703,9 | 3 743,64 | -0,01 € |
-| Gaz naturel | Achat | 2,4363 | 3,427 | 3,443 | 3,0165 | 0,03 € |
+| EUR/USD | Vente | 22,85 | 1,0943 | 1,0921 | 1,1085 | 0,04 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 692,3 | 3 743,64 | 0,02 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,432 | 3,0165 | 0,01 € |
 | Maïs | Achat | 0,02161 | 463 | 463 | 439,28 | -0,01 € |
 
 ## Ordres en attente (marché fermé)
