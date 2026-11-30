@@ -1,8 +1,8 @@
 {
  "capitalDepart": 100,
  "depart": "2026-11-28",
- "cash": 99.97281932521709,
- "pic": 100.0025186764005,
+ "cash": 99.96481378058606,
+ "pic": 100.06130234333851,
  "positions": [
   {
    "sym": "EURUSD=X",
@@ -14,7 +14,7 @@
    "stopInitial": 1.10848,
    "frais": 0.0125,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1795999310937
+   "verif": 1796009228061
   },
   {
    "sym": "GC=F",
@@ -26,7 +26,7 @@
    "stopInitial": 3743.64,
    "frais": 0.008001375948094674,
    "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
-   "verif": 1795999310938
+   "verif": 1796009228061
   },
   {
    "sym": "NG=F",
@@ -38,20 +38,22 @@
    "stopInitial": 3.0165,
    "frais": 0.006679298834808897,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.",
-   "verif": 1795999311175
-  }
- ],
- "attente": [
+   "verif": 1796009228061
+  },
   {
-   "action": "ouvrir",
-   "symbole": "ZC=F",
-   "sens": "achat",
+   "sym": "ZC=F",
+   "sens": 1,
+   "qty": 0.021613241444485863,
+   "entree": 463,
+   "dateEntree": "2026-11-30T03:16:38.000Z",
    "stop": 439.28,
-   "risque_pct": 1,
+   "stopInitial": 439.28,
+   "frais": 0.008005544631037564,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.",
-   "recu": "2026-11-30T00:41:50.129Z"
+   "verif": 1796009228062
   }
  ],
+ "attente": [],
  "historique": [],
  "journal": [
   {
@@ -83,6 +85,11 @@
    "t": "2026-11-30T00:41:50.129Z",
    "type": "entrée",
    "msg": "Gaz naturel : ACHAT de 2,4363 à 3,427, stop 3,0165 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491."
+  },
+  {
+   "t": "2026-11-30T03:27:07.636Z",
+   "type": "entrée",
+   "msg": "Maïs : ACHAT de 0,02161 à 463, stop 439,28 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital."
   }
  ],
  "courbe": [
@@ -96,26 +103,26 @@
   ],
   [
    "2026-11-30",
-   100.0025186764005
+   100.06130234333851
   ]
  ],
- "maj": "2026-11-30T00:41:50.129Z",
+ "maj": "2026-11-30T03:27:07.636Z",
  "cours": {
   "GC=F": {
-   "prix": 3703.2,
-   "heure": "2026-11-30T00:31:49.000Z"
+   "prix": 3703.9,
+   "heure": "2026-11-30T03:17:06.000Z"
   },
   "EURUSD=X": {
-   "prix": 1.093,
-   "heure": "2026-11-30T00:41:02.000Z"
+   "prix": 1.0917,
+   "heure": "2026-11-30T03:27:01.000Z"
   },
   "NG=F": {
-   "prix": 3.427,
-   "heure": "2026-11-30T00:31:18.000Z"
+   "prix": 3.443,
+   "heure": "2026-11-30T03:16:18.000Z"
   },
   "ZC=F": {
    "prix": 463,
-   "heure": "2026-11-27T18:04:58.000Z"
+   "heure": "2026-11-30T03:16:38.000Z"
   }
  },
  "dernierResume": {
