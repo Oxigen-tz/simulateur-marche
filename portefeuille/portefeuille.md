@@ -1,20 +1,25 @@
-# Portefeuille fictif — 100,00 € (-0 %)
-Mis à jour le 2026-11-29 22:48 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 100,00 € (+0 %)
+Mis à jour le 2026-11-30 00:41 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
-**Dernière décision du trader (2026-11-29)** : Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal.
+**Dernière décision du trader (2026-11-30)** : Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment.
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,0939 | 1,1085 | -0,00 € |
+| EUR/USD | Vente | 22,85 | 1,0943 | 1,093 | 1,1085 | 0,02 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 703,2 | 3 743,64 | -0,01 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,427 | 3,0165 | -0,01 € |
 
 ## Ordres en attente (marché fermé)
-- Or : ouvrir vente, stop 3743.64 (reçu le 2026-11-29 22:19 UTC)
+- Maïs : ouvrir achat, stop 439.28 (reçu le 2026-11-30 00:41 UTC)
 
 ## Trades clôturés
 Aucun pour l'instant.
 
 ## Journal (20 derniers événements)
+- 2026-11-30 00:41 · entrée · Gaz naturel : ACHAT de 2,4363 à 3,427, stop 3,0165 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.
+- 2026-11-30 00:41 · entrée · Or : VENTE à découvert de 0,002701 à 3 703,2, stop 3 743,64 (risque +1 % du capital). Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.
+- 2026-11-30 00:41 · trader · Décision du 2026-11-30 : Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment.
 - 2026-11-29 22:19 · entrée · EUR/USD : VENTE à découvert de 22,85 à 1,0943, stop 1,1085 (risque +1 % du capital). Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.
 - 2026-11-29 22:19 · trader · Décision du 2026-11-29 : Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal.
 - 2026-11-28 00:31 · trader · Décision du 2026-11-28 : Aucun ordre aujourd'hui. Le portefeuille fictif n'existe pas encore : il démarre avec 100 € et aucune position. La fiche (Donchian 55/20 + filtre SMA50/200, datée du 28/11, valide car VIX à 23,81) et l'analyse du jour (samedi, dernières clôtures du 27/11) ne constatent aucun signal d'entrée sur les 6 actifs, et l'alternative RSI(2) n'en donne aucun non plus. Les shorts sur l'or (entrée le 17/11) et sur l'EUR/USD (entrée vers le 13/11) sont des positions théoriques ouvertes avant le démarrage du portefeuille : la fiche n'autorise pas à les rattraper, il n'y a donc ni stop à déplacer ni position à fermer.

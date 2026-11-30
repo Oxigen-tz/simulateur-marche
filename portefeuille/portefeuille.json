@@ -1,8 +1,8 @@
 {
  "capitalDepart": 100,
  "depart": "2026-11-28",
- "cash": 99.9875,
- "pic": 100,
+ "cash": 99.97281932521709,
+ "pic": 100.0025186764005,
  "positions": [
   {
    "sym": "EURUSD=X",
@@ -14,18 +14,42 @@
    "stopInitial": 1.10848,
    "frais": 0.0125,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1795992531865
+   "verif": 1795999310937
+  },
+  {
+   "sym": "GC=F",
+   "sens": -1,
+   "qty": 0.002700831695592553,
+   "entree": 3703.2,
+   "dateEntree": "2026-11-30T00:31:49.000Z",
+   "stop": 3743.64,
+   "stopInitial": 3743.64,
+   "frais": 0.008001375948094674,
+   "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
+   "verif": 1795999310938
+  },
+  {
+   "sym": "NG=F",
+   "sens": 1,
+   "qty": 2.43627766078527,
+   "entree": 3.427,
+   "dateEntree": "2026-11-30T00:31:18.000Z",
+   "stop": 3.0165,
+   "stopInitial": 3.0165,
+   "frais": 0.006679298834808897,
+   "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.",
+   "verif": 1795999311175
   }
  ],
  "attente": [
   {
    "action": "ouvrir",
-   "symbole": "GC=F",
-   "sens": "vente",
-   "stop": 3743.64,
+   "symbole": "ZC=F",
+   "sens": "achat",
+   "stop": 439.28,
    "risque_pct": 1,
-   "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
-   "recu": "2026-11-29T22:19:28.173Z"
+   "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.",
+   "recu": "2026-11-30T00:41:50.129Z"
   }
  ],
  "historique": [],
@@ -44,6 +68,21 @@
    "t": "2026-11-29T22:19:28.173Z",
    "type": "entrée",
    "msg": "EUR/USD : VENTE à découvert de 22,85 à 1,0943, stop 1,1085 (risque +1 % du capital). Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux."
+  },
+  {
+   "t": "2026-11-30T00:41:50.129Z",
+   "type": "trader",
+   "msg": "Décision du 2026-11-30 : Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment."
+  },
+  {
+   "t": "2026-11-30T00:41:50.129Z",
+   "type": "entrée",
+   "msg": "Or : VENTE à découvert de 0,002701 à 3 703,2, stop 3 743,64 (risque +1 % du capital). Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux."
+  },
+  {
+   "t": "2026-11-30T00:41:50.129Z",
+   "type": "entrée",
+   "msg": "Gaz naturel : ACHAT de 2,4363 à 3,427, stop 3,0165 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491."
   }
  ],
  "courbe": [
@@ -54,21 +93,33 @@
   [
    "2026-11-29",
    99.99663826190259
+  ],
+  [
+   "2026-11-30",
+   100.0025186764005
   ]
  ],
- "maj": "2026-11-29T22:48:51.448Z",
+ "maj": "2026-11-30T00:41:50.129Z",
  "cours": {
   "GC=F": {
-   "prix": 3668.5,
-   "heure": "2026-11-27T19:44:58.000Z"
+   "prix": 3703.2,
+   "heure": "2026-11-30T00:31:49.000Z"
   },
   "EURUSD=X": {
-   "prix": 1.0939,
-   "heure": "2026-11-29T22:48:00.000Z"
+   "prix": 1.093,
+   "heure": "2026-11-30T00:41:02.000Z"
+  },
+  "NG=F": {
+   "prix": 3.427,
+   "heure": "2026-11-30T00:31:18.000Z"
+  },
+  "ZC=F": {
+   "prix": 463,
+   "heure": "2026-11-27T18:04:58.000Z"
   }
  },
  "dernierResume": {
-  "date": "2026-11-29",
-  "texte": "Indicateurs du 29/11 à jour, aucune cassure du jour. La fiche autorise le rattrapage (paramètre du propriétaire) : l'or et l'EUR/USD ont une vente théorique en cours, sans sortie prévue, avec alignement baissier et stop suiveur à moins de 4 ATR. J'ouvre donc deux ventes avec le stop suiveur de la fiche. Le courtier plafonnera la taille à 25 % du capital. Aucune autre ouverture : S&P 500, CAC 40, bitcoin et WTI n'ont pas de signal."
+  "date": "2026-11-30",
+  "texte": "Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment."
  }
 }
