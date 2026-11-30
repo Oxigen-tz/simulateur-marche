@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-30",
+  "resume": "Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment.",
+  "ordres": [
+    { "action": "ouvrir", "symbole": "NG=F", "sens": "achat", "stop": 3.0165, "risque_pct": 1, "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491." },
+    { "action": "ouvrir", "symbole": "ZC=F", "sens": "achat", "stop": 439.28, "risque_pct": 1, "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital." }
+  ]
+}

@@ -22,19 +22,20 @@ window.AGENT_CONTENT = {
     why: "à préférer si les indices continuent d'alterner chutes et rebonds sans direction. Achat si RSI(2) < 10 au-dessus de la MM 200, revente au-dessus de la MM 5 ou après 10 séances ; vente à découvert à demi-taille si RSI(2) > 95 sous la MM 200. Niveau de preuve plus faible (sources de praticiens)."
   },
   analysis: {
-    date: '29/11/2026',
-    intro: "Dimanche : aucune nouvelle séance, seul le bitcoin a coté, les autres prix sont ceux du 27/11. Le trader ouvre deux ventes à découvert par rattrapage (or, stop 3 743,64 ; EUR/USD, stop 1,10848), exécutées par le courtier à l'ouverture de lundi sous réserve du filtre de gap ; aucun autre ordre.",
+    date: '30/11/2026',
+    intro: "Lundi : les prix restent ceux du 27/11 (pas d'ouverture disponible). Trois cassures haussières sur les matières premières (gaz naturel, maïs, soja) ; le trader ouvre le gaz naturel (stop 3,0165) et le maïs (stop 439,28), et écarte le soja pour respecter le plafond de 3 matières premières.",
     rows: [
-      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Prix sous la MM 200 mais MM 50 au-dessus : signaux contradictoires. RSI(2) ≈ 79 : pas de vente RSI(2).' },
-      { asset: 'CAC 40', price: '8 156,09', signal: 'Conditions partielles', cls: 'warn', detail: 'Alignement baissier mais la clôture reste au-dessus du plus bas 20 j (7 928) : pas de cassure. RSI(2) ≈ 84.' },
-      { asset: 'Or', price: '3 668,50', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Vente théorique du 17/11 vers 3 859,5, stop suiveur 3 743,64 (très proche, 0,69 ATR). Taille plafonnée à 25 % du capital, risque réel ≈ 0,5 %.' },
-      { asset: 'EUR/USD', price: '1,0942', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Vente théorique du 17/09 vers 1,1475, stop suiveur 1,10848 (2,14 ATR). Risque réel ≈ 0,3 % ; barre du dimanche à reconfirmer lundi.' },
-      { asset: 'Bitcoin', price: '59 263', signal: 'Pas de position', cls: 'muted', detail: 'MM 50 au-dessus de la MM 200 : pas d\'alignement vendeur, pas de cassure basse.' },
-      { asset: 'Pétrole WTI', price: '83,08', signal: 'Pas de position', cls: 'muted', detail: 'Structure contradictoire, aucun signal.' },
-      { asset: 'DAX (RSI 2)', price: '—', signal: 'Aucun', cls: 'muted', detail: 'Au-dessus de la MM 200, RSI(2) ≈ 78 : pas de survente.' },
-      { asset: 'Nasdaq-100 (RSI 2)', price: '26 726,39', signal: 'Aucun', cls: 'muted', detail: 'RSI(2) ≈ 73 : il faudrait > 95 pour vendre.' },
+      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Prix sous la MM 200 mais MM 50 au-dessus : signaux contradictoires.' },
+      { asset: 'CAC 40', price: '8 156,09', signal: 'Conditions partielles', cls: 'warn', detail: 'Alignement baissier mais cassure basse encore à 2,2 ATR.' },
+      { asset: 'Gaz naturel', price: '3,491', signal: 'Achat', cls: 'up', detail: 'Cassure du plus haut 20 j, MM 50 > MM 200, prix > MM 200. Stop initial 3,0165, risque 1 %.' },
+      { asset: 'Maïs', price: '463', signal: 'Achat', cls: 'up', detail: 'Mêmes trois conditions. Stop 439,28 ; taille plafonnée à 10 %, risque réel ≈ 0,5 %.' },
+      { asset: 'Soja', price: '1 266,25', signal: 'Achat écarté', cls: 'warn', detail: 'Signal valide (stop 1 217,46) mais pari proche du maïs et plafond de famille atteint.' },
+      { asset: 'Or', price: '3 668,50', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Ordre de rattrapage déjà en attente, stop très proche.' },
+      { asset: 'EUR/USD', price: '1,0942', signal: 'Vente (en cours)', cls: 'down', detail: 'Position à environ 25 % du capital, gérée par son stop 1,10848.' },
+      { asset: 'Bitcoin', price: '59 263', signal: 'Pas de position', cls: 'muted', detail: 'MM 50 au-dessus de la MM 200 : pas d\'alignement vendeur.' },
+      { asset: 'Indices (RSI 2)', price: '—', signal: 'Aucun', cls: 'muted', detail: 'Aucun des 4 indices ne donne de signal RSI(2).' },
     ],
-    watch: "À surveiller : écart d'ouverture lundi 30/11 (filtre de gap sur les rattrapages), puis emploi US le 4/12, Fed le 9/12, BCE le 17/12. Le stop de l'or est très serré : sortie rapide possible."
+    watch: "À surveiller : écart d'ouverture et roll de décembre sur les futures (gaz, maïs), puis emploi US le 4/12, Fed le 9/12, BCE le 17/12."
   }
 };
 
