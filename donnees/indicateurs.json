@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-01T22:01:08.000Z",
+ "genere": "2026-12-01T22:45:41.482Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "nbMarches": 96,
  "marches": {
@@ -57,7 +57,7 @@
     "gagnants": 3,
     "pireChute": -0.0830321
    },
-   "maj": "2026-12-01T22:01:09.304Z"
+   "maj": "2026-12-01T22:45:41.807Z"
   },
   "^NDX": {
    "nom": "Nasdaq-100",
@@ -66,7 +66,7 @@
    "derniereSeance": "2026-12-01",
    "cloture": 27523.8,
    "prixDuMoment": 27523.8,
-   "heurePrix": "2026-12-01T22:01:07.000Z",
+   "heurePrix": "2026-12-01T22:15:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -113,7 +113,7 @@
     "gagnants": 3,
     "pireChute": -0.0957993
    },
-   "maj": "2026-12-01T22:01:09.307Z"
+   "maj": "2026-12-01T22:45:41.811Z"
   },
   "^IXIC": {
    "nom": "Nasdaq",
@@ -122,7 +122,7 @@
    "derniereSeance": "2026-12-01",
    "cloture": 24800,
    "prixDuMoment": 24800,
-   "heurePrix": "2026-12-01T22:01:04.000Z",
+   "heurePrix": "2026-12-01T22:15:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -169,7 +169,7 @@
     "gagnants": 3,
     "pireChute": -0.128163
    },
-   "maj": "2026-12-01T22:01:09.310Z"
+   "maj": "2026-12-01T22:45:41.813Z"
   },
   "^DJI": {
    "nom": "Dow Jones",
@@ -337,7 +337,7 @@
     "gagnants": 0,
     "pireChute": -0.190579
    },
-   "maj": "2026-12-01T22:01:09.316Z"
+   "maj": "2026-12-01T22:45:41.815Z"
   },
   "^GDAXI": {
    "nom": "DAX",
@@ -393,7 +393,7 @@
     "gagnants": 3,
     "pireChute": -0.168629
    },
-   "maj": "2026-12-01T22:01:09.319Z"
+   "maj": "2026-12-01T22:45:41.817Z"
   },
   "^STOXX50E": {
    "nom": "Euro Stoxx 50",
@@ -432,11 +432,11 @@
    "donchianBas20": 5894.46,
    "donchianHaut55": 6430.62,
    "donchianBas55": 5894.46,
-   "atr20": 90.6199,
-   "atrMoy250": 79.029,
+   "atr20": 392.882,
+   "atrMoy250": 80.238,
    "rsi2": 88.4075,
    "alignement": "haussier",
-   "distanceCassureEnATR": 3.23616,
+   "distanceCassureEnATR": 0.746434,
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
@@ -449,7 +449,7 @@
     "gagnants": 2,
     "pireChute": -0.20441
    },
-   "maj": "2026-12-01T22:01:09.321Z"
+   "maj": "2026-12-01T22:45:41.820Z"
   },
   "^FTSE": {
    "nom": "FTSE 100",
@@ -1198,9 +1198,9 @@
    "type": "matiere",
    "frais": 0.08,
    "derniereSeance": "2026-12-01",
-   "cloture": 3629,
-   "prixDuMoment": 3629,
-   "heurePrix": "2026-12-01T21:50:59.000Z",
+   "cloture": 3632,
+   "prixDuMoment": 3632,
+   "heurePrix": "2026-12-01T21:59:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1220,41 +1220,41 @@
     ],
     [
      "2026-12-01",
-     3629
+     3632
     ]
    ],
-   "sma5": 3606.42,
-   "sma50": 4018.92,
-   "sma200": 4402.18,
+   "sma5": 3607.02,
+   "sma50": 4018.98,
+   "sma200": 4402.2,
    "donchianHaut20": 4157.7,
    "donchianBas20": 3425.2,
    "donchianHaut55": 4439.8,
    "donchianBas55": 3425.2,
-   "atr20": 106.82,
+   "atr20": 106.81,
    "atrMoy250": 121.8,
-   "rsi2": 46.773,
+   "rsi2": 48.3386,
    "alignement": "baissier",
-   "distanceCassureEnATR": 1.90789,
+   "distanceCassureEnATR": 1.93615,
    "signalEntreeDuJour": null,
    "theorique": {
     "sens": "vente",
     "dateEntree": "2026-11-17",
     "prixEntree": 3859.5,
     "stopSuiveur": 3743.64,
-    "distanceStopEnATR": 1.07318,
+    "distanceStopEnATR": 1.04519,
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
    "testPasse": {
     "debut": "2024-12-04",
     "fin": "2026-12-01",
-    "resultat": 0.295893,
-    "acheterGarder": 0.361317,
+    "resultat": 0.294942,
+    "acheterGarder": 0.362443,
     "trades": 11,
     "gagnants": 7,
     "pireChute": -0.15147
    },
-   "maj": "2026-12-01T22:01:09.335Z"
+   "maj": "2026-12-01T22:45:41.822Z"
   },
   "SI=F": {
    "nom": "Argent",
@@ -1436,9 +1436,9 @@
    "type": "matiere",
    "frais": 0.08,
    "derniereSeance": "2026-12-01",
-   "cloture": 86.39,
-   "prixDuMoment": 86.39,
-   "heurePrix": "2026-12-01T21:51:04.000Z",
+   "cloture": 86.33,
+   "prixDuMoment": 86.33,
+   "heurePrix": "2026-12-01T21:59:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1458,19 +1458,19 @@
     ],
     [
      "2026-12-01",
-     86.39
+     86.33
     ]
    ],
-   "sma5": 83.52,
-   "sma50": 91.9516,
-   "sma200": 88.871,
+   "sma5": 83.508,
+   "sma50": 91.9504,
+   "sma200": 88.8707,
    "donchianHaut20": 102.75,
    "donchianBas20": 79.07,
    "donchianHaut55": 110.48,
    "donchianBas55": 79.07,
    "atr20": 4.07394,
    "atrMoy250": 4.47292,
-   "rsi2": 87.403,
+   "rsi2": 87.2484,
    "alignement": "contradictoire",
    "distanceCassureEnATR": null,
    "signalEntreeDuJour": null,
@@ -1480,12 +1480,12 @@
     "debut": "2024-12-04",
     "fin": "2026-12-01",
     "resultat": -0.0509975,
-    "acheterGarder": 0.23379,
+    "acheterGarder": 0.232934,
     "trades": 7,
     "gagnants": 3,
     "pireChute": -0.166606
    },
-   "maj": "2026-12-01T22:01:09.338Z"
+   "maj": "2026-12-01T22:45:41.824Z"
   },
   "BZ=F": {
    "nom": "Pétrole Brent",
@@ -1963,7 +1963,7 @@
    "derniereSeance": "2026-12-01",
    "cloture": 1.08613,
    "prixDuMoment": 1.0861,
-   "heurePrix": "2026-12-01T22:01:04.000Z",
+   "heurePrix": "2026-12-01T22:45:00.000Z",
    "dernieresClotures": [
     [
      "2026-11-25",
@@ -2017,7 +2017,7 @@
     "gagnants": 2,
     "pireChute": -0.042866
    },
-   "maj": "2026-12-01T22:01:09.346Z"
+   "maj": "2026-12-01T22:45:41.825Z"
   },
   "GBPUSD=X": {
    "nom": "GBP/USD",
@@ -2564,8 +2564,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 59535.7,
-   "prixDuMoment": 60244,
-   "heurePrix": "2026-12-01T22:01:06.000Z",
+   "prixDuMoment": 59587.1,
+   "heurePrix": "2026-12-01T22:45:36.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2612,7 +2612,7 @@
     "gagnants": 2,
     "pireChute": -0.134811
    },
-   "maj": "2026-12-01T22:01:09.353Z"
+   "maj": "2026-12-01T22:45:41.826Z"
   },
   "ETH-USD": {
    "nom": "Ethereum",
@@ -2620,8 +2620,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 1663.07,
-   "prixDuMoment": 1677.35,
-   "heurePrix": "2026-12-01T22:01:01.000Z",
+   "prixDuMoment": 1649.48,
+   "heurePrix": "2026-12-01T22:45:36.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2668,7 +2668,7 @@
     "gagnants": 3,
     "pireChute": -0.311029
    },
-   "maj": "2026-12-01T22:01:09.355Z"
+   "maj": "2026-12-01T22:45:41.828Z"
   },
   "SOL-USD": {
    "nom": "Solana",
@@ -5639,19 +5639,19 @@
   },
   "dollarIndex": {
    "nom": "Indice dollar (DXY)",
-   "valeur": 104.746,
-   "variationJour": 0.00342953,
-   "heure": "2026-12-01T21:51:07.000Z"
+   "valeur": 104.719,
+   "variationJour": 0.0031709,
+   "heure": "2026-12-01T22:35:39.000Z"
   },
-  "maj": "2026-12-01T22:01:09.663Z"
+  "maj": "2026-12-01T22:45:42.148Z"
  },
  "testPasse": {
   "note": "Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».",
   "strategie": "★ Agent : suivi de tendance Donchian 20/20",
   "total": {
    "marches": 96,
-   "resultatMoyen": -0.0159013,
-   "acheterGarderMoyen": 0.0380954,
+   "resultatMoyen": -0.0159112,
+   "acheterGarderMoyen": 0.0380982,
    "trades": 505,
    "tauxGagnants": 0.344554
   },
@@ -5693,8 +5693,8 @@
    },
    "matiere": {
     "marches": 13,
-    "resultatMoyen": -0.00555581,
-    "acheterGarderMoyen": 0.0418587,
+    "resultatMoyen": -0.00562897,
+    "acheterGarderMoyen": 0.0418795,
     "trades": 71,
     "tauxGagnants": 0.338028,
     "meilleurs": [
@@ -5704,7 +5704,7 @@
      ],
      [
       "Or",
-      0.295893
+      0.294942
      ],
      [
       "Soja",
