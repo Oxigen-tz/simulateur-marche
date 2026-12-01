@@ -22,20 +22,21 @@ window.AGENT_CONTENT = {
     why: "à préférer si les indices continuent d'alterner chutes et rebonds sans direction. Achat si RSI(2) < 10 au-dessus de la MM 200, revente au-dessus de la MM 5 ou après 10 séances ; vente à découvert à demi-taille si RSI(2) > 95 sous la MM 200. Niveau de preuve plus faible (sources de praticiens)."
   },
   analysis: {
-    date: '30/11/2026',
-    intro: "Lundi : les prix restent ceux du 27/11 (pas d'ouverture disponible). Trois cassures haussières sur les matières premières (gaz naturel, maïs, soja) ; le trader ouvre le gaz naturel (stop 3,0165) et le maïs (stop 439,28), et écarte le soja pour respecter le plafond de 3 matières premières.",
+    date: '01/12/2026',
+    intro: "Mardi : les données restent celles du 27/11 (aucune séance du 30/11 ni du 01/12 disponible), la fiche du 28/11 reste valide faute d'information contraire. Le trader n'écrit qu'un ordre : vente de DOGE-USD (rattrapage, stop 0,0611471, risque 1 %) ; gaz naturel, maïs, or et EUR/USD restent gérés par leurs stops.",
     rows: [
-      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Prix sous la MM 200 mais MM 50 au-dessus : signaux contradictoires.' },
-      { asset: 'CAC 40', price: '8 156,09', signal: 'Conditions partielles', cls: 'warn', detail: 'Alignement baissier mais cassure basse encore à 2,2 ATR.' },
-      { asset: 'Gaz naturel', price: '3,491', signal: 'Achat', cls: 'up', detail: 'Cassure du plus haut 20 j, MM 50 > MM 200, prix > MM 200. Stop initial 3,0165, risque 1 %.' },
-      { asset: 'Maïs', price: '463', signal: 'Achat', cls: 'up', detail: 'Mêmes trois conditions. Stop 439,28 ; taille plafonnée à 10 %, risque réel ≈ 0,5 %.' },
-      { asset: 'Soja', price: '1 266,25', signal: 'Achat écarté', cls: 'warn', detail: 'Signal valide (stop 1 217,46) mais pari proche du maïs et plafond de famille atteint.' },
-      { asset: 'Or', price: '3 668,50', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Ordre de rattrapage déjà en attente, stop très proche.' },
-      { asset: 'EUR/USD', price: '1,0942', signal: 'Vente (en cours)', cls: 'down', detail: 'Position à environ 25 % du capital, gérée par son stop 1,10848.' },
-      { asset: 'Bitcoin', price: '59 263', signal: 'Pas de position', cls: 'muted', detail: 'MM 50 au-dessus de la MM 200 : pas d\'alignement vendeur.' },
-      { asset: 'Indices (RSI 2)', price: '—', signal: 'Aucun', cls: 'muted', detail: 'Aucun des 4 indices ne donne de signal RSI(2).' },
+      { asset: 'S&P 500', price: '7 297,49', signal: 'Pas de position', cls: 'muted', detail: 'Signaux contradictoires, pas d\'entrée.' },
+      { asset: 'CAC 40', price: '8 156,09', signal: 'Pas de position', cls: 'muted', detail: 'Pas de cassure confirmée.' },
+      { asset: 'Gaz naturel', price: '3,491', signal: 'Achat (en cours)', cls: 'up', detail: 'Position ouverte, stop 3,0165.' },
+      { asset: 'Maïs', price: '463', signal: 'Achat (en cours)', cls: 'up', detail: 'Alignement devenu contradictoire mais non inversé : pas de sortie.' },
+      { asset: 'Soja', price: '1 266,25', signal: 'Achat écarté', cls: 'warn', detail: 'Plafond de 3 matières premières atteint, pari proche du maïs.' },
+      { asset: 'Or', price: '3 668,50', signal: 'Vente (en cours)', cls: 'down', detail: 'Stop actuel conservé.' },
+      { asset: 'EUR/USD', price: '1,0942', signal: 'Vente (en cours)', cls: 'down', detail: 'Position au-dessus du plafond de 10 %, gérée par son stop.' },
+      { asset: 'Dogecoin', price: '0,0577', signal: 'Vente (rattrapage)', cls: 'down', detail: 'Alignement baissier, stop 0,0611471 (≈ 1 ATR), risque 1 %.' },
+      { asset: 'Bitcoin', price: '59 263', signal: 'Pas de position', cls: 'muted', detail: 'Pas d\'alignement vendeur.' },
+      { asset: 'Indices (RSI 2)', price: '—', signal: 'Aucun', cls: 'muted', detail: 'Aucun signal RSI(2) sur les 4 indices.' },
     ],
-    watch: "À surveiller : écart d'ouverture et roll de décembre sur les futures (gaz, maïs), puis emploi US le 4/12, Fed le 9/12, BCE le 17/12."
+    watch: "À surveiller : données de marché en retard à régénérer, VIX vs seuil de 20, puis emploi US le 4/12, Fed le 9/12, BCE le 17/12."
   }
 };
 

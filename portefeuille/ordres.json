@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "resume": "Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).",
+  "ordres": [
+    {
+      "action": "ouvrir",
+      "symbole": "DOGE-USD",
+      "sens": "vente",
+      "stop": 0.0611471,
+      "risque_pct": 1,
+      "raison": "Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment."
+    }
+  ]
+}
