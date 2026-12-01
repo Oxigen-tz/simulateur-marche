@@ -1,16 +1,16 @@
-# Portefeuille fictif — 100,06 € (+0,06 %)
-Mis à jour le 2026-12-01 00:38 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 99,98 € (-0,02 %)
+Mis à jour le 2026-12-01 04:40 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
 **Dernière décision du trader (2026-12-01)** : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,089 | 1,1085 | 0,11 € |
-| Or | Vente | 0,002701 | 3 703,2 | 3 636,1 | 3 743,64 | 0,17 € |
-| Gaz naturel | Achat | 2,4363 | 3,427 | 3,403 | 3,0165 | -0,07 € |
-| Maïs | Achat | 0,02161 | 463 | 456,25 | 439,28 | -0,15 € |
-| Dogecoin | Vente | 84,74 | 0,05904 | 0,05904 | 0,06115 | -0,01 € |
+| EUR/USD | Vente | 22,85 | 1,0943 | 1,0893 | 1,1085 | 0,10 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 661,3 | 3 743,64 | 0,11 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,406 | 3,0165 | -0,06 € |
+| Maïs | Achat | 0,02161 | 463 | 460 | 439,28 | -0,07 € |
+| Dogecoin | Vente | 84,74 | 0,05904 | 0,06014 | 0,06115 | -0,10 € |
 
 ## Ordres en attente (marché fermé)
 Aucun.
