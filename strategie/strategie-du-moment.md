@@ -1,5 +1,6 @@
 # Stratégie du moment
 Date de l'analyse : 2026-11-28
+Données du jour pour vérifier la validité : `contexte` de `donnees/indicateurs.json` (VIX, taux US 10 ans, indice dollar, recalculés plusieurs fois par jour). Au 01/12/2026, le VIX est à 19,98 : sous 20, la fiche reste valable par la seconde condition (au moins 3 actifs avec SMA50, SMA200 et prix alignés, ce qui est le cas de 67 marchés sur 96).
 Valable tant que : VIX > 20 OU (pour au moins 3 des 6 actifs cibles) SMA50 et SMA200 alignées dans le même sens que le prix (tendances directionnelles franches). À réviser si le VIX repasse durablement sous 18 (10 séances consécutives) avec le S&P 500 revenu au-dessus de sa SMA200 : régime de « bull calme » où le buy & hold et le retour à la moyenne long-only redeviennent plus adaptés. Révision obligatoire après le rapport sur l'emploi US (vendredi 4/12/2026), la Fed du 8-9 décembre 2026 et la BCE du 17 décembre 2026.
 
 ## Régime de marché constaté

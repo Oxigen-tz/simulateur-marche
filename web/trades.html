@@ -128,7 +128,7 @@ const cls=v=>v>0?'up':v<0?'down':'';
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'à l’instant':m<60?`il y a ${m} min`:`il y a ${Math.floor(m/60)} h ${m%60} min`};
 const dateFr=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
-let P=null, ref={}, live={}, live24={}, liveOk=false, YQ={};
+let P=null, ref={}, live={}, live24={}, liveOk=false, YQ={}, CJ={}; // CJ : derniers cours des 96 marchés publiés par GitHub (repli)
 // Indices et pétrole : vrais prix Yahoo (même source que le courtier) via un relais qui ajoute l'autorisation CORS.
 // Relais public gratuit, parfois lent ou indisponible : la page retombe alors sur le dernier prix du courtier.
 const YSYMS=['^GSPC','^IXIC','^NDX','^FCHI','^GDAXI','^STOXX50E','CL=F'];
@@ -149,6 +149,7 @@ async function loadYahoo(){
 const yFrais=s=>YQ[s]&&Date.now()-YQ[s].recu<3*60000;
 
 async function loadPortfolio(){
+  try{const r=await fetch('cours.json?t='+Date.now(),{cache:'no-store'});if(r.ok)CJ=(await r.json()).cours||{}}catch(e){}
   try{const r=await fetch('portefeuille.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;P=await r.json()}catch(e){if(!P){$('statusTxt').textContent='Portefeuille indisponible, nouvel essai dans 30 s';}return}
   await loadRefs();render();
 }
@@ -173,6 +174,7 @@ function prixActuel(sym){
   if(yFrais(sym))return{prix:YQ[sym].prix,direct:true,src:'Yahoo'};
   const L=LIVE[sym];
   if(base!=null&&L&&live[L]&&ref[sym]&&ref[sym].key===sym+c.heure)return{prix:base*live[L]/ref[sym].base,direct:true,src:'Binance'};
+  const g=CJ[sym];if(g&&g.prix!=null&&(!c||new Date(g.heure)>new Date(c.heure)))return{prix:g.prix,direct:false,heure:g.heure};
   return{prix:base,direct:false,heure:c&&c.heure};
 }
 // Bandeau des marchés : tous les marchés suivis, avec la variation du jour.
@@ -184,6 +186,7 @@ function renderMarkets(){
     let prix=null,chg=null,src='',etat='off';
     if(YQ[s]){prix=YQ[s].prix;chg=YQ[s].prev?YQ[s].prix/YQ[s].prev-1:null;src='Yahoo';etat=yFrais(s)?(Date.now()-YQ[s].t<20*60000?'on':'ferme'):'vieux'}
     else if(LIVE[s]&&live[LIVE[s]]){const est=prixActuel(s);prix=est.direct?est.prix:live[LIVE[s]];chg=live24[LIVE[s]];src=s==='GC=F'&&!est.direct?'Binance (PAXG)':'Binance';etat=liveOk?'on':'vieux'}
+    else if(CJ[s]){prix=CJ[s].prix;chg=CJ[s].prev?CJ[s].prix/CJ[s].prev-1:null;src='GitHub';etat='vieux'}
     else if(P&&P.cours[s]){prix=P.cours[s].prix;src='courtier';etat='vieux'}
     const t=document.createElement('div');t.className='mkt';
     const n=document.createElement('div');n.className='mkt-name';const d=document.createElement('span');d.className='dot'+(etat==='on'?' on':'');n.append(d,document.createTextNode(' '+NOMS[s]));

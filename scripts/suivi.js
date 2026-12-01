@@ -32,6 +32,20 @@ function completed(sym, s) {
   if (!drop) return s;
   const n = s.d.length - 1, o = {}; for (const k of ['d', 'o', 'h', 'l', 'c', 'v']) o[k] = s[k].slice(0, n); return o;
 }
+// Cotations détaillées Yahoo (dates de résultats des entreprises, VIX…) : nécessitent un cookie et un « crumb » publics.
+async function yahooQuotes(symbols) {
+  const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36' };
+  const r1 = await fetch('https://fc.yahoo.com', { headers: UA, redirect: 'manual' });
+  const cookie = (r1.headers.getSetCookie ? r1.headers.getSetCookie() : [r1.headers.get('set-cookie')]).filter(Boolean).map(c => c.split(';')[0]).join('; ');
+  const crumb = await (await fetch('https://query2.finance.yahoo.com/v1/test/getcrumb', { headers: { ...UA, Cookie: cookie } })).text();
+  const out = {};
+  for (let k = 0; k < symbols.length; k += 40) {
+    const r = await fetch(`https://query2.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbols.slice(k, k + 40).join(','))}&crumb=${encodeURIComponent(crumb)}`, { headers: { ...UA, Cookie: cookie } });
+    if (!r.ok) throw new Error('quote HTTP ' + r.status);
+    for (const q of (await r.json()).quoteResponse.result) out[q.symbol] = q;
+  }
+  return out;
+}
 async function parallele(items, n, f) { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await f(q.shift()) })) }
 
 function indicateurs(sym, s, prix, heure) {
@@ -84,6 +98,26 @@ function indicateurs(sym, s, prix, heure) {
     if (x) { try { const m = indicateurs(u.sym, completed(u.sym, x), x.prix, x.heure); if (m) { out.marches[u.sym] = m; continue } } catch (e) { console.error('Calcul impossible pour', u.sym, e.message) } }
     if (ancien.marches[u.sym]) out.marches[u.sym] = ancien.marches[u.sym];
   }
+
+  // Contexte (VIX, taux US 10 ans, dollar) et dates des prochains résultats des entreprises
+  out.contexte = ancien.contexte || {};
+  try {
+    const actions = UNIVERS.filter(u => u.type === 'action').map(u => u.sym);
+    const Q = await yahooQuotes(['^VIX', '^TNX', 'DX-Y.NYB', ...actions]);
+    const ctx = (s, nom) => Q[s] ? { nom, valeur: r6(Q[s].regularMarketPrice), variationJour: r6((Q[s].regularMarketChangePercent || 0) / 100), heure: new Date((Q[s].regularMarketTime || 0) * 1000).toISOString() } : null;
+    out.contexte = { vix: ctx('^VIX', 'VIX (indice de la peur)'), taux10ansUS: ctx('^TNX', 'Taux US à 10 ans (%)'), dollarIndex: ctx('DX-Y.NYB', 'Indice dollar (DXY)'), maj: new Date().toISOString() };
+    for (const s of actions) {
+      const m = out.marches[s], q = Q[s]; if (!m || !q) continue;
+      const futurs = [q.earningsTimestamp, q.earningsTimestampStart, q.earningsTimestampEnd].filter(t => t && t * 1000 > Date.now() - 864e5).sort((a, b) => a - b);
+      m.prochainsResultats = futurs.length ? new Date(futurs[0] * 1000).toISOString().slice(0, 10) : null;
+      m.resultatsDans5Jours = futurs.length ? futurs[0] * 1000 - Date.now() < 5 * 864e5 : false;
+    }
+  } catch (e) { console.error('Contexte / résultats indisponibles :', e.message) }
+
+  // Derniers cours de tous les marchés pour la page des trades (repli quand le relais en direct ne répond pas)
+  const cours = {};
+  for (const u of UNIVERS) { const x = raw[u.sym]; if (x) cours[u.sym] = { prix: r6(x.prix), prev: r6(x.c.length > 1 ? (x.d[x.d.length - 1] === new Date(x.heure).toISOString().slice(0, 10) ? x.c[x.c.length - 2] : x.c[x.c.length - 1]) : null), heure: new Date(x.heure).toISOString() } }
+  fs.writeFileSync(path.join(SITE, 'cours.json'), JSON.stringify({ maj: new Date().toISOString(), cours }));
   fs.mkdirSync(DONNEES, { recursive: true });
   fs.writeFileSync(FICHIER, JSON.stringify(out, null, 1));
   const M = Object.values(out.marches);

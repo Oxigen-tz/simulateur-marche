@@ -70,6 +70,17 @@ function executer(o, c) {
   if (o.action === 'ouvrir') return ouvrir(o, c);
   if (!p) return log('refus', `${NOMS[o.symbole]} : ${o.action} demandé mais aucune position ouverte.`);
   if (o.action === 'fermer') return fermer(p, c.prix, 'ordre du trader : ' + (o.raison || ''), new Date(c.heure || Date.now()).toISOString());
+  if (o.action === 'reduire') {
+    // Ramène le montant engagé à « montant » € : la partie retirée est clôturée au prix du moment (gain ou perte réalisé).
+    const cible = +o.montant, actuel = p.qty * p.entree;
+    if (!(cible > 0) || cible >= actuel) return log('refus', `${NOMS[p.sym]} : réduction à ${o.montant} € impossible (montant engagé ${eur(actuel)}).`);
+    const part = 1 - cible / actuel, q = p.qty * part, fraisSortie = q * c.prix * FRAIS[p.sym] / 100, fraisEntree = p.frais * part;
+    const brut = p.sens * q * (c.prix - p.entree);
+    etat.cash += brut - fraisSortie; p.qty -= q; p.frais -= fraisEntree;
+    const quand = new Date(c.heure || Date.now()).toISOString();
+    etat.historique.push({ sym: p.sym, nom: NOMS[p.sym], sens: p.sens, qty: q, entree: p.entree, dateEntree: p.dateEntree, sortie: c.prix, dateSortie: quand, motif: 'réduction : ' + (o.raison || ''), resultat: brut - fraisSortie - fraisEntree, frais: fraisEntree + fraisSortie });
+    return log('réduction', `${NOMS[p.sym]} : position ramenée de ${eur(actuel)} à ${eur(cible)} engagés à ${num(c.prix)}, résultat de la partie clôturée ${eur(brut - fraisSortie - fraisEntree)}.`);
+  }
   if (o.action === 'stop') {
     const s = +o.stop;
     if (!(p.sens * (s - p.stop) > 0)) return log('refus', `${NOMS[p.sym]} : nouveau stop ${o.stop} pas plus serré que ${num(p.stop)}.`);

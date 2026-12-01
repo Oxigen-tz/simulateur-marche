@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-01",
+  "resume": "Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848.",
+  "ordres": [
+    { "action": "reduire", "symbole": "EURUSD=X", "montant": 10, "raison": "Ramener la position au plafond de 10 % du capital par trade (règle du 29/11)." }
+  ]
+}

@@ -2,7 +2,7 @@ name: Courtier fictif, données et page
 
 on:
   schedule:
-    - cron: '*/5 * * * *'   # le plus fréquent autorisé par GitHub (il peut retarder certains passages)
+    - cron: '3-59/5 * * * *'   # toutes les 5 min, décalé des heures pleines (moins chargées chez GitHub, qui retarde ou saute des passages)
   workflow_dispatch:
   push:
     branches: [main]
