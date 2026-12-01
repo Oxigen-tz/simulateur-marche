@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-01T17:31:04.894Z",
+ "genere": "2026-12-01T17:34:49.361Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "nbMarches": 96,
  "marches": {
@@ -9,8 +9,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 7344.73,
-   "prixDuMoment": 7400.21,
-   "heurePrix": "2026-12-01T17:31:03.000Z",
+   "prixDuMoment": 7395.62,
+   "heurePrix": "2026-12-01T17:34:48.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -48,7 +48,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.174Z"
+   "testPasse": {
+    "debut": "2024-12-02",
+    "fin": "2026-11-30",
+    "resultat": -0.0157095,
+    "acheterGarder": 0.215993,
+    "trades": 10,
+    "gagnants": 3,
+    "pireChute": -0.0830321
+   },
+   "maj": "2026-12-01T17:34:49.640Z"
   },
   "^NDX": {
    "nom": "Nasdaq-100",
@@ -56,8 +65,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 27065.4,
-   "prixDuMoment": 27425.9,
-   "heurePrix": "2026-12-01T17:31:04.000Z",
+   "prixDuMoment": 27395.8,
+   "heurePrix": "2026-12-01T17:34:45.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -95,7 +104,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.177Z"
+   "testPasse": {
+    "debut": "2024-12-02",
+    "fin": "2026-11-30",
+    "resultat": 0.0459089,
+    "acheterGarder": 0.290566,
+    "trades": 10,
+    "gagnants": 3,
+    "pireChute": -0.0957993
+   },
+   "maj": "2026-12-01T17:34:49.643Z"
   },
   "^IXIC": {
    "nom": "Nasdaq",
@@ -103,8 +121,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 24479.2,
-   "prixDuMoment": 24749.8,
-   "heurePrix": "2026-12-01T17:31:03.000Z",
+   "prixDuMoment": 24721.5,
+   "heurePrix": "2026-12-01T17:34:48.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -142,7 +160,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.179Z"
+   "testPasse": {
+    "debut": "2024-12-02",
+    "fin": "2026-11-30",
+    "resultat": -0.00570247,
+    "acheterGarder": 0.271289,
+    "trades": 10,
+    "gagnants": 4,
+    "pireChute": -0.128163
+   },
+   "maj": "2026-12-01T17:34:49.646Z"
   },
   "^DJI": {
    "nom": "Dow Jones",
@@ -283,7 +310,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.181Z"
+   "testPasse": {
+    "debut": "2024-12-13",
+    "fin": "2026-11-30",
+    "resultat": -0.180296,
+    "acheterGarder": 0.100153,
+    "trades": 10,
+    "gagnants": 0,
+    "pireChute": -0.190579
+   },
+   "maj": "2026-12-01T17:34:49.648Z"
   },
   "^GDAXI": {
    "nom": "DAX",
@@ -330,7 +366,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.183Z"
+   "testPasse": {
+    "debut": "2024-12-09",
+    "fin": "2026-11-30",
+    "resultat": -0.0809725,
+    "acheterGarder": 0.240048,
+    "trades": 11,
+    "gagnants": 3,
+    "pireChute": -0.168629
+   },
+   "maj": "2026-12-01T17:34:49.651Z"
   },
   "^STOXX50E": {
    "nom": "Euro Stoxx 50",
@@ -377,7 +422,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.185Z"
+   "testPasse": {
+    "debut": "2024-11-28",
+    "fin": "2026-11-30",
+    "resultat": -0.163589,
+    "acheterGarder": 0.280061,
+    "trades": 13,
+    "gagnants": 2,
+    "pireChute": -0.20441
+   },
+   "maj": "2026-12-01T17:34:49.655Z"
   },
   "^FTSE": {
    "nom": "FTSE 100",
@@ -1010,8 +1064,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 3665.8,
-   "prixDuMoment": 3627,
-   "heurePrix": "2026-12-01T17:21:02.000Z",
+   "prixDuMoment": 3626.8,
+   "heurePrix": "2026-12-01T17:24:46.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1056,7 +1110,16 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.187Z"
+   "testPasse": {
+    "debut": "2024-12-03",
+    "fin": "2026-11-30",
+    "resultat": 0.284233,
+    "acheterGarder": 0.377085,
+    "trades": 11,
+    "gagnants": 7,
+    "pireChute": -0.15147
+   },
+   "maj": "2026-12-01T17:34:49.657Z"
   },
   "SI=F": {
    "nom": "Argent",
@@ -1212,8 +1275,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 82.4,
-   "prixDuMoment": 85.96,
-   "heurePrix": "2026-12-01T17:21:03.000Z",
+   "prixDuMoment": 86.02,
+   "heurePrix": "2026-12-01T17:24:47.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1251,7 +1314,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.188Z"
+   "testPasse": {
+    "debut": "2024-12-03",
+    "fin": "2026-11-30",
+    "resultat": -0.0509975,
+    "acheterGarder": 0.20892,
+    "trades": 7,
+    "gagnants": 3,
+    "pireChute": -0.166606
+   },
+   "maj": "2026-12-01T17:34:49.659Z"
   },
   "BZ=F": {
    "nom": "Pétrole Brent",
@@ -1657,7 +1729,7 @@
    "derniereSeance": "2026-11-30",
    "cloture": 1.09333,
    "prixDuMoment": 1.0865,
-   "heurePrix": "2026-12-01T17:30:04.000Z",
+   "heurePrix": "2026-12-01T17:34:04.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1702,7 +1774,16 @@
     "sortiePrevue": false
    },
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.190Z"
+   "testPasse": {
+    "debut": "2024-12-24",
+    "fin": "2026-11-30",
+    "resultat": 0.0539681,
+    "acheterGarder": 0.0506867,
+    "trades": 6,
+    "gagnants": 2,
+    "pireChute": -0.042866
+   },
+   "maj": "2026-12-01T17:34:49.661Z"
   },
   "GBPUSD=X": {
    "nom": "GBP/USD",
@@ -2168,8 +2249,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 59535.7,
-   "prixDuMoment": 60596.8,
-   "heurePrix": "2026-12-01T17:31:01.000Z",
+   "prixDuMoment": 60511.8,
+   "heurePrix": "2026-12-01T17:34:45.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2207,7 +2288,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.191Z"
+   "testPasse": {
+    "debut": "2025-07-19",
+    "fin": "2026-11-30",
+    "resultat": 0.123283,
+    "acheterGarder": -0.495452,
+    "trades": 7,
+    "gagnants": 2,
+    "pireChute": -0.134811
+   },
+   "maj": "2026-12-01T17:34:49.664Z"
   },
   "ETH-USD": {
    "nom": "Ethereum",
@@ -2215,8 +2305,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 1663.07,
-   "prixDuMoment": 1686.38,
-   "heurePrix": "2026-12-01T17:30:58.000Z",
+   "prixDuMoment": 1683.43,
+   "heurePrix": "2026-12-01T17:34:44.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2254,7 +2344,16 @@
    "signalEntreeDuJour": null,
    "theorique": null,
    "alternativeRSI2": "aucun",
-   "maj": "2026-12-01T17:31:05.193Z"
+   "testPasse": {
+    "debut": "2025-07-19",
+    "fin": "2026-11-30",
+    "resultat": 0.0864679,
+    "acheterGarder": -0.531387,
+    "trades": 7,
+    "gagnants": 3,
+    "pireChute": -0.311029
+   },
+   "maj": "2026-12-01T17:34:49.666Z"
   },
   "SOL-USD": {
    "nom": "Solana",
@@ -4777,22 +4876,143 @@
  "contexte": {
   "vix": {
    "nom": "VIX (indice de la peur)",
-   "valeur": 19.98,
-   "variationJour": -0.090205,
-   "heure": "2026-12-01T17:16:01.000Z"
+   "valeur": 19.97,
+   "variationJour": -0.0905781,
+   "heure": "2026-12-01T17:19:46.000Z"
   },
   "taux10ansUS": {
    "nom": "Taux US à 10 ans (%)",
-   "valeur": 5.05,
-   "variationJour": 0.0257973,
-   "heure": "2026-12-01T17:15:55.000Z"
+   "valeur": 5.048,
+   "variationJour": 0.025391,
+   "heure": "2026-12-01T17:19:45.000Z"
   },
   "dollarIndex": {
    "nom": "Indice dollar (DXY)",
-   "valeur": 104.717,
-   "variationJour": 0.0031517,
-   "heure": "2026-12-01T17:21:03.000Z"
+   "valeur": 104.715,
+   "variationJour": 0.00313253,
+   "heure": "2026-12-01T17:24:48.000Z"
   },
-  "maj": "2026-12-01T17:31:05.456Z"
+  "maj": "2026-12-01T17:34:49.910Z"
+ },
+ "testPasse": {
+  "note": "Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».",
+  "strategie": "★ Agent : suivi de tendance Donchian 20/20",
+  "total": {
+   "marches": 11,
+   "resultatMoyen": 0.00878127,
+   "acheterGarderMoyen": 0.091633,
+   "trades": 102,
+   "tauxGagnants": 0.313725
+  },
+  "parFamille": {
+   "indice": {
+    "marches": 6,
+    "resultatMoyen": -0.0667268,
+    "acheterGarderMoyen": 0.233018,
+    "trades": 64,
+    "tauxGagnants": 0.234375,
+    "meilleurs": [
+     [
+      "Nasdaq-100",
+      0.0459089
+     ],
+     [
+      "Nasdaq",
+      -0.00570247
+     ],
+     [
+      "S&P 500",
+      -0.0157095
+     ]
+    ],
+    "pires": [
+     [
+      "CAC 40",
+      -0.180296
+     ],
+     [
+      "Euro Stoxx 50",
+      -0.163589
+     ],
+     [
+      "DAX",
+      -0.0809725
+     ]
+    ]
+   },
+   "matiere": {
+    "marches": 2,
+    "resultatMoyen": 0.116618,
+    "acheterGarderMoyen": 0.293002,
+    "trades": 18,
+    "tauxGagnants": 0.555556,
+    "meilleurs": [
+     [
+      "Or",
+      0.284233
+     ],
+     [
+      "Pétrole WTI",
+      -0.0509975
+     ]
+    ],
+    "pires": [
+     [
+      "Pétrole WTI",
+      -0.0509975
+     ],
+     [
+      "Or",
+      0.284233
+     ]
+    ]
+   },
+   "devise": {
+    "marches": 1,
+    "resultatMoyen": 0.0539681,
+    "acheterGarderMoyen": 0.0506867,
+    "trades": 6,
+    "tauxGagnants": 0.333333,
+    "meilleurs": [
+     [
+      "EUR/USD",
+      0.0539681
+     ]
+    ],
+    "pires": [
+     [
+      "EUR/USD",
+      0.0539681
+     ]
+    ]
+   },
+   "crypto": {
+    "marches": 2,
+    "resultatMoyen": 0.104875,
+    "acheterGarderMoyen": -0.51342,
+    "trades": 14,
+    "tauxGagnants": 0.357143,
+    "meilleurs": [
+     [
+      "Bitcoin",
+      0.123283
+     ],
+     [
+      "Ethereum",
+      0.0864679
+     ]
+    ],
+    "pires": [
+     [
+      "Ethereum",
+      0.0864679
+     ],
+     [
+      "Bitcoin",
+      0.123283
+     ]
+    ]
+   }
+  }
  }
 }
