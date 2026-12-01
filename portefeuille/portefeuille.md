@@ -1,24 +1,28 @@
-# Portefeuille fictif — 99,98 € (-0,02 %)
-Mis à jour le 2026-12-01 04:40 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 100,60 € (+0,6 %)
+Mis à jour le 2026-12-01 17:02 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
-**Dernière décision du trader (2026-12-01)** : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).
+**Dernière décision du trader (2026-12-01)** : Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848.
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,0893 | 1,1085 | 0,10 € |
-| Or | Vente | 0,002701 | 3 703,2 | 3 661,3 | 3 743,64 | 0,11 € |
-| Gaz naturel | Achat | 2,4363 | 3,427 | 3,406 | 3,0165 | -0,06 € |
-| Maïs | Achat | 0,02161 | 463 | 460 | 439,28 | -0,07 € |
-| Dogecoin | Vente | 84,74 | 0,05904 | 0,06014 | 0,06115 | -0,10 € |
+| EUR/USD | Vente | 9,1383 | 1,0943 | 1,0864 | 1,1085 | 0,07 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 630,9 | 3 743,64 | 0,19 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,562 | 3,0165 | 0,32 € |
+| Maïs | Achat | 0,02161 | 463 | 460,5 | 439,28 | -0,06 € |
+| Dogecoin | Vente | 84,74 | 0,05904 | 0,05903 | 0,06115 | -0,01 € |
 
 ## Ordres en attente (marché fermé)
 Aucun.
 
 ## Trades clôturés
-Aucun pour l'instant.
+| Actif | Sens | Entrée | Sortie | Motif | Résultat |
+|---|---|---|---|---|---|
+| EUR/USD | Vente | 1,0943 (2026-11-29) | 1,0864 (2026-12-01) | réduction : Ramener la position au plafond de 10 % du capital par trade (règle du 29/11). | 0,10 € |
 
 ## Journal (20 derniers événements)
+- 2026-12-01 17:02 · réduction · EUR/USD : position ramenée de 25,00 € à 10,00 € engagés à 1,0864, résultat de la partie clôturée 0,10 €.
+- 2026-12-01 17:02 · trader · Décision du 2026-12-01 : Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848.
 - 2026-12-01 00:38 · entrée · Dogecoin : VENTE à découvert de 84,74 à 0,05904, stop 0,06115 (risque +1 % du capital). Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment.
 - 2026-12-01 00:38 · trader · Décision du 2026-12-01 : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).
 - 2026-11-30 03:27 · entrée · Maïs : ACHAT de 0,02161 à 463, stop 439,28 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.

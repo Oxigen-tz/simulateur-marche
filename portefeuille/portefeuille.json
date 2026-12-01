@@ -1,20 +1,20 @@
 {
  "capitalDepart": 100,
  "depart": "2026-11-28",
- "cash": 99.95730907347252,
- "pic": 100.06130234333851,
+ "cash": 100.06112996353923,
+ "pic": 100.60430415974152,
  "positions": [
   {
    "sym": "EURUSD=X",
    "sens": -1,
-   "qty": 22.84565475646532,
+   "qty": 9.138261902586128,
    "entree": 1.0943,
    "dateEntree": "2026-11-29T22:19:00.000Z",
    "stop": 1.10848,
    "stopInitial": 1.10848,
-   "frais": 0.0125,
+   "frais": 0.005000000000000001,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1796100057682
+   "verif": 1796144551582
   },
   {
    "sym": "GC=F",
@@ -26,7 +26,7 @@
    "stopInitial": 3743.64,
    "frais": 0.008001375948094674,
    "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
-   "verif": 1796100057682
+   "verif": 1796144551582
   },
   {
    "sym": "NG=F",
@@ -38,7 +38,7 @@
    "stopInitial": 3.0165,
    "frais": 0.006679298834808897,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.",
-   "verif": 1796100057683
+   "verif": 1796144551582
   },
   {
    "sym": "ZC=F",
@@ -50,7 +50,7 @@
    "stopInitial": 439.28,
    "frais": 0.008005544631037564,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.",
-   "verif": 1796100057683
+   "verif": 1796144551583
   },
   {
    "sym": "DOGE-USD",
@@ -62,11 +62,25 @@
    "stopInitial": 0.0611471,
    "frais": 0.007504707113547035,
    "raison": "Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment.",
-   "verif": 1796100057683
+   "verif": 1796144551583
   }
  ],
  "attente": [],
- "historique": [],
+ "historique": [
+  {
+   "sym": "EURUSD=X",
+   "nom": "EUR/USD",
+   "sens": -1,
+   "qty": 13.70739285387919,
+   "entree": 1.0943,
+   "dateEntree": "2026-11-29T22:19:00.000Z",
+   "sortie": 1.0864,
+   "dateSortie": "2026-12-01T17:02:03.000Z",
+   "motif": "réduction : Ramener la position au plafond de 10 % du capital par trade (règle du 29/11).",
+   "resultat": 0.09632089006670955,
+   "frais": 0.011967513478936306
+  }
+ ],
  "journal": [
   {
    "t": "2026-11-28T00:31:33.979Z",
@@ -112,6 +126,16 @@
    "t": "2026-12-01T00:38:13.962Z",
    "type": "entrée",
    "msg": "Dogecoin : VENTE à découvert de 84,74 à 0,05904, stop 0,06115 (risque +1 % du capital). Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment."
+  },
+  {
+   "t": "2026-12-01T17:02:31.135Z",
+   "type": "trader",
+   "msg": "Décision du 2026-12-01 : Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848."
+  },
+  {
+   "t": "2026-12-01T17:02:31.135Z",
+   "type": "réduction",
+   "msg": "EUR/USD : position ramenée de 25,00 € à 10,00 € engagés à 1,0864, résultat de la partie clôturée 0,10 €."
   }
  ],
  "courbe": [
@@ -129,34 +153,34 @@
   ],
   [
    "2026-12-01",
-   99.97548499166089
+   100.60430415974152
   ]
  ],
- "maj": "2026-12-01T04:40:56.958Z",
+ "maj": "2026-12-01T17:02:31.135Z",
  "cours": {
   "GC=F": {
-   "prix": 3661.3,
-   "heure": "2026-12-01T04:30:47.000Z"
+   "prix": 3630.9,
+   "heure": "2026-12-01T16:52:27.000Z"
   },
   "EURUSD=X": {
-   "prix": 1.0893,
-   "heure": "2026-12-01T04:40:00.000Z"
+   "prix": 1.0864,
+   "heure": "2026-12-01T17:02:03.000Z"
   },
   "NG=F": {
-   "prix": 3.406,
-   "heure": "2026-12-01T04:30:10.000Z"
+   "prix": 3.562,
+   "heure": "2026-12-01T16:52:27.000Z"
   },
   "ZC=F": {
-   "prix": 460,
-   "heure": "2026-12-01T04:30:49.000Z"
+   "prix": 460.5,
+   "heure": "2026-12-01T16:52:23.000Z"
   },
   "DOGE-USD": {
-   "prix": 0.06014,
-   "heure": "2026-12-01T04:40:47.000Z"
+   "prix": 0.05903,
+   "heure": "2026-12-01T17:02:14.000Z"
   }
  },
  "dernierResume": {
   "date": "2026-12-01",
-  "texte": "Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées)."
+  "texte": "Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848."
  }
 }
