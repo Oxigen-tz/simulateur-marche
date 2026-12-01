@@ -14,6 +14,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: trading
@@ -60,3 +61,11 @@ jobs:
       - id: deploy
         if: steps.decide.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
+      - name: Surveillance (alertes ntfy en cas de panne)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+          EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/surveillance.js

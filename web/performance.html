@@ -77,6 +77,13 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
     <div class="table-wrap"><table><thead><tr><th>Famille</th><th class="num">Marchés</th><th class="num">Stratégie (moyenne)</th><th class="num">Acheter et garder</th><th class="num">Trades</th><th class="num">Gagnants</th><th>Meilleurs</th></tr></thead><tbody id="test"></tbody></table></div>
   </section>
 
+  <section class="panel" aria-labelledby="hComp">
+    <h2 id="hComp">Comparatif de stratégies sur la même année</h2>
+    <p class="note" id="compNote"></p>
+    <div class="table-wrap"><table><thead><tr><th>Stratégie</th><th class="num">Résultat moyen</th><th class="num">Pire chute moyenne</th><th class="num">Marchés gagnants</th><th class="num">Trades</th><th class="num">Trades gagnants</th><th class="num">Indices</th><th class="num">Matières</th><th class="num">Devises</th><th class="num">Cryptos</th><th class="num">Actions</th></tr></thead><tbody id="comp"></tbody></table></div>
+    <p class="note" style="margin-top:8px">Le stratège peut s'appuyer sur ce tableau pour proposer une autre stratégie. Rien ne change sans ta validation.</p>
+  </section>
+
   <p class="note">Valeurs du portefeuille relevées par le courtier fictif (une par jour, la dernière de la journée). Les comparaisons « acheter et garder » utilisent les clôtures Yahoo Finance depuis le jour de départ. Les montants sont comptés en € sans conversion de devise (simplification). Argent fictif. Ceci n'est pas un conseil financier.</p>
 </div>
 
@@ -107,6 +114,11 @@ function draw(){
 async function init(){
   const get=async u=>{try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});return r.ok?r.json():null}catch(e){return null}};
   [P,M,T]=await Promise.all([get('portefeuille.json'),get('market-data.json'),get('test-passe.json')]);
+  get('comparatif.json').then(C=>{if(!C)return;$('compNote').textContent=`Période : ${C.periode}. ${C.note}`;const tb=$('comp');tb.replaceChildren();
+    const best=Math.max(...C.strategies.map(s=>s.total.resultatMoyen));
+    for(const s of C.strategies){const tr=document.createElement('tr');const t=s.total,f=s.parFamille,fam=k=>f[k]?[pct(f[k].resultatMoyen),'num '+cls(f[k].resultatMoyen)]:['–','num'];
+      [[s.nom,s.id==='actuelle'?'':'muted'],[pct(t.resultatMoyen),'num '+cls(t.resultatMoyen)],[pct(t.pireChuteMoyenne),'num down'],[t.marchesGagnants+' / '+t.marches,'num'],[s.id==='bh'?'–':t.trades,'num'],[s.id==='bh'||t.tauxGagnants==null?'–':Math.round(t.tauxGagnants*100)+' %','num'],fam('indice'),fam('matiere'),fam('devise'),fam('crypto'),fam('action')]
+        .forEach(([x,c],k)=>{const td=document.createElement('td');td.textContent=x;td.className=c;if(k===0){td.style.whiteSpace='normal';td.style.minWidth='240px';if(s.id==='actuelle')td.style.fontWeight='600'}if(k===1&&t.resultatMoyen===best)td.style.fontWeight='700';tr.append(td)});tb.append(tr)}});
   if(!P){set('kVal','indisponible');return}
   const prix=p=>(P.cours[p.sym]||{}).prix??p.entree;
   const V=P.cash+P.positions.reduce((s,p)=>s+p.sens*p.qty*(prix(p)-p.entree),0),varT=V/P.capitalDepart-1;

@@ -128,6 +128,49 @@ function indicateurs(sym, s, prix, heure) {
   out.testPasse = { note: 'Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».', strategie: A_STRATS()[0].name, total: resume(tous), parFamille: Object.fromEntries(Object.entries(fam).map(([k, f]) => [k, { ...resume(f), meilleurs: f.meilleurs.sort((a, b) => b[1] - a[1]).slice(0, 3), pires: f.meilleurs.slice(-3).reverse() }])) };
   fs.writeFileSync(path.join(SITE, 'test-passe.json'), JSON.stringify(out.testPasse));
 
+  // Comparatif de stratégies sur la même année de vrais prix (100 € engagés par marché, frais compris).
+  // Recalculé quand les 96 marchés ont été téléchargés à ce passage (environ une fois par heure), sinon l'ancien est gardé.
+  out.comparatif = ancien.comparatif || null;
+  if (Object.keys(raw).length === UNIVERS.length) {
+    const [trend, rsi2] = A_STRATS();
+    const trendN = n => ({ ...trend, name: `Suivi de tendance Donchian ${n}/20`, signal(i, I, s, pos, sim) {
+      const hN = I('hi', n), lN = I('lo', n), m50 = I('sma', 50)[i], m200 = I('sma', 200)[i], a = I('atr', 20)[i];
+      if (m200 == null || hN[i - 1] == null || a == null) return null;
+      if (pos > 0) { if (s.c[i] < I('lo', 20)[i]) { sim.pendingReason = 'Canal 20 j'; return 0 } return null }
+      if (pos < 0) { if (s.c[i] > I('hi', 20)[i]) { sim.pendingReason = 'Canal 20 j'; return 0 } return null }
+      if (s.h[i] - s.l[i] > 3 * a) return null;
+      if (s.c[i] > hN[i] && s.c[i - 1] <= hN[i - 1] && m50 > m200 && s.c[i] > m200) return 1;
+      if (s.c[i] < lN[i] && s.c[i - 1] >= lN[i - 1] && m50 < m200 && s.c[i] < m200) return -1;
+      return null } });
+    const variantes = [
+      { id: 'actuelle', nom: 'Stratégie actuelle (Donchian 20/20, filtre 50/200, stops ATR)', strat: trend },
+      { id: 'lente', nom: 'Même stratégie, plus lente (cassure de 55 jours, la version d’origine du stratège)', strat: trendN(55) },
+      { id: 'rsi2', nom: 'Retour à la moyenne RSI(2) (l’alternative du stratège)', strat: rsi2 },
+    ];
+    const res = {}, parMarche = {};
+    for (const u of UNIVERS) {
+      const s = completed(u.sym, raw[u.sym]), n = s.c.length; if (n < 500) continue;
+      const start = n - 250; parMarche[u.sym] = { type: u.type };
+      for (const v of variantes) {
+        const sm = new Sim(s, v.strat, start, u.frais / 100); sm.sym = u.sym; sm.sizing = 'full'; while (sm.step());
+        parMarche[u.sym][v.id] = { r: sm.eq[sm.eq.length - 1] / 100 - 1, dd: sm.maxDD, tr: sm.trades.length, g: sm.trades.filter(t => t.pnl > 0).length };
+        if (v.id === 'actuelle') parMarche[u.sym].bh = { r: sm.bh[sm.bh.length - 1] / 100 - 1, dd: (() => { let pk = -Infinity, d = 0; for (const x of sm.bh) { pk = Math.max(pk, x); d = Math.min(d, x / pk - 1) } return d })(), tr: 1, g: sm.bh[sm.bh.length - 1] > 100 ? 1 : 0 };
+      }
+      const A = parMarche[u.sym].actuelle, B = parMarche[u.sym].bh;
+      parMarche[u.sym].coeur = { r: (A.r + B.r) / 2, dd: (A.dd + B.dd) / 2, tr: A.tr, g: A.g };
+      parMarche[u.sym].familles = ['crypto', 'matiere', 'devise'].includes(u.type) ? A : { r: 0, dd: 0, tr: 0, g: 0 };
+    }
+    const lignes = [...variantes.map(v => [v.id, v.nom]),
+      ['coeur', 'Cœur + satellite : moitié achetée et gardée, moitié avec la stratégie actuelle'],
+      ['familles', 'Stratégie actuelle sur cryptos, matières premières et devises seulement (le reste reste en cash) — choix fait après coup, résultat flatté'],
+      ['bh', 'Acheter et garder (référence)']];
+    const agr = (ids, cle) => { const L = ids.map(s => parMarche[s][cle]); const m = k => L.reduce((a, x) => a + x[k], 0) / L.length; const tr = L.reduce((a, x) => a + x.tr, 0), g = L.reduce((a, x) => a + x.g, 0); return { resultatMoyen: r6(m('r')), pireChuteMoyenne: r6(m('dd')), trades: tr, tauxGagnants: tr ? r6(g / tr) : null, marchesGagnants: L.filter(x => x.r > 0).length, marches: L.length } };
+    const syms = Object.keys(parMarche), types = [...new Set(syms.map(s => parMarche[s].type))];
+    out.comparatif = { genere: new Date().toISOString(), periode: 'environ 1 an (250 dernières séances terminées)', note: '100 € engagés sur chaque marché pour chaque stratégie, frais compris, sans financement de nuit. Résultat moyen par marché. Les chiffres passés ne garantissent rien pour la suite.',
+      strategies: lignes.map(([id, nom]) => ({ id, nom, total: agr(syms, id), parFamille: Object.fromEntries(types.map(t => [t, agr(syms.filter(s => parMarche[s].type === t), id)])) })) };
+  }
+  if (out.comparatif) fs.writeFileSync(path.join(SITE, 'comparatif.json'), JSON.stringify(out.comparatif));
+
   // Derniers cours de tous les marchés pour la page des trades (repli quand le relais en direct ne répond pas)
   const cours = {};
   for (const u of UNIVERS) { const x = raw[u.sym]; if (x) cours[u.sym] = { prix: r6(x.prix), prev: r6(x.c.length > 1 ? (x.d[x.d.length - 1] === new Date(x.heure).toISOString().slice(0, 10) ? x.c[x.c.length - 2] : x.c[x.c.length - 1]) : null), heure: new Date(x.heure).toISOString() } }

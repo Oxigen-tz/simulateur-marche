@@ -24,7 +24,7 @@ Tu réponds en français.
 - Données : lis `donnees/indicateurs.json` (indicateurs recalculés plusieurs fois par heure sur les vrais prix Yahoo Finance). Depuis le cloud, Yahoo n'est pas accessible directement ; utilise WebSearch pour l'actualité et le contexte.
 - **Garde-fou (demande du propriétaire, 01/12/2026) : tu ne changes jamais seul la stratégie principale.**
   - Tu peux mettre à jour la fiche `strategie/strategie-du-moment.md` (date, régime de marché, contexte, risques), en gardant **les mêmes règles chiffrées**.
-  - Si tu penses qu'une autre stratégie principale serait meilleure, écris-la dans `strategie/proposition-AAAA-MM-JJ.md`, avec la même structure que la fiche et des règles exprimables avec les seuls prix journaliers. Justifie-la face aux résultats de la stratégie actuelle rejouée sur le passé : champ `testPasse` de `donnees/indicateurs.json`, total et par famille, frais compris, comparés à « acheter et garder ».
+  - Si tu penses qu'une autre stratégie principale serait meilleure, écris-la dans `strategie/proposition-AAAA-MM-JJ.md`, avec la même structure que la fiche et des règles exprimables avec les seuls prix journaliers. Justifie-la face aux résultats de la stratégie actuelle rejouée sur le passé : champs `testPasse` et `comparatif` de `donnees/indicateurs.json` (stratégie actuelle, version lente 55 jours, RSI(2), cœur + satellite et « acheter et garder », sur la même année, total et par famille, frais compris). Signale qu'un résultat choisi après coup (par exemple « seulement les familles qui ont gagné ») est flatté.
   - Une proposition n'est adoptée que si le propriétaire la valide. Elle est alors rejouée sur les vrais prix avant d'être codée dans `web/agent-content.js` (fonction `A_STRATS`).
 
 # Méthode
