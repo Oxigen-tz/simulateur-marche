@@ -1,7 +1,7 @@
 {
  "capitalDepart": 100,
  "depart": "2026-11-28",
- "cash": 99.96481378058606,
+ "cash": 99.95730907347252,
  "pic": 100.06130234333851,
  "positions": [
   {
@@ -14,7 +14,7 @@
    "stopInitial": 1.10848,
    "frais": 0.0125,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1796047853241
+   "verif": 1796085494499
   },
   {
    "sym": "GC=F",
@@ -26,7 +26,7 @@
    "stopInitial": 3743.64,
    "frais": 0.008001375948094674,
    "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
-   "verif": 1796047853241
+   "verif": 1796085494499
   },
   {
    "sym": "NG=F",
@@ -38,7 +38,7 @@
    "stopInitial": 3.0165,
    "frais": 0.006679298834808897,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.",
-   "verif": 1796047853241
+   "verif": 1796085494499
   },
   {
    "sym": "ZC=F",
@@ -50,7 +50,19 @@
    "stopInitial": 439.28,
    "frais": 0.008005544631037564,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.",
-   "verif": 1796047853241
+   "verif": 1796085494499
+  },
+  {
+   "sym": "DOGE-USD",
+   "sens": -1,
+   "qty": 84.74149857212097,
+   "entree": 0.05904,
+   "dateEntree": "2026-12-01T00:38:07.000Z",
+   "stop": 0.0611471,
+   "stopInitial": 0.0611471,
+   "frais": 0.007504707113547035,
+   "raison": "Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment.",
+   "verif": 1796085494499
   }
  ],
  "attente": [],
@@ -90,6 +102,16 @@
    "t": "2026-11-30T03:27:07.636Z",
    "type": "entrée",
    "msg": "Maïs : ACHAT de 0,02161 à 463, stop 439,28 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital."
+  },
+  {
+   "t": "2026-12-01T00:38:13.962Z",
+   "type": "trader",
+   "msg": "Décision du 2026-12-01 : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées)."
+  },
+  {
+   "t": "2026-12-01T00:38:13.962Z",
+   "type": "entrée",
+   "msg": "Dogecoin : VENTE à découvert de 84,74 à 0,05904, stop 0,06115 (risque +1 % du capital). Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment."
   }
  ],
  "courbe": [
@@ -104,29 +126,37 @@
   [
    "2026-11-30",
    100.00137890199558
+  ],
+  [
+   "2026-12-01",
+   100.05525680684691
   ]
  ],
- "maj": "2026-11-30T14:10:52.893Z",
+ "maj": "2026-12-01T00:38:13.962Z",
  "cours": {
   "GC=F": {
-   "prix": 3651.6,
-   "heure": "2026-11-30T14:00:50.000Z"
+   "prix": 3636.1,
+   "heure": "2026-12-01T00:28:01.000Z"
   },
   "EURUSD=X": {
-   "prix": 1.0896,
-   "heure": "2026-11-30T14:10:01.000Z"
+   "prix": 1.089,
+   "heure": "2026-12-01T00:38:00.000Z"
   },
   "NG=F": {
-   "prix": 3.374,
-   "heure": "2026-11-30T14:00:49.000Z"
+   "prix": 3.403,
+   "heure": "2026-12-01T00:27:32.000Z"
   },
   "ZC=F": {
-   "prix": 459.25,
-   "heure": "2026-11-30T13:44:59.000Z"
+   "prix": 456.25,
+   "heure": "2026-11-30T19:19:59.000Z"
+  },
+  "DOGE-USD": {
+   "prix": 0.05904,
+   "heure": "2026-12-01T00:38:07.000Z"
   }
  },
  "dernierResume": {
-  "date": "2026-11-30",
-  "texte": "Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment."
+  "date": "2026-12-01",
+  "texte": "Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées)."
  }
 }

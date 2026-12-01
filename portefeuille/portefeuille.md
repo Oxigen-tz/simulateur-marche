@@ -1,15 +1,16 @@
-# Portefeuille fictif — 100,00 € (+0 %)
-Mis à jour le 2026-11-30 14:10 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 100,06 € (+0,06 %)
+Mis à jour le 2026-12-01 00:38 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
-**Dernière décision du trader (2026-11-30)** : Indicateurs du 29/11 (moins de 3 jours), fiche valide (VIX 23,81 > 20). Trois signaux de cassure du jour sur les matières premières (NG=F, ZC=F, ZS=F), mais la fiche limite la famille à 3 positions et l'ordre de vente en attente sur GC=F (rattrapage) occupe déjà une place. Je retiens donc le gaz naturel et le maïs, et j'écarte le soja, trop proche du maïs (même pari agricole, risque effectif plus faible). Pas d'autre rattrapage : les dates de résultats des actions ne sont pas vérifiables et la liste des rattrapages est volumineuse, donc je reste prudent sur un capital de 100 €. La position EURUSD (environ 25 % du capital, au-delà des 10 % de la fiche) ne peut pas être réduite par un ordre et reste gérée par son stop. Le gap d'ouverture du 30/11 est filtré par le courtier au prix du moment.
+**Dernière décision du trader (2026-12-01)** : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 22,85 | 1,0943 | 1,0896 | 1,1085 | 0,09 € |
-| Or | Vente | 0,002701 | 3 703,2 | 3 651,6 | 3 743,64 | 0,13 € |
-| Gaz naturel | Achat | 2,4363 | 3,427 | 3,374 | 3,0165 | -0,14 € |
-| Maïs | Achat | 0,02161 | 463 | 459,25 | 439,28 | -0,09 € |
+| EUR/USD | Vente | 22,85 | 1,0943 | 1,089 | 1,1085 | 0,11 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 636,1 | 3 743,64 | 0,17 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,403 | 3,0165 | -0,07 € |
+| Maïs | Achat | 0,02161 | 463 | 456,25 | 439,28 | -0,15 € |
+| Dogecoin | Vente | 84,74 | 0,05904 | 0,05904 | 0,06115 | -0,01 € |
 
 ## Ordres en attente (marché fermé)
 Aucun.
@@ -18,6 +19,8 @@ Aucun.
 Aucun pour l'instant.
 
 ## Journal (20 derniers événements)
+- 2026-12-01 00:38 · entrée · Dogecoin : VENTE à découvert de 84,74 à 0,05904, stop 0,06115 (risque +1 % du capital). Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment.
+- 2026-12-01 00:38 · trader · Décision du 2026-12-01 : Indicateurs du 30/11 (moins de 3 jours) utilisables, fiche valide faute d'information contraire (VIX 23,81 > 20). Aucun nouveau signal de cassure : NG=F est déjà en portefeuille, ZS=F reste écarté (famille matières premières pleine avec GC=F, NG=F, ZC=F). Aucun stop à resserrer (stops suiveurs théoriques de GC=F et EUR/USD pas plus serrés que les stops actuels) et aucune sortie prévue. J'ouvre un seul rattrapage, la vente du Dogecoin (alignement baissier, stop à 1,03 ATR), pari distinct des positions existantes. Je ne prends pas le KOSPI (le prix a rebondi, stop à environ 0,5 ATR), ni les devises (même pari dollar fort que l'EUR/USD), ni les actions (dates de résultats non vérifiées).
 - 2026-11-30 03:27 · entrée · Maïs : ACHAT de 0,02161 à 463, stop 439,28 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.
 - 2026-11-30 00:41 · entrée · Gaz naturel : ACHAT de 2,4363 à 3,427, stop 3,0165 (risque +1 % du capital). Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.
 - 2026-11-30 00:41 · entrée · Or : VENTE à découvert de 0,002701 à 3 703,2, stop 3 743,64 (risque +1 % du capital). Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.
