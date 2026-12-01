@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Performance du portefeuille</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : bilan — chiffres clés, courbe comparée, tableau des trades, test de la stratégie sur le passé */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#14202b; --muted:#5d6b78; --line:#dde3e9; --soft:#eef2f5;
+  --accent:#1f6fb2; --up:#13844f; --down:#c4362f; --bench1:#a86a00; --bench2:#8a4fc8;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e141a; --panel:#151d25; --ink:#e3e9ef; --muted:#93a1ae; --line:#26323d; --soft:#1b252f;
+  --accent:#5aa9e6; --up:#3ccf8e; --down:#ff6b5e; --bench1:#e6a33a; --bench2:#c39af5; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:1.6rem} h2{font-size:1.05rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)} .up{color:var(--up)} .down{color:var(--down)}
+a{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.big{font-family:var(--mono);font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums}
+.small{font-size:.8rem}
+canvas{display:block;width:100%;height:260px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{font-size:.8rem;color:var(--muted);max-width:75ch}
+.empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Portefeuille fictif · vrais prix · aucun ordre réel</div>
+    <h1>Performance du portefeuille</h1>
+    <div class="small muted"><a href="./">← Simulateur</a> · <a href="trades.html">Trades en cours</a> · <a href="portefeuille.html">Journal complet</a> · <span id="maj"></span></div>
+  </header>
+
+  <section class="panel kpis" aria-label="Chiffres clés">
+    <div><div class="eyebrow">Valeur</div><div class="big" id="kVal">…</div><div class="small mono" id="kVar"></div></div>
+    <div><div class="eyebrow">Acheter et garder le S&amp;P 500</div><div class="big" id="kSP">…</div><div class="small muted">même période, même mise</div></div>
+    <div><div class="eyebrow">Acheter et garder l'or</div><div class="big" id="kOr">…</div><div class="small muted">même période, même mise</div></div>
+    <div><div class="eyebrow">Trades clôturés</div><div class="big" id="kTr">…</div><div class="small muted" id="kWin"></div></div>
+    <div><div class="eyebrow">Gain moyen / perte moyenne</div><div class="big" id="kAvg" style="font-size:1.15rem">…</div><div class="small muted">par trade clôturé</div></div>
+    <div><div class="eyebrow">Pire chute</div><div class="big down" id="kDD">…</div><div class="small muted">depuis le plus haut</div></div>
+    <div><div class="eyebrow">Frais et financement</div><div class="big" id="kFees">…</div><div class="small muted" id="kFeesSub"></div></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hCourbe">
+    <h2 id="hCourbe">Évolution depuis le départ</h2>
+    <canvas id="chart" aria-label="Courbe du portefeuille comparée au S&P 500 et à l'or"></canvas>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Portefeuille</span><span><i style="background:var(--bench1)"></i>S&amp;P 500 acheté et gardé</span><span><i style="background:var(--bench2)"></i>Or acheté et gardé</span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hHist">
+    <h2 id="hHist">Trades clôturés</h2>
+    <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Marché</th><th>Sens</th><th>Entrée</th><th>Sortie</th><th class="num">Misé</th><th class="num">Résultat</th><th>Motif</th></tr></thead><tbody id="hist"></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="hTest">
+    <h2 id="hTest">La stratégie actuelle, rejouée sur le passé</h2>
+    <p class="note" id="testNote"></p>
+    <div class="table-wrap"><table><thead><tr><th>Famille</th><th class="num">Marchés</th><th class="num">Stratégie (moyenne)</th><th class="num">Acheter et garder</th><th class="num">Trades</th><th class="num">Gagnants</th><th>Meilleurs</th></tr></thead><tbody id="test"></tbody></table></div>
+  </section>
+
+  <p class="note">Valeurs du portefeuille relevées par le courtier fictif (une par jour, la dernière de la journée). Les comparaisons « acheter et garder » utilisent les clôtures Yahoo Finance depuis le jour de départ. Les montants sont comptés en € sans conversion de devise (simplification). Argent fictif. Ceci n'est pas un conseil financier.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const eur=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct=v=>v==null?'–':(v>=0?'+':'')+(v*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:2})+' %';
+const cls=v=>v>0?'up':v<0?'down':'';
+const set=(id,t,c)=>{$(id).textContent=t;if(c!=null)$(id).className=$(id).className.replace(/ ?(up|down)\b/g,'')+(c?' '+c:'')};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let P,M,T,serie=[];
+function bh(sym){const rows=M&&M[sym]&&M[sym].rows;if(!rows)return null;const k=rows.findIndex(r=>r[0]>=P.depart);if(k<0)return null;const base=rows[k][4];return{fin:rows[rows.length-1][4]/base-1,serie:rows.slice(k).map(r=>[r[0],r[4]/base-1])}}
+function draw(){
+  const cv=$('chart'),g=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(!serie.length)return;
+  const dates=[...new Set(serie.flatMap(s=>s.pts.map(p=>p[0])))].sort();const L=8,R=56,T0=10,B=24,pw=W-L-R,ph=H-T0-B;
+  const x=d=>L+(dates.length<2?pw:dates.indexOf(d)/(dates.length-1)*pw);
+  let lo=Math.min(0,...serie.flatMap(s=>s.pts.map(p=>p[1]))),hi=Math.max(0,...serie.flatMap(s=>s.pts.map(p=>p[1])));const pad=(hi-lo)*.1||.005;lo-=pad;hi+=pad;
+  const y=v=>T0+(hi-v)/(hi-lo)*ph;
+  g.font='11px '+css('--mono');g.fillStyle=css('--muted');g.strokeStyle=css('--line');g.textBaseline='middle';
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=Math.round(y(v))+.5;g.beginPath();g.moveTo(L,yy);g.lineTo(L+pw,yy);g.stroke();g.fillText(pct(v),L+pw+6,yy)}
+  g.strokeStyle=css('--muted');g.setLineDash([3,3]);g.beginPath();g.moveTo(L,y(0));g.lineTo(L+pw,y(0));g.stroke();g.setLineDash([]);
+  for(const s of serie){g.strokeStyle=css(s.col);g.lineWidth=s.w;g.beginPath();s.pts.forEach((p,i)=>i?g.lineTo(x(p[0]),y(p[1])):g.moveTo(x(p[0]),y(p[1])));g.stroke();
+    if(s.pts.length===1){g.fillStyle=css(s.col);g.beginPath();g.arc(x(s.pts[0][0]),y(s.pts[0][1]),3,0,7);g.fill()}}
+  g.fillStyle=css('--muted');g.textAlign='center';g.textBaseline='alphabetic';const n=Math.min(dates.length,Math.max(2,Math.floor(pw/90)));
+  for(let k=0;k<n;k++){const d=dates[Math.round(k*(dates.length-1)/Math.max(1,n-1))];g.fillText(d.slice(5).split('-').reverse().join('/'),Math.min(Math.max(x(d),L+20),L+pw-20),H-6)}
+}
+async function init(){
+  const get=async u=>{try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});return r.ok?r.json():null}catch(e){return null}};
+  [P,M,T]=await Promise.all([get('portefeuille.json'),get('market-data.json'),get('test-passe.json')]);
+  if(!P){set('kVal','indisponible');return}
+  const prix=p=>(P.cours[p.sym]||{}).prix??p.entree;
+  const V=P.cash+P.positions.reduce((s,p)=>s+p.sens*p.qty*(prix(p)-p.entree),0),varT=V/P.capitalDepart-1;
+  set('kVal',eur(V));set('kVar',pct(varT)+' depuis le '+P.depart.split('-').reverse().join('/'),cls(varT));
+  $('maj').textContent='mis à jour le '+new Date(P.maj).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const sp=bh('^GSPC'),or=bh('GC=F');set('kSP',sp?pct(sp.fin):'–',sp?cls(sp.fin):'');set('kOr',or?pct(or.fin):'–',or?cls(or.fin):'');
+  const H=P.historique,w=H.filter(h=>h.resultat>0),l=H.filter(h=>h.resultat<=0),mise=h=>h.qty*h.entree;
+  set('kTr',String(H.length));$('kWin').textContent=H.length?Math.round(w.length/H.length*100)+' % gagnants':'aucun pour l’instant';
+  const avg=a=>a.length?a.reduce((s,h)=>s+h.resultat/mise(h),0)/a.length:null;$('kAvg').textContent=pct(avg(w))+' / '+pct(avg(l));
+  let pic=-Infinity,dd=0;for(const [,v] of P.courbe){pic=Math.max(pic,v);dd=Math.min(dd,v/pic-1)}set('kDD',pct(dd));
+  const frais=H.reduce((s,h)=>s+(h.frais||0),0)+P.positions.reduce((s,p)=>s+p.frais,0),fin=H.reduce((s,h)=>s+(h.financement||0),0)+P.positions.reduce((s,p)=>s+(p.financement||0),0);
+  set('kFees',eur(frais+fin));$('kFeesSub').textContent=`frais d’ordres ${eur(frais)} · financement de nuit ${eur(fin)}`;
+  serie=[{col:'--bench1',w:1.4,pts:sp?sp.serie:[]},{col:'--bench2',w:1.4,pts:or?or.serie:[]},{col:'--accent',w:2.2,pts:P.courbe.map(([d,v])=>[d,v/P.capitalDepart-1])}];draw();
+  const tb=$('hist');tb.replaceChildren();
+  if(!H.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='Aucun trade clôturé pour l’instant.';tr.append(td);tb.append(tr)}
+  for(const h of H.slice().reverse()){const tr=document.createElement('tr');
+    [[h.nom,''],[h.sens>0?'Achat':'Vente',h.sens>0?'up':'down'],[h.dateEntree.slice(0,10),''],[h.dateSortie.slice(0,10),''],[eur(mise(h)),'num'],[(h.resultat>=0?'+':'')+eur(h.resultat)+' ('+pct(h.resultat/mise(h))+')','num '+cls(h.resultat)],[h.motif,'muted']]
+      .forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;td.className=c;tr.append(td)});tb.append(tr)}
+  if(T){$('testNote').textContent=T.note+' Stratégie : '+T.strategie.replace('★ ','')+'. Sur l’ensemble : '+pct(T.total.resultatMoyen)+' en moyenne par marché, contre '+pct(T.total.acheterGarderMoyen)+' pour « acheter et garder », sur '+T.total.trades+' trades ('+Math.round((T.total.tauxGagnants||0)*100)+' % gagnants).';
+    const noms={indice:'Indices',matiere:'Matières premières',devise:'Devises',crypto:'Cryptos',action:'Actions'};const tt=$('test');tt.replaceChildren();
+    for(const [k,f] of Object.entries(T.parFamille)){const tr=document.createElement('tr');
+      [[noms[k]||k,''],[f.marches,'num'],[pct(f.resultatMoyen),'num '+cls(f.resultatMoyen)],[pct(f.acheterGarderMoyen),'num '+cls(f.acheterGarderMoyen)],[f.trades,'num'],[f.tauxGagnants==null?'–':Math.round(f.tauxGagnants*100)+' %','num'],[f.meilleurs.map(([n,r])=>n+' '+pct(r)).join(' · '),'muted']]
+        .forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;td.className=c;tr.append(td)});tt.append(tr)}}
+}
+init();window.addEventListener('resize',draw);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw)}catch(e){}
+</script>
+</body>
+</html>

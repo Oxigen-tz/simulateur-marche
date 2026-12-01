@@ -10,6 +10,11 @@ Simulateur de trading en **argent fictif** sur les vrais prix (Yahoo Finance) de
   - `trading-analyste-marche` l'applique au marché du jour (`analyses/`) ;
   - `trading-trader` décide des ordres (`portefeuille/ordres.json`), que le courtier exécute.
 
-Aucun ordre réel n'est passé, aucun effet de levier.
+- **Pages** : [simulateur](https://oxigen-tz.github.io/simulateur-marche/), [trades en cours](https://oxigen-tz.github.io/simulateur-marche/trades.html), [performance](https://oxigen-tz.github.io/simulateur-marche/performance.html).
+- **Déclenchement** : cron-job.org lance le courtier toutes les 5 minutes (GitHub en secours toutes les 30 min). Notifications téléphone via l'application ntfy (abonnement : `simulateur-marche-7d191b19f2`).
+- **Garde-fou** : le stratège ne change jamais seul la stratégie ; il écrit une proposition (`strategie/proposition-*.md`) que le propriétaire valide.
+- **Comptes rendus** : chaque dimanche dans `comptes-rendus/`.
+
+Aucun ordre réel n'est passé, aucun effet de levier. Frais d'ordres et financement de nuit (0,02 %/jour) simulés.
 
 **Ceci n'est pas un conseil financier. Le trading comporte un risque de perte en capital.**

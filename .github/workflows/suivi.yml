@@ -1,8 +1,10 @@
 name: Courtier fictif, données et page
 
+# Déclencheur principal : cron-job.org appelle « workflow_dispatch » toutes les 5 minutes.
+# Le « schedule » GitHub ne sert plus que de secours (toutes les 30 min), au cas où cron-job.org s'arrêterait.
 on:
   schedule:
-    - cron: '3-59/5 * * * *'   # toutes les 5 min, décalé des heures pleines (moins chargées chez GitHub, qui retarde ou saute des passages)
+    - cron: '17,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,18 +25,24 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      NTFY_TOPIC: simulateur-marche-7d191b19f2   # notifications téléphone (application ntfy, abonnement à ce nom)
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Courtier fictif (ordres du trader, stops, valorisation aux vrais prix)
+      - name: Courtier fictif (ordres du trader, stops, financement, valorisation aux vrais prix)
         run: node portefeuille/courtier.js portefeuille/ordres.json
       - name: Prix, indicateurs pour les agents et site
         run: node scripts/suivi.js
       - name: Page du portefeuille
         run: cp portefeuille/portefeuille.html portefeuille/portefeuille.json portefeuille/portefeuille.md site/
+      - id: decide
+        name: Enregistrer ou non (seulement les vrais changements)
+        run: node scripts/a-enregistrer.js
       - name: Enregistrer l'état du portefeuille et les indicateurs
+        if: steps.decide.outputs.commit == 'true'
         run: |
           git config user.name "courtier-fictif[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,8 +52,11 @@ jobs:
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
           echo "Push impossible après 3 essais"; exit 1
       - uses: actions/configure-pages@v5
+        if: steps.decide.outputs.deploy == 'true'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.decide.outputs.deploy == 'true'
         with:
           path: site
       - id: deploy
+        if: steps.decide.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4

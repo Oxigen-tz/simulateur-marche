@@ -72,7 +72,7 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
     <div>
       <div class="eyebrow">Portefeuille fictif · vrais prix · aucun ordre réel</div>
       <h1>Trades en cours</h1>
-      <div class="small muted"><a href="./">← Simulateur</a> · <a href="portefeuille.html">Journal complet</a></div>
+      <div class="small muted"><a href="./">← Simulateur</a> · <a href="performance.html">Performance</a> · <a href="portefeuille.html">Journal complet</a></div>
     </div>
     <span class="status"><span class="dot" id="dot"></span><span id="statusTxt">Chargement…</span></span>
   </header>
@@ -198,7 +198,7 @@ function renderMarkets(){
 }
 
 function render(){
-  const pos=P.positions.map(p=>{const a=prixActuel(p.sym),pr=a.prix??p.entree,mise=p.qty*p.entree,pl=p.sens*p.qty*(pr-p.entree)-p.frais;
+  const pos=P.positions.map(p=>{const a=prixActuel(p.sym),pr=a.prix??p.entree,mise=p.qty*p.entree,pl=p.sens*p.qty*(pr-p.entree)-p.frais-(p.financement||0);
     const distStop=Math.abs(pr-p.stop)/pr,distInit=Math.abs(p.entree-p.stopInitial)/p.entree;return{...p,pr,mise,pl,plPct:pl/mise,direct:a.direct,src:a.src,heure:a.heure,distStop,distInit}});
   const pnl=pos.reduce((s,p)=>s+p.pl,0),mise=pos.reduce((s,p)=>s+p.mise,0);
   const V=P.cash+pos.reduce((s,p)=>s+p.sens*p.qty*(p.pr-p.entree),0),varT=V/P.capitalDepart-1;

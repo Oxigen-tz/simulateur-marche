@@ -71,6 +71,8 @@ function indicateurs(sym, s, prix, heure) {
     signalEntreeDuJour: signalLong ? 'achat' : signalShort ? 'vente' : null,
     theorique: sim.pos ? { sens: sim.pos > 0 ? 'achat' : 'vente', dateEntree: s.d[sim.entry.i], prixEntree: r6(sim.entry.p), stopSuiveur: r6(sim.stop), distanceStopEnATR: r6(Math.abs(c - sim.stop) / a[i]), sortiePrevue: sim.pending === 0 } : null,
     alternativeRSI2: alt.pos ? (alt.pos > 0 ? 'achat en cours' : 'vente en cours') : (alt.pending === 1 ? 'signal achat' : alt.pending === -1 ? 'signal vente' : 'aucun'),
+    // Ce qu'aurait donné la stratégie actuelle sur la période (100 € engagés à chaque trade, frais compris), face à « acheter et garder »
+    testPasse: { debut: s.d[sim.start], fin: s.d[i], resultat: r6(sim.eq[sim.eq.length - 1] / 100 - 1), acheterGarder: r6(sim.bh[sim.bh.length - 1] / 100 - 1), trades: sim.trades.length, gagnants: sim.trades.filter(t => t.pnl > 0).length, pireChute: r6(sim.maxDD) },
     maj: new Date().toISOString(),
   };
 }
@@ -113,6 +115,18 @@ function indicateurs(sym, s, prix, heure) {
       m.resultatsDans5Jours = futurs.length ? futurs[0] * 1000 - Date.now() < 5 * 864e5 : false;
     }
   } catch (e) { console.error('Contexte / résultats indisponibles :', e.message) }
+
+  // Test de la stratégie actuelle sur le passé, résumé par famille (page Performance et garde-fou du stratège)
+  const fam = {};
+  for (const m of Object.values(out.marches)) {
+    const t = m.testPasse; if (!t) continue;
+    const f = fam[m.type] = fam[m.type] || { marches: 0, somme: 0, sommeBH: 0, trades: 0, gagnants: 0, meilleurs: [] };
+    f.marches++; f.somme += t.resultat; f.sommeBH += t.acheterGarder; f.trades += t.trades; f.gagnants += t.gagnants; f.meilleurs.push([m.nom, t.resultat]);
+  }
+  const tous = Object.values(fam).reduce((a, f) => ({ marches: a.marches + f.marches, somme: a.somme + f.somme, sommeBH: a.sommeBH + f.sommeBH, trades: a.trades + f.trades, gagnants: a.gagnants + f.gagnants }), { marches: 0, somme: 0, sommeBH: 0, trades: 0, gagnants: 0 });
+  const resume = f => ({ marches: f.marches, resultatMoyen: r6(f.somme / f.marches), acheterGarderMoyen: r6(f.sommeBH / f.marches), trades: f.trades, tauxGagnants: f.trades ? r6(f.gagnants / f.trades) : null });
+  out.testPasse = { note: 'Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».', strategie: A_STRATS()[0].name, total: resume(tous), parFamille: Object.fromEntries(Object.entries(fam).map(([k, f]) => [k, { ...resume(f), meilleurs: f.meilleurs.sort((a, b) => b[1] - a[1]).slice(0, 3), pires: f.meilleurs.slice(-3).reverse() }])) };
+  fs.writeFileSync(path.join(SITE, 'test-passe.json'), JSON.stringify(out.testPasse));
 
   // Derniers cours de tous les marchés pour la page des trades (repli quand le relais en direct ne répond pas)
   const cours = {};

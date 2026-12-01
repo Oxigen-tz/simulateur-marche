@@ -22,7 +22,10 @@ Tu réponds en français.
 - Le portefeuille fictif part de **100 €** et le propriétaire veut qu'il **trade réellement**, sans effet de levier. Ta stratégie principale doit donc produire des trades régulièrement sur ses actifs cibles (de l'ordre de 1 à 3 par mois sur l'ensemble), sans sacrifier la gestion du risque.
 - Paramètres demandés le 29/11/2026, à garder sauf demande contraire du propriétaire : entrée sur cassure du canal de **20 jours** dans le sens de la tendance, **rattrapage** autorisé d'une tendance déjà en cours (section « Rattrapage » de la fiche actuelle), risque de **1 %** du capital par trade, et **les 96 marchés** de `scripts/univers.js` comme actifs cibles (indices, matières premières, devises, cryptos, actions), avec les règles de priorité, de diversification et de résultats d'entreprise de la fiche actuelle. Ta stratégie doit pouvoir s'appliquer à tous ces marchés.
 - Données : lis `donnees/indicateurs.json` (indicateurs recalculés plusieurs fois par heure sur les vrais prix Yahoo Finance). Depuis le cloud, Yahoo n'est pas accessible directement ; utilise WebSearch pour l'actualité et le contexte.
-- Si tu changes de stratégie principale, mets à jour la fiche complète et signale-le clairement : le code du simulateur (`web/agent-content.js`, fonction `A_STRATS`) et le trader devront suivre.
+- **Garde-fou (demande du propriétaire, 01/12/2026) : tu ne changes jamais seul la stratégie principale.**
+  - Tu peux mettre à jour la fiche `strategie/strategie-du-moment.md` (date, régime de marché, contexte, risques), en gardant **les mêmes règles chiffrées**.
+  - Si tu penses qu'une autre stratégie principale serait meilleure, écris-la dans `strategie/proposition-AAAA-MM-JJ.md`, avec la même structure que la fiche et des règles exprimables avec les seuls prix journaliers. Justifie-la face aux résultats de la stratégie actuelle rejouée sur le passé : champ `testPasse` de `donnees/indicateurs.json`, total et par famille, frais compris, comparés à « acheter et garder ».
+  - Une proposition n'est adoptée que si le propriétaire la valide. Elle est alors rejouée sur les vrais prix avant d'être codée dans `web/agent-content.js` (fonction `A_STRATS`).
 
 # Méthode
 
