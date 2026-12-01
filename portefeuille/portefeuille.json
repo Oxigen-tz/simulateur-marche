@@ -14,7 +14,7 @@
    "stopInitial": 1.10848,
    "frais": 0.005000000000000001,
    "raison": "Rattrapage de la vente théorique du 17/09 : alignement baissier, stop suiveur à 2,14 ATR, sortiePrevue faux.",
-   "verif": 1796149239497,
+   "verif": 1796151667764,
    "financement": 0.003971488622863932,
    "dernierFinancement": "2026-12-01"
   },
@@ -28,7 +28,7 @@
    "stopInitial": 3743.64,
    "frais": 0.008001375948094674,
    "raison": "Rattrapage de la vente théorique du 17/11 : alignement baissier, stop suiveur à 0,69 ATR, sortiePrevue faux.",
-   "verif": 1796149239497,
+   "verif": 1796151667765,
    "financement": 0.0019590752787150144,
    "dernierFinancement": "2026-12-01"
   },
@@ -42,7 +42,7 @@
    "stopInitial": 3.0165,
    "frais": 0.006679298834808897,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (3,469), SMA50 > SMA200, prix > SMA200 ; stop initial 2,5 ATR20 sous 3,491.",
-   "verif": 1796149239497,
+   "verif": 1796151667765,
    "financement": 0.0017278081170289134,
    "dernierFinancement": "2026-12-01"
   },
@@ -56,7 +56,7 @@
    "stopInitial": 439.28,
    "frais": 0.008005544631037564,
    "raison": "Cassure du jour au-dessus du plus haut 20 j (455,5), alignement haussier ; stop initial 2,5 ATR20 sous 463. Taille plafonnée à 10 % du capital.",
-   "verif": 1796149239497,
+   "verif": 1796151667765,
    "financement": 0.0019927408611815967,
    "dernierFinancement": "2026-12-01"
   },
@@ -70,7 +70,7 @@
    "stopInitial": 0.0611471,
    "frais": 0.007504707113547035,
    "raison": "Rattrapage de la vente théorique du 06/11 : alignement baissier, sortiePrevue faux, stop suiveur à environ 1,0 ATR du prix du moment.",
-   "verif": 1796149239497
+   "verif": 1796151667765
   }
  ],
  "attente": [],
@@ -161,30 +161,30 @@
   ],
   [
    "2026-12-01",
-   100.5189726156811
+   100.42300939337039
   ]
  ],
- "maj": "2026-12-01T18:20:39.097Z",
+ "maj": "2026-12-01T19:01:07.152Z",
  "cours": {
   "GC=F": {
-   "prix": 3626.4,
-   "heure": "2026-12-01T18:10:33.000Z"
+   "prix": 3635.3,
+   "heure": "2026-12-01T18:50:54.000Z"
   },
   "EURUSD=X": {
    "prix": 1.0866,
-   "heure": "2026-12-01T18:20:00.000Z"
+   "heure": "2026-12-01T19:01:01.000Z"
   },
   "NG=F": {
-   "prix": 3.514,
-   "heure": "2026-12-01T18:10:36.000Z"
+   "prix": 3.499,
+   "heure": "2026-12-01T18:50:59.000Z"
   },
   "ZC=F": {
-   "prix": 461.5,
-   "heure": "2026-12-01T18:10:34.000Z"
+   "prix": 461,
+   "heure": "2026-12-01T18:51:00.000Z"
   },
   "DOGE-USD": {
-   "prix": 0.05892,
-   "heure": "2026-12-01T18:20:25.000Z"
+   "prix": 0.05921,
+   "heure": "2026-12-01T19:00:35.000Z"
   }
  },
  "dernierResume": {

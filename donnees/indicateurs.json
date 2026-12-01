@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-01T18:20:39.557Z",
+ "genere": "2026-12-01T19:01:07.847Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "nbMarches": 96,
  "marches": {
@@ -9,8 +9,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 7344.73,
-   "prixDuMoment": 7398.81,
-   "heurePrix": "2026-12-01T18:20:38.000Z",
+   "prixDuMoment": 7406.54,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -57,7 +57,7 @@
     "gagnants": 3,
     "pireChute": -0.0830321
    },
-   "maj": "2026-12-01T18:20:39.890Z"
+   "maj": "2026-12-01T19:01:09.310Z"
   },
   "^NDX": {
    "nom": "Nasdaq-100",
@@ -65,8 +65,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 27065.4,
-   "prixDuMoment": 27431,
-   "heurePrix": "2026-12-01T18:20:38.000Z",
+   "prixDuMoment": 27472,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -113,7 +113,7 @@
     "gagnants": 3,
     "pireChute": -0.0957993
    },
-   "maj": "2026-12-01T18:20:39.894Z"
+   "maj": "2026-12-01T19:01:09.313Z"
   },
   "^IXIC": {
    "nom": "Nasdaq",
@@ -121,8 +121,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 24479.2,
-   "prixDuMoment": 24745,
-   "heurePrix": "2026-12-01T18:20:36.000Z",
+   "prixDuMoment": 24780.5,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -169,7 +169,7 @@
     "gagnants": 4,
     "pireChute": -0.128163
    },
-   "maj": "2026-12-01T18:20:39.896Z"
+   "maj": "2026-12-01T19:01:09.315Z"
   },
   "^DJI": {
    "nom": "Dow Jones",
@@ -177,8 +177,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 50823.7,
-   "prixDuMoment": 50987.2,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 51027.6,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -225,7 +225,7 @@
     "gagnants": 2,
     "pireChute": -0.0704829
    },
-   "maj": "2026-12-01T17:55:32.914Z"
+   "maj": "2026-12-01T19:01:09.316Z"
   },
   "^RUT": {
    "nom": "Russell 2000",
@@ -233,8 +233,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 2751.26,
-   "prixDuMoment": 2775.96,
-   "heurePrix": "2026-12-01T17:40:30.000Z",
+   "prixDuMoment": 2773.16,
+   "heurePrix": "2026-12-01T18:46:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -281,7 +281,7 @@
     "gagnants": 2,
     "pireChute": -0.15111
    },
-   "maj": "2026-12-01T17:55:32.916Z"
+   "maj": "2026-12-01T19:01:09.317Z"
   },
   "^FCHI": {
    "nom": "CAC 40",
@@ -337,7 +337,7 @@
     "gagnants": 0,
     "pireChute": -0.190579
    },
-   "maj": "2026-12-01T18:20:39.898Z"
+   "maj": "2026-12-01T19:01:09.319Z"
   },
   "^GDAXI": {
    "nom": "DAX",
@@ -393,7 +393,7 @@
     "gagnants": 3,
     "pireChute": -0.168629
    },
-   "maj": "2026-12-01T18:20:39.901Z"
+   "maj": "2026-12-01T19:01:09.322Z"
   },
   "^STOXX50E": {
    "nom": "Euro Stoxx 50",
@@ -449,7 +449,7 @@
     "gagnants": 2,
     "pireChute": -0.20441
    },
-   "maj": "2026-12-01T18:20:39.904Z"
+   "maj": "2026-12-01T19:01:09.324Z"
   },
   "^FTSE": {
    "nom": "FTSE 100",
@@ -505,7 +505,7 @@
     "gagnants": 1,
     "pireChute": -0.102884
    },
-   "maj": "2026-12-01T17:55:32.929Z"
+   "maj": "2026-12-01T19:01:09.325Z"
   },
   "^IBEX": {
    "nom": "IBEX 35",
@@ -561,7 +561,7 @@
     "gagnants": 2,
     "pireChute": -0.141718
    },
-   "maj": "2026-12-01T17:55:32.930Z"
+   "maj": "2026-12-01T19:01:09.325Z"
   },
   "FTSEMIB.MI": {
    "nom": "FTSE MIB",
@@ -617,7 +617,7 @@
     "gagnants": 2,
     "pireChute": -0.0900044
    },
-   "maj": "2026-12-01T17:55:32.932Z"
+   "maj": "2026-12-01T19:01:09.326Z"
   },
   "^AEX": {
    "nom": "AEX",
@@ -673,7 +673,7 @@
     "gagnants": 1,
     "pireChute": -0.066724
    },
-   "maj": "2026-12-01T17:55:32.933Z"
+   "maj": "2026-12-01T19:01:09.327Z"
   },
   "^SSMI": {
    "nom": "SMI",
@@ -729,7 +729,7 @@
     "gagnants": 4,
     "pireChute": -0.0466693
    },
-   "maj": "2026-12-01T17:55:32.933Z"
+   "maj": "2026-12-01T19:01:09.327Z"
   },
   "^N225": {
    "nom": "Nikkei 225",
@@ -785,7 +785,7 @@
     "gagnants": 2,
     "pireChute": -0.0976603
    },
-   "maj": "2026-12-01T17:55:32.934Z"
+   "maj": "2026-12-01T19:01:09.328Z"
   },
   "^HSI": {
    "nom": "Hang Seng",
@@ -848,7 +848,7 @@
     "gagnants": 3,
     "pireChute": -0.07826
    },
-   "maj": "2026-12-01T17:55:32.935Z"
+   "maj": "2026-12-01T19:01:09.329Z"
   },
   "000001.SS": {
    "nom": "Shanghai",
@@ -904,7 +904,7 @@
     "gagnants": 3,
     "pireChute": -0.0730864
    },
-   "maj": "2026-12-01T17:55:32.936Z"
+   "maj": "2026-12-01T19:01:09.329Z"
   },
   "^KS11": {
    "nom": "KOSPI",
@@ -967,7 +967,7 @@
     "gagnants": 3,
     "pireChute": -0.254282
    },
-   "maj": "2026-12-01T17:55:32.938Z"
+   "maj": "2026-12-01T19:01:09.330Z"
   },
   "^AXJO": {
    "nom": "ASX 200",
@@ -1023,7 +1023,7 @@
     "gagnants": 1,
     "pireChute": -0.101465
    },
-   "maj": "2026-12-01T17:55:32.939Z"
+   "maj": "2026-12-01T19:01:09.330Z"
   },
   "^BSESN": {
    "nom": "Sensex",
@@ -1079,7 +1079,7 @@
     "gagnants": 1,
     "pireChute": -0.123143
    },
-   "maj": "2026-12-01T17:55:32.940Z"
+   "maj": "2026-12-01T19:01:09.331Z"
   },
   "^BVSP": {
    "nom": "Bovespa",
@@ -1087,8 +1087,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 178348,
-   "prixDuMoment": 175652,
-   "heurePrix": "2026-12-01T17:40:01.000Z",
+   "prixDuMoment": 175246,
+   "heurePrix": "2026-12-01T18:46:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1135,7 +1135,7 @@
     "gagnants": 3,
     "pireChute": -0.0897018
    },
-   "maj": "2026-12-01T17:55:32.941Z"
+   "maj": "2026-12-01T19:01:09.331Z"
   },
   "^GSPTSE": {
    "nom": "TSX",
@@ -1143,8 +1143,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-11-30",
    "cloture": 34950.8,
-   "prixDuMoment": 35079.3,
-   "heurePrix": "2026-12-01T17:55:16.000Z",
+   "prixDuMoment": 35032.6,
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1191,7 +1191,7 @@
     "gagnants": 3,
     "pireChute": -0.0438646
    },
-   "maj": "2026-12-01T17:55:32.942Z"
+   "maj": "2026-12-01T19:01:09.332Z"
   },
   "GC=F": {
    "nom": "Or",
@@ -1199,8 +1199,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 3665.8,
-   "prixDuMoment": 3626.4,
-   "heurePrix": "2026-12-01T18:10:33.000Z",
+   "prixDuMoment": 3635.4,
+   "heurePrix": "2026-12-01T18:51:04.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1254,7 +1254,7 @@
     "gagnants": 7,
     "pireChute": -0.15147
    },
-   "maj": "2026-12-01T18:20:39.906Z"
+   "maj": "2026-12-01T19:01:09.333Z"
   },
   "SI=F": {
    "nom": "Argent",
@@ -1262,8 +1262,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 42.918,
-   "prixDuMoment": 43.295,
-   "heurePrix": "2026-12-01T17:45:24.000Z",
+   "prixDuMoment": 43.475,
+   "heurePrix": "2026-12-01T18:51:00.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1317,7 +1317,7 @@
     "gagnants": 3,
     "pireChute": -0.235072
    },
-   "maj": "2026-12-01T17:55:32.945Z"
+   "maj": "2026-12-01T19:01:09.333Z"
   },
   "PL=F": {
    "nom": "Platine",
@@ -1325,8 +1325,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 1300.1,
-   "prixDuMoment": 1290.4,
-   "heurePrix": "2026-12-01T17:45:32.000Z",
+   "prixDuMoment": 1295.4,
+   "heurePrix": "2026-12-01T18:50:13.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1373,7 +1373,7 @@
     "gagnants": 1,
     "pireChute": -0.181562
    },
-   "maj": "2026-12-01T17:55:32.945Z"
+   "maj": "2026-12-01T19:01:09.334Z"
   },
   "HG=F": {
    "nom": "Cuivre",
@@ -1381,8 +1381,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 5.462,
-   "prixDuMoment": 5.585,
-   "heurePrix": "2026-12-01T17:45:27.000Z",
+   "prixDuMoment": 5.587,
+   "heurePrix": "2026-12-01T18:51:00.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1429,7 +1429,7 @@
     "gagnants": 2,
     "pireChute": -0.149178
    },
-   "maj": "2026-12-01T17:55:32.946Z"
+   "maj": "2026-12-01T19:01:09.335Z"
   },
   "CL=F": {
    "nom": "Pétrole WTI",
@@ -1437,8 +1437,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 82.4,
-   "prixDuMoment": 86.09,
-   "heurePrix": "2026-12-01T18:10:36.000Z",
+   "prixDuMoment": 86.23,
+   "heurePrix": "2026-12-01T18:51:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1485,7 +1485,7 @@
     "gagnants": 3,
     "pireChute": -0.166606
    },
-   "maj": "2026-12-01T18:20:39.908Z"
+   "maj": "2026-12-01T19:01:09.336Z"
   },
   "BZ=F": {
    "nom": "Pétrole Brent",
@@ -1493,8 +1493,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 95.66,
-   "prixDuMoment": 91.83,
-   "heurePrix": "2026-12-01T17:45:14.000Z",
+   "prixDuMoment": 91.9,
+   "heurePrix": "2026-12-01T18:50:55.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1541,7 +1541,7 @@
     "gagnants": 1,
     "pireChute": -0.139587
    },
-   "maj": "2026-12-01T17:55:32.950Z"
+   "maj": "2026-12-01T19:01:09.337Z"
   },
   "NG=F": {
    "nom": "Gaz naturel",
@@ -1549,8 +1549,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 3.383,
-   "prixDuMoment": 3.539,
-   "heurePrix": "2026-12-01T17:45:30.000Z",
+   "prixDuMoment": 3.499,
+   "heurePrix": "2026-12-01T18:50:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1604,7 +1604,7 @@
     "gagnants": 1,
     "pireChute": -0.212014
    },
-   "maj": "2026-12-01T17:55:32.951Z"
+   "maj": "2026-12-01T19:01:09.338Z"
   },
   "ZC=F": {
    "nom": "Maïs",
@@ -1612,8 +1612,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 440.5,
-   "prixDuMoment": 461.5,
-   "heurePrix": "2026-12-01T17:45:28.000Z",
+   "prixDuMoment": 461,
+   "heurePrix": "2026-12-01T18:51:00.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1660,7 +1660,7 @@
     "gagnants": 0,
     "pireChute": -0.177128
    },
-   "maj": "2026-12-01T17:55:32.952Z"
+   "maj": "2026-12-01T19:01:09.338Z"
   },
   "ZW=F": {
    "nom": "Blé",
@@ -1668,8 +1668,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 560.5,
-   "prixDuMoment": 594.25,
-   "heurePrix": "2026-12-01T17:45:22.000Z",
+   "prixDuMoment": 593.75,
+   "heurePrix": "2026-12-01T18:51:03.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1716,7 +1716,7 @@
     "gagnants": 1,
     "pireChute": -0.15737
    },
-   "maj": "2026-12-01T17:55:32.953Z"
+   "maj": "2026-12-01T19:01:09.339Z"
   },
   "ZS=F": {
    "nom": "Soja",
@@ -1724,8 +1724,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 1261,
-   "prixDuMoment": 1273.25,
-   "heurePrix": "2026-12-01T17:45:30.000Z",
+   "prixDuMoment": 1274,
+   "heurePrix": "2026-12-01T18:51:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1779,7 +1779,7 @@
     "gagnants": 3,
     "pireChute": -0.0690291
    },
-   "maj": "2026-12-01T17:55:32.954Z"
+   "maj": "2026-12-01T19:01:09.339Z"
   },
   "KC=F": {
    "nom": "Café",
@@ -1787,8 +1787,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 272.7,
-   "prixDuMoment": 263.25,
-   "heurePrix": "2026-12-01T17:35:13.000Z",
+   "prixDuMoment": 263.8,
+   "heurePrix": "2026-12-01T18:29:55.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1842,7 +1842,7 @@
     "gagnants": 0,
     "pireChute": -0.242272
    },
-   "maj": "2026-12-01T17:55:32.955Z"
+   "maj": "2026-12-01T19:01:09.340Z"
   },
   "SB=F": {
    "nom": "Sucre",
@@ -1850,8 +1850,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 18.68,
-   "prixDuMoment": 18.34,
-   "heurePrix": "2026-12-01T17:35:29.000Z",
+   "prixDuMoment": 18.27,
+   "heurePrix": "2026-12-01T17:59:59.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1898,7 +1898,7 @@
     "gagnants": 1,
     "pireChute": -0.138309
    },
-   "maj": "2026-12-01T17:55:32.956Z"
+   "maj": "2026-12-01T19:01:09.340Z"
   },
   "CC=F": {
    "nom": "Cacao",
@@ -1906,8 +1906,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-11-30",
    "cloture": 5074,
-   "prixDuMoment": 5240,
-   "heurePrix": "2026-12-01T17:35:21.000Z",
+   "prixDuMoment": 5242,
+   "heurePrix": "2026-12-01T18:29:55.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -1954,7 +1954,7 @@
     "gagnants": 1,
     "pireChute": -0.287369
    },
-   "maj": "2026-12-01T17:55:32.957Z"
+   "maj": "2026-12-01T19:01:09.341Z"
   },
   "EURUSD=X": {
    "nom": "EUR/USD",
@@ -1963,7 +1963,7 @@
    "derniereSeance": "2026-11-30",
    "cloture": 1.09333,
    "prixDuMoment": 1.0866,
-   "heurePrix": "2026-12-01T18:20:00.000Z",
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2017,7 +2017,7 @@
     "gagnants": 2,
     "pireChute": -0.042866
    },
-   "maj": "2026-12-01T18:20:39.909Z"
+   "maj": "2026-12-01T19:01:09.342Z"
   },
   "GBPUSD=X": {
    "nom": "GBP/USD",
@@ -2025,8 +2025,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 1.30965,
-   "prixDuMoment": 1.3014,
-   "heurePrix": "2026-12-01T17:55:04.000Z",
+   "prixDuMoment": 1.3017,
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2080,7 +2080,7 @@
     "gagnants": 0,
     "pireChute": -0.0185314
    },
-   "maj": "2026-12-01T17:55:32.959Z"
+   "maj": "2026-12-01T19:01:09.343Z"
   },
   "USDJPY=X": {
    "nom": "USD/JPY",
@@ -2088,8 +2088,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 159.561,
-   "prixDuMoment": 160.572,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 160.818,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2136,7 +2136,7 @@
     "gagnants": 2,
     "pireChute": -0.0324846
    },
-   "maj": "2026-12-01T17:55:32.959Z"
+   "maj": "2026-12-01T19:01:09.343Z"
   },
   "AUDUSD=X": {
    "nom": "AUD/USD",
@@ -2144,8 +2144,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 0.66477,
-   "prixDuMoment": 0.6633,
-   "heurePrix": "2026-12-01T17:54:04.000Z",
+   "prixDuMoment": 0.6632,
+   "heurePrix": "2026-12-01T19:00:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2199,7 +2199,7 @@
     "gagnants": 3,
     "pireChute": -0.034963
    },
-   "maj": "2026-12-01T17:55:32.960Z"
+   "maj": "2026-12-01T19:01:09.344Z"
   },
   "USDCAD=X": {
    "nom": "USD/CAD",
@@ -2207,8 +2207,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 1.42525,
-   "prixDuMoment": 1.4274,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 1.4275,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2255,7 +2255,7 @@
     "gagnants": 1,
     "pireChute": -0.0231283
    },
-   "maj": "2026-12-01T17:55:32.960Z"
+   "maj": "2026-12-01T19:01:09.344Z"
   },
   "USDCHF=X": {
    "nom": "USD/CHF",
@@ -2263,8 +2263,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 0.83657,
-   "prixDuMoment": 0.847,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 0.8466,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2318,7 +2318,7 @@
     "gagnants": 0,
     "pireChute": -0.0583038
    },
-   "maj": "2026-12-01T17:55:32.961Z"
+   "maj": "2026-12-01T19:01:09.345Z"
   },
   "NZDUSD=X": {
    "nom": "NZD/USD",
@@ -2326,8 +2326,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 0.546218,
-   "prixDuMoment": 0.5427,
-   "heurePrix": "2026-12-01T17:54:04.000Z",
+   "prixDuMoment": 0.5424,
+   "heurePrix": "2026-12-01T19:00:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2381,7 +2381,7 @@
     "gagnants": 0,
     "pireChute": -0.00631598
    },
-   "maj": "2026-12-01T17:55:32.962Z"
+   "maj": "2026-12-01T19:01:09.345Z"
   },
   "EURGBP=X": {
    "nom": "EUR/GBP",
@@ -2389,8 +2389,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 0.83479,
-   "prixDuMoment": 0.8343,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 0.8345,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2444,7 +2444,7 @@
     "gagnants": 1,
     "pireChute": -0.010865
    },
-   "maj": "2026-12-01T17:55:32.962Z"
+   "maj": "2026-12-01T19:01:09.345Z"
   },
   "EURJPY=X": {
    "nom": "EUR/JPY",
@@ -2452,8 +2452,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-11-30",
    "cloture": 174.452,
-   "prixDuMoment": 174.366,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 174.706,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2500,7 +2500,7 @@
     "gagnants": 1,
     "pireChute": -0.0214422
    },
-   "maj": "2026-12-01T17:55:32.963Z"
+   "maj": "2026-12-01T19:01:09.346Z"
   },
   "EURCHF=X": {
    "nom": "EUR/CHF",
@@ -2509,7 +2509,7 @@
    "derniereSeance": "2026-11-30",
    "cloture": 0.9146,
    "prixDuMoment": 0.9197,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "heurePrix": "2026-12-01T19:01:08.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -2556,7 +2556,7 @@
     "gagnants": 1,
     "pireChute": -0.0261157
    },
-   "maj": "2026-12-01T17:55:32.963Z"
+   "maj": "2026-12-01T19:01:09.346Z"
   },
   "BTC-USD": {
    "nom": "Bitcoin",
@@ -2564,8 +2564,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 59535.7,
-   "prixDuMoment": 60380.9,
-   "heurePrix": "2026-12-01T18:20:34.000Z",
+   "prixDuMoment": 60736.4,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2612,7 +2612,7 @@
     "gagnants": 2,
     "pireChute": -0.134811
    },
-   "maj": "2026-12-01T18:20:39.912Z"
+   "maj": "2026-12-01T19:01:09.347Z"
   },
   "ETH-USD": {
    "nom": "Ethereum",
@@ -2620,8 +2620,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 1663.07,
-   "prixDuMoment": 1678.42,
-   "heurePrix": "2026-12-01T18:20:37.000Z",
+   "prixDuMoment": 1689.19,
+   "heurePrix": "2026-12-01T19:01:03.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2668,7 +2668,7 @@
     "gagnants": 3,
     "pireChute": -0.311029
    },
-   "maj": "2026-12-01T18:20:39.913Z"
+   "maj": "2026-12-01T19:01:09.348Z"
   },
   "SOL-USD": {
    "nom": "Solana",
@@ -2676,8 +2676,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 72.4694,
-   "prixDuMoment": 73.21,
-   "heurePrix": "2026-12-01T17:55:27.000Z",
+   "prixDuMoment": 73.69,
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2724,7 +2724,7 @@
     "gagnants": 3,
     "pireChute": -0.248469
    },
-   "maj": "2026-12-01T17:55:32.968Z"
+   "maj": "2026-12-01T19:01:09.349Z"
   },
   "XRP-USD": {
    "nom": "XRP",
@@ -2732,8 +2732,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 0.94211,
-   "prixDuMoment": 0.9541,
-   "heurePrix": "2026-12-01T17:55:20.000Z",
+   "prixDuMoment": 0.9571,
+   "heurePrix": "2026-12-01T19:01:02.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2780,7 +2780,7 @@
     "gagnants": 3,
     "pireChute": -0.223568
    },
-   "maj": "2026-12-01T17:55:32.969Z"
+   "maj": "2026-12-01T19:01:09.349Z"
   },
   "BNB-USD": {
    "nom": "BNB",
@@ -2788,8 +2788,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 554.003,
-   "prixDuMoment": 561.7,
-   "heurePrix": "2026-12-01T17:55:19.000Z",
+   "prixDuMoment": 563.51,
+   "heurePrix": "2026-12-01T19:00:51.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2836,7 +2836,7 @@
     "gagnants": 3,
     "pireChute": -0.247765
    },
-   "maj": "2026-12-01T17:55:32.970Z"
+   "maj": "2026-12-01T19:01:09.350Z"
   },
   "ADA-USD": {
    "nom": "Cardano",
@@ -2844,8 +2844,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 0.147253,
-   "prixDuMoment": 0.15056,
-   "heurePrix": "2026-12-01T17:55:20.000Z",
+   "prixDuMoment": 0.15122,
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2892,7 +2892,7 @@
     "gagnants": 3,
     "pireChute": -0.385899
    },
-   "maj": "2026-12-01T17:55:32.971Z"
+   "maj": "2026-12-01T19:01:09.350Z"
   },
   "DOGE-USD": {
    "nom": "Dogecoin",
@@ -2900,8 +2900,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-11-30",
    "cloture": 0.059267,
-   "prixDuMoment": 0.05909,
-   "heurePrix": "2026-12-01T17:55:25.000Z",
+   "prixDuMoment": 0.05921,
+   "heurePrix": "2026-12-01T19:00:35.000Z",
    "dernieresClotures": [
     [
      "2026-11-26",
@@ -2955,7 +2955,7 @@
     "gagnants": 5,
     "pireChute": -0.190021
    },
-   "maj": "2026-12-01T17:55:32.972Z"
+   "maj": "2026-12-01T19:01:09.351Z"
   },
   "AAPL": {
    "nom": "Apple",
@@ -2963,8 +2963,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 354,
-   "prixDuMoment": 350.41,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 350.635,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3018,7 +3018,7 @@
     "gagnants": 1,
     "pireChute": -0.145298
    },
-   "maj": "2026-12-01T17:55:32.972Z",
+   "maj": "2026-12-01T19:01:09.351Z",
    "prochainsResultats": "2027-01-28",
    "resultatsDans5Jours": false
   },
@@ -3028,8 +3028,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 487.2,
-   "prixDuMoment": 473.96,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 475.79,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3076,7 +3076,7 @@
     "gagnants": 2,
     "pireChute": -0.15685
    },
-   "maj": "2026-12-01T17:55:32.973Z",
+   "maj": "2026-12-01T19:01:09.352Z",
    "prochainsResultats": "2027-01-27",
    "resultatsDans5Jours": false
   },
@@ -3086,8 +3086,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 152.55,
-   "prixDuMoment": 157.35,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 156.34,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3134,7 +3134,7 @@
     "gagnants": 1,
     "pireChute": -0.295839
    },
-   "maj": "2026-12-01T17:55:32.974Z",
+   "maj": "2026-12-01T19:01:09.352Z",
    "prochainsResultats": "2027-02-24",
    "resultatsDans5Jours": false
   },
@@ -3144,8 +3144,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 258.74,
-   "prixDuMoment": 261.71,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 260.122,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3192,7 +3192,7 @@
     "gagnants": 0,
     "pireChute": -0.355233
    },
-   "maj": "2026-12-01T17:55:32.974Z",
+   "maj": "2026-12-01T19:01:09.352Z",
    "prochainsResultats": "2027-02-04",
    "resultatsDans5Jours": false
   },
@@ -3202,8 +3202,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 295.16,
-   "prixDuMoment": 300.14,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 300.4,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3257,7 +3257,7 @@
     "gagnants": 1,
     "pireChute": -0.185098
    },
-   "maj": "2026-12-01T17:55:32.975Z",
+   "maj": "2026-12-01T19:01:09.353Z",
    "prochainsResultats": "2027-02-03",
    "resultatsDans5Jours": false
   },
@@ -3267,8 +3267,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 633.47,
-   "prixDuMoment": 650.73,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 651.895,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3315,7 +3315,7 @@
     "gagnants": 1,
     "pireChute": -0.239747
    },
-   "maj": "2026-12-01T17:55:32.975Z",
+   "maj": "2026-12-01T19:01:09.353Z",
    "prochainsResultats": "2027-01-27",
    "resultatsDans5Jours": false
   },
@@ -3325,8 +3325,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 413.73,
-   "prixDuMoment": 422.71,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 422.46,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3373,7 +3373,7 @@
     "gagnants": 0,
     "pireChute": -0.253069
    },
-   "maj": "2026-12-01T17:55:32.976Z",
+   "maj": "2026-12-01T19:01:09.354Z",
    "prochainsResultats": "2027-01-27",
    "resultatsDans5Jours": false
   },
@@ -3383,8 +3383,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 324.3,
-   "prixDuMoment": 345.265,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 345.39,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3431,7 +3431,7 @@
     "gagnants": 1,
     "pireChute": -0.314567
    },
-   "maj": "2026-12-01T17:55:32.977Z",
+   "maj": "2026-12-01T19:01:09.354Z",
    "prochainsResultats": "2026-12-09",
    "resultatsDans5Jours": false
   },
@@ -3441,8 +3441,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 427.78,
-   "prixDuMoment": 461.88,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 461.52,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3489,7 +3489,7 @@
     "gagnants": 3,
     "pireChute": -0.308948
    },
-   "maj": "2026-12-01T17:55:32.977Z",
+   "maj": "2026-12-01T19:01:09.354Z",
    "prochainsResultats": "2027-02-02",
    "resultatsDans5Jours": false
   },
@@ -3499,8 +3499,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 61.58,
-   "prixDuMoment": 61.09,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 61.08,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3554,7 +3554,7 @@
     "gagnants": 2,
     "pireChute": -0.201841
    },
-   "maj": "2026-12-01T17:55:32.978Z",
+   "maj": "2026-12-01T19:01:09.355Z",
    "prochainsResultats": "2027-01-19",
    "resultatsDans5Jours": false
   },
@@ -3564,8 +3564,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 110.44,
-   "prixDuMoment": 110.075,
-   "heurePrix": "2026-12-01T17:55:29.000Z",
+   "prixDuMoment": 109.557,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3619,7 +3619,7 @@
     "gagnants": 2,
     "pireChute": -0.214838
    },
-   "maj": "2026-12-01T17:55:32.979Z",
+   "maj": "2026-12-01T19:01:09.355Z",
    "prochainsResultats": "2026-12-14",
    "resultatsDans5Jours": false
   },
@@ -3629,8 +3629,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 322.31,
-   "prixDuMoment": 325.25,
-   "heurePrix": "2026-12-01T17:55:29.000Z",
+   "prixDuMoment": 325.84,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3677,7 +3677,7 @@
     "gagnants": 1,
     "pireChute": -0.0904713
    },
-   "maj": "2026-12-01T17:55:32.979Z",
+   "maj": "2026-12-01T19:01:09.356Z",
    "prochainsResultats": "2027-01-14",
    "resultatsDans5Jours": false
   },
@@ -3687,8 +3687,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 48.64,
-   "prixDuMoment": 48.89,
-   "heurePrix": "2026-12-01T17:55:29.000Z",
+   "prixDuMoment": 48.92,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3742,7 +3742,7 @@
     "gagnants": 1,
     "pireChute": -0.0811896
    },
-   "maj": "2026-12-01T17:55:32.980Z",
+   "maj": "2026-12-01T19:01:09.356Z",
    "prochainsResultats": "2027-01-15",
    "resultatsDans5Jours": false
   },
@@ -3752,8 +3752,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 428.75,
-   "prixDuMoment": 424.82,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 426.775,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3800,7 +3800,7 @@
     "gagnants": 3,
     "pireChute": -0.177654
    },
-   "maj": "2026-12-01T17:55:32.980Z",
+   "maj": "2026-12-01T19:01:09.357Z",
    "prochainsResultats": "2027-01-26",
    "resultatsDans5Jours": false
   },
@@ -3810,8 +3810,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 663.77,
-   "prixDuMoment": 663.01,
-   "heurePrix": "2026-12-01T17:55:16.000Z",
+   "prixDuMoment": 664.13,
+   "heurePrix": "2026-12-01T19:00:50.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3858,7 +3858,7 @@
     "gagnants": 1,
     "pireChute": -0.207249
    },
-   "maj": "2026-12-01T17:55:32.981Z",
+   "maj": "2026-12-01T19:01:09.357Z",
    "prochainsResultats": "2027-01-28",
    "resultatsDans5Jours": false
   },
@@ -3868,8 +3868,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 355.13,
-   "prixDuMoment": 350.06,
-   "heurePrix": "2026-12-01T17:55:27.000Z",
+   "prixDuMoment": 349.805,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3916,7 +3916,7 @@
     "gagnants": 1,
     "pireChute": -0.150125
    },
-   "maj": "2026-12-01T17:55:32.982Z",
+   "maj": "2026-12-01T19:01:09.357Z",
    "prochainsResultats": "2027-01-12",
    "resultatsDans5Jours": false
   },
@@ -3926,8 +3926,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 1394.32,
-   "prixDuMoment": 1403.68,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 1396.42,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -3974,7 +3974,7 @@
     "gagnants": 2,
     "pireChute": -0.209648
    },
-   "maj": "2026-12-01T17:55:32.982Z",
+   "maj": "2026-12-01T19:01:09.358Z",
    "prochainsResultats": "2027-02-03",
    "resultatsDans5Jours": false
   },
@@ -3984,8 +3984,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 270.96,
-   "prixDuMoment": 268.66,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 268.52,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4032,7 +4032,7 @@
     "gagnants": 2,
     "pireChute": -0.145621
    },
-   "maj": "2026-12-01T17:55:32.983Z",
+   "maj": "2026-12-01T19:01:09.358Z",
    "prochainsResultats": "2027-01-26",
    "resultatsDans5Jours": false
   },
@@ -4042,8 +4042,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 161.5,
-   "prixDuMoment": 162.535,
-   "heurePrix": "2026-12-01T17:55:17.000Z",
+   "prixDuMoment": 162.315,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4090,7 +4090,7 @@
     "gagnants": 4,
     "pireChute": -0.0899615
    },
-   "maj": "2026-12-01T17:55:32.983Z",
+   "maj": "2026-12-01T19:01:09.359Z",
    "prochainsResultats": "2027-01-29",
    "resultatsDans5Jours": false
   },
@@ -4100,8 +4100,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 130.03,
-   "prixDuMoment": 126.96,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 126.948,
+   "heurePrix": "2026-12-01T19:01:08.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4148,7 +4148,7 @@
     "gagnants": 1,
     "pireChute": -0.175087
    },
-   "maj": "2026-12-01T17:55:32.984Z",
+   "maj": "2026-12-01T19:01:09.359Z",
    "prochainsResultats": "2027-02-18",
    "resultatsDans5Jours": false
   },
@@ -4158,8 +4158,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 1079.73,
-   "prixDuMoment": 1072.5,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 1072.21,
+   "heurePrix": "2026-12-01T19:01:06.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4206,7 +4206,7 @@
     "gagnants": 1,
     "pireChute": -0.0767557
    },
-   "maj": "2026-12-01T17:55:32.984Z",
+   "maj": "2026-12-01T19:01:09.359Z",
    "prochainsResultats": "2026-12-10",
    "resultatsDans5Jours": false
   },
@@ -4216,8 +4216,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 172.96,
-   "prixDuMoment": 171.08,
-   "heurePrix": "2026-12-01T17:55:27.000Z",
+   "prixDuMoment": 171.29,
+   "heurePrix": "2026-12-01T19:01:05.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4271,7 +4271,7 @@
     "gagnants": 0,
     "pireChute": -0.127316
    },
-   "maj": "2026-12-01T17:55:32.985Z",
+   "maj": "2026-12-01T19:01:09.360Z",
    "prochainsResultats": "2027-01-22",
    "resultatsDans5Jours": false
   },
@@ -4281,8 +4281,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 95.94,
-   "prixDuMoment": 94.455,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 94.085,
+   "heurePrix": "2026-12-01T19:01:07.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4329,7 +4329,7 @@
     "gagnants": 3,
     "pireChute": -0.187941
    },
-   "maj": "2026-12-01T17:55:32.986Z",
+   "maj": "2026-12-01T19:01:09.360Z",
    "prochainsResultats": "2027-02-09",
    "resultatsDans5Jours": false
   },
@@ -4339,8 +4339,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 142.19,
-   "prixDuMoment": 140.82,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 140.63,
+   "heurePrix": "2026-12-01T19:01:04.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4387,7 +4387,7 @@
     "gagnants": 2,
     "pireChute": -0.0887759
    },
-   "maj": "2026-12-01T17:55:32.986Z",
+   "maj": "2026-12-01T19:01:09.360Z",
    "prochainsResultats": "2027-02-02",
    "resultatsDans5Jours": false
   },
@@ -4397,8 +4397,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 355.29,
-   "prixDuMoment": 357.94,
-   "heurePrix": "2026-12-01T17:55:24.000Z",
+   "prixDuMoment": 358.565,
+   "heurePrix": "2026-12-01T19:00:58.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -4445,7 +4445,7 @@
     "gagnants": 2,
     "pireChute": -0.123258
    },
-   "maj": "2026-12-01T17:55:32.987Z",
+   "maj": "2026-12-01T19:01:09.361Z",
    "prochainsResultats": "2027-02-23",
    "resultatsDans5Jours": false
   },
@@ -4503,7 +4503,7 @@
     "gagnants": 1,
     "pireChute": -0.217596
    },
-   "maj": "2026-12-01T17:55:32.987Z",
+   "maj": "2026-12-01T19:01:09.361Z",
    "prochainsResultats": "2027-01-26",
    "resultatsDans5Jours": false
   },
@@ -4561,7 +4561,7 @@
     "gagnants": 2,
     "pireChute": -0.226197
    },
-   "maj": "2026-12-01T17:55:32.988Z",
+   "maj": "2026-12-01T19:01:09.362Z",
    "prochainsResultats": "2027-02-10",
    "resultatsDans5Jours": false
   },
@@ -4619,7 +4619,7 @@
     "gagnants": 1,
     "pireChute": -0.127634
    },
-   "maj": "2026-12-01T17:55:32.988Z",
+   "maj": "2026-12-01T19:01:09.362Z",
    "prochainsResultats": "2027-02-18",
    "resultatsDans5Jours": false
   },
@@ -4684,7 +4684,7 @@
     "gagnants": 0,
     "pireChute": -0.15852
    },
-   "maj": "2026-12-01T17:55:32.989Z",
+   "maj": "2026-12-01T19:01:09.362Z",
    "prochainsResultats": "2027-02-11",
    "resultatsDans5Jours": false
   },
@@ -4742,7 +4742,7 @@
     "gagnants": 0,
     "pireChute": -0.211658
    },
-   "maj": "2026-12-01T17:55:32.990Z",
+   "maj": "2026-12-01T19:01:09.363Z",
    "prochainsResultats": "2027-01-28",
    "resultatsDans5Jours": false
   },
@@ -4800,7 +4800,7 @@
     "gagnants": 2,
     "pireChute": -0.12717
    },
-   "maj": "2026-12-01T17:55:32.990Z",
+   "maj": "2026-12-01T19:01:09.363Z",
    "prochainsResultats": "2027-02-02",
    "resultatsDans5Jours": false
   },
@@ -4865,7 +4865,7 @@
     "gagnants": 3,
     "pireChute": -0.136245
    },
-   "maj": "2026-12-01T17:55:32.991Z",
+   "maj": "2026-12-01T19:01:09.363Z",
    "prochainsResultats": "2027-02-18",
    "resultatsDans5Jours": false
   },
@@ -4930,7 +4930,7 @@
     "gagnants": 2,
     "pireChute": -0.134352
    },
-   "maj": "2026-12-01T17:55:32.991Z",
+   "maj": "2026-12-01T19:01:09.367Z",
    "prochainsResultats": "2027-02-12",
    "resultatsDans5Jours": false
   },
@@ -4988,7 +4988,7 @@
     "gagnants": 1,
     "pireChute": -0.107508
    },
-   "maj": "2026-12-01T17:55:32.992Z",
+   "maj": "2026-12-01T19:01:09.367Z",
    "prochainsResultats": "2027-02-09",
    "resultatsDans5Jours": false
   },
@@ -5046,7 +5046,7 @@
     "gagnants": 2,
     "pireChute": -0.231333
    },
-   "maj": "2026-12-01T17:55:32.993Z",
+   "maj": "2026-12-01T19:01:09.368Z",
    "prochainsResultats": "2027-01-28",
    "resultatsDans5Jours": false
   },
@@ -5104,7 +5104,7 @@
     "gagnants": 1,
     "pireChute": -0.276067
    },
-   "maj": "2026-12-01T17:55:32.993Z",
+   "maj": "2026-12-01T19:01:09.368Z",
    "prochainsResultats": "2027-02-11",
    "resultatsDans5Jours": false
   },
@@ -5162,7 +5162,7 @@
     "gagnants": 3,
     "pireChute": -0.0732423
    },
-   "maj": "2026-12-01T17:55:32.994Z",
+   "maj": "2026-12-01T19:01:09.369Z",
    "prochainsResultats": "2027-02-24",
    "resultatsDans5Jours": false
   },
@@ -5220,7 +5220,7 @@
     "gagnants": 2,
     "pireChute": -0.288218
    },
-   "maj": "2026-12-01T17:55:32.995Z",
+   "maj": "2026-12-01T19:01:09.369Z",
    "prochainsResultats": "2027-01-27",
    "resultatsDans5Jours": false
   },
@@ -5278,7 +5278,7 @@
     "gagnants": 1,
     "pireChute": -0.143438
    },
-   "maj": "2026-12-01T17:55:32.995Z",
+   "maj": "2026-12-01T19:01:09.369Z",
    "prochainsResultats": "2027-02-18",
    "resultatsDans5Jours": false
   },
@@ -5336,7 +5336,7 @@
     "gagnants": 3,
     "pireChute": -0.173585
    },
-   "maj": "2026-12-01T17:55:32.996Z",
+   "maj": "2026-12-01T19:01:09.370Z",
    "prochainsResultats": "2027-02-03",
    "resultatsDans5Jours": false
   },
@@ -5347,7 +5347,7 @@
    "derniereSeance": "2026-11-30",
    "cloture": 3691.5,
    "prixDuMoment": 3738,
-   "heurePrix": "2026-12-01T17:15:00.000Z",
+   "heurePrix": "2026-12-01T18:33:28.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -5394,7 +5394,7 @@
     "gagnants": 3,
     "pireChute": -0.144966
    },
-   "maj": "2026-12-01T17:55:32.996Z",
+   "maj": "2026-12-01T19:01:09.370Z",
    "prochainsResultats": "2027-02-04",
    "resultatsDans5Jours": false
   },
@@ -5405,7 +5405,7 @@
    "derniereSeance": "2026-11-30",
    "cloture": 13854,
    "prixDuMoment": 14106,
-   "heurePrix": "2026-12-01T17:15:00.000Z",
+   "heurePrix": "2026-12-01T18:09:44.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -5452,7 +5452,7 @@
     "gagnants": 0,
     "pireChute": -0.10252
    },
-   "maj": "2026-12-01T17:55:32.997Z",
+   "maj": "2026-12-01T19:01:09.370Z",
    "prochainsResultats": "2027-02-09",
    "resultatsDans5Jours": false
   },
@@ -5510,7 +5510,7 @@
     "gagnants": 2,
     "pireChute": -0.198586
    },
-   "maj": "2026-12-01T17:55:32.997Z",
+   "maj": "2026-12-01T19:01:09.371Z",
    "prochainsResultats": "2027-02-23",
    "resultatsDans5Jours": false
   },
@@ -5520,8 +5520,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 365.37,
-   "prixDuMoment": 378.18,
-   "heurePrix": "2026-12-01T17:55:31.000Z",
+   "prixDuMoment": 378.65,
+   "heurePrix": "2026-12-01T19:01:01.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -5568,7 +5568,7 @@
     "gagnants": 2,
     "pireChute": -0.309521
    },
-   "maj": "2026-12-01T17:55:32.998Z",
+   "maj": "2026-12-01T19:01:09.371Z",
    "prochainsResultats": "2027-01-14",
    "resultatsDans5Jours": false
   },
@@ -5578,8 +5578,8 @@
    "frais": 0.1,
    "derniereSeance": "2026-11-30",
    "cloture": 41.14,
-   "prixDuMoment": 41.15,
-   "heurePrix": "2026-12-01T17:55:30.000Z",
+   "prixDuMoment": 40.965,
+   "heurePrix": "2026-12-01T19:00:54.000Z",
    "dernieresClotures": [
     [
      "2026-11-23",
@@ -5633,7 +5633,7 @@
     "gagnants": 1,
     "pireChute": -0.198435
    },
-   "maj": "2026-12-01T17:55:32.999Z",
+   "maj": "2026-12-01T19:01:09.371Z",
    "prochainsResultats": "2027-02-03",
    "resultatsDans5Jours": false
   }
@@ -5641,23 +5641,23 @@
  "contexte": {
   "vix": {
    "nom": "VIX (indice de la peur)",
-   "valeur": 19.55,
-   "variationJour": -0.109595,
-   "heure": "2026-12-01T18:05:31.000Z"
+   "valeur": 19.45,
+   "variationJour": -0.114299,
+   "heure": "2026-12-01T18:46:01.000Z"
   },
   "taux10ansUS": {
    "nom": "Taux US à 10 ans (%)",
-   "valeur": 5.052,
-   "variationJour": 0.0262036,
-   "heure": "2026-12-01T18:05:35.000Z"
+   "valeur": 5.054,
+   "variationJour": 0.0266098,
+   "heure": "2026-12-01T18:46:05.000Z"
   },
   "dollarIndex": {
    "nom": "Indice dollar (DXY)",
-   "valeur": 104.674,
-   "variationJour": 0.00273981,
-   "heure": "2026-12-01T18:10:36.000Z"
+   "valeur": 104.681,
+   "variationJour": 0.00280683,
+   "heure": "2026-12-01T18:51:07.000Z"
   },
-  "maj": "2026-12-01T18:20:40.351Z"
+  "maj": "2026-12-01T19:01:10.128Z"
  },
  "testPasse": {
   "note": "Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».",
@@ -5848,7 +5848,7 @@
   }
  },
  "comparatif": {
-  "genere": "2026-12-01T17:55:33.717Z",
+  "genere": "2026-12-01T19:01:10.210Z",
   "periode": "environ 1 an (250 dernières séances terminées)",
   "note": "100 € engagés sur chaque marché pour chaque stratégie, frais compris, sans financement de nuit. Résultat moyen par marché. Les chiffres passés ne garantissent rien pour la suite.",
   "strategies": [
