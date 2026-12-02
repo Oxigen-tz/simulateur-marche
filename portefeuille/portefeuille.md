@@ -1,16 +1,16 @@
-# Portefeuille fictif — 100,55 € (+0,55 %)
-Mis à jour le 2026-12-02 06:20 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
+# Portefeuille fictif — 100,57 € (+0,57 %)
+Mis à jour le 2026-12-02 06:25 UTC · départ 2026-11-28 avec 100,00 € fictifs · prix réels Yahoo Finance · aucun ordre réel.
 
 **Dernière décision du trader (2026-12-01)** : Ajustement demandé par le propriétaire : la vente EUR/USD, ouverte à 25 € avant le passage à 96 marchés, est ramenée au plafond actuel de 10 € par position. La partie retirée (15 €) est clôturée au prix du moment ; le reste garde son stop à 1,10848.
 
 ## Positions ouvertes
 | Actif | Sens | Quantité | Entrée | Prix actuel | Stop | Résultat latent |
 |---|---|---|---|---|---|---|
-| EUR/USD | Vente | 9,1383 | 1,0943 | 1,0864 | 1,1085 | 0,06 € |
-| Or | Vente | 0,002701 | 3 703,2 | 3 624,8 | 3 743,64 | 0,20 € |
-| Gaz naturel | Achat | 2,4363 | 3,427 | 3,526 | 3,0165 | 0,23 € |
+| EUR/USD | Vente | 9,1383 | 1,0943 | 1,0865 | 1,1085 | 0,06 € |
+| Or | Vente | 0,002701 | 3 703,2 | 3 621,4 | 3 743,64 | 0,21 € |
+| Gaz naturel | Achat | 2,4363 | 3,427 | 3,529 | 3,0165 | 0,24 € |
 | Maïs | Achat | 0,02161 | 463 | 463,75 | 439,28 | 0,00 € |
-| Dogecoin | Vente | 84,74 | 0,05904 | 0,05945 | 0,06115 | -0,04 € |
+| Dogecoin | Vente | 84,74 | 0,05904 | 0,05939 | 0,06115 | -0,04 € |
 
 ## Ordres en attente (marché fermé)
 Aucun.
