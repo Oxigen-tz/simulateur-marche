@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-02T10:50:39.907Z",
+ "genere": "2026-12-02T10:55:30.775Z",
  "note": "Indicateurs sur séances terminées (clôture). Donchian = fenêtre des N séances précédentes, sans le jour. ATR de Wilder. distanceCassureEnATR = écart entre la clôture et la cassure du canal 20 jours dans le sens de la tendance (en ATR). Calculés par scripts/suivi.js à partir de Yahoo Finance.",
  "nbMarches": 96,
  "marches": {
@@ -57,7 +57,7 @@
     "gagnants": 3,
     "pireChute": -0.0830321
    },
-   "maj": "2026-12-02T10:50:40.232Z"
+   "maj": "2026-12-02T10:55:31.082Z"
   },
   "^NDX": {
    "nom": "Nasdaq-100",
@@ -113,7 +113,7 @@
     "gagnants": 3,
     "pireChute": -0.0957993
    },
-   "maj": "2026-12-02T10:50:40.237Z"
+   "maj": "2026-12-02T10:55:31.089Z"
   },
   "^IXIC": {
    "nom": "Nasdaq",
@@ -169,7 +169,7 @@
     "gagnants": 3,
     "pireChute": -0.128163
    },
-   "maj": "2026-12-02T10:50:40.239Z"
+   "maj": "2026-12-02T10:55:31.091Z"
   },
   "^DJI": {
    "nom": "Dow Jones",
@@ -289,8 +289,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-12-01",
    "cloture": 8217.69,
-   "prixDuMoment": 8289.01,
-   "heurePrix": "2026-12-02T10:35:30.000Z",
+   "prixDuMoment": 8290.36,
+   "heurePrix": "2026-12-02T10:40:30.000Z",
    "dernieresClotures": [
     [
      "2026-11-25",
@@ -337,7 +337,7 @@
     "gagnants": 0,
     "pireChute": -0.190579
    },
-   "maj": "2026-12-02T10:50:40.242Z"
+   "maj": "2026-12-02T10:55:31.094Z"
   },
   "^GDAXI": {
    "nom": "DAX",
@@ -345,8 +345,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-12-01",
    "cloture": 25558.8,
-   "prixDuMoment": 25643.5,
-   "heurePrix": "2026-12-02T10:35:38.000Z",
+   "prixDuMoment": 25644.9,
+   "heurePrix": "2026-12-02T10:40:30.000Z",
    "dernieresClotures": [
     [
      "2026-11-25",
@@ -393,7 +393,7 @@
     "gagnants": 3,
     "pireChute": -0.168629
    },
-   "maj": "2026-12-02T10:50:40.245Z"
+   "maj": "2026-12-02T10:55:31.097Z"
   },
   "^STOXX50E": {
    "nom": "Euro Stoxx 50",
@@ -401,8 +401,8 @@
    "frais": 0.05,
    "derniereSeance": "2026-12-01",
    "cloture": 6137.36,
-   "prixDuMoment": 6174.54,
-   "heurePrix": "2026-12-02T10:35:30.000Z",
+   "prixDuMoment": 6175.01,
+   "heurePrix": "2026-12-02T10:40:30.000Z",
    "dernieresClotures": [
     [
      "2026-11-25",
@@ -449,7 +449,7 @@
     "gagnants": 2,
     "pireChute": -0.20441
    },
-   "maj": "2026-12-02T10:50:40.248Z"
+   "maj": "2026-12-02T10:55:31.101Z"
   },
   "^FTSE": {
    "nom": "FTSE 100",
@@ -1192,8 +1192,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-12-01",
    "cloture": 3627.7,
-   "prixDuMoment": 3656.2,
-   "heurePrix": "2026-12-02T10:40:36.000Z",
+   "prixDuMoment": 3655.4,
+   "heurePrix": "2026-12-02T10:45:10.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1247,7 +1247,7 @@
     "gagnants": 7,
     "pireChute": -0.15147
    },
-   "maj": "2026-12-02T10:50:40.250Z"
+   "maj": "2026-12-02T10:55:31.105Z"
   },
   "SI=F": {
    "nom": "Argent",
@@ -1430,8 +1430,8 @@
    "frais": 0.08,
    "derniereSeance": "2026-12-01",
    "cloture": 86.41,
-   "prixDuMoment": 87.57,
-   "heurePrix": "2026-12-02T10:40:36.000Z",
+   "prixDuMoment": 87.68,
+   "heurePrix": "2026-12-02T10:45:30.000Z",
    "dernieresClotures": [
     [
      "2026-11-24",
@@ -1478,7 +1478,7 @@
     "gagnants": 3,
     "pireChute": -0.166606
    },
-   "maj": "2026-12-02T10:50:40.253Z"
+   "maj": "2026-12-02T10:55:31.107Z"
   },
   "BZ=F": {
    "nom": "Pétrole Brent",
@@ -1955,8 +1955,8 @@
    "frais": 0.03,
    "derniereSeance": "2026-12-01",
    "cloture": 1.08829,
-   "prixDuMoment": 1.0861,
-   "heurePrix": "2026-12-02T10:50:30.000Z",
+   "prixDuMoment": 1.086,
+   "heurePrix": "2026-12-02T10:54:30.000Z",
    "dernieresClotures": [
     [
      "2026-11-25",
@@ -2010,7 +2010,7 @@
     "gagnants": 2,
     "pireChute": -0.042866
    },
-   "maj": "2026-12-02T10:50:40.256Z"
+   "maj": "2026-12-02T10:55:31.109Z"
   },
   "GBPUSD=X": {
    "nom": "GBP/USD",
@@ -2557,8 +2557,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-12-01",
    "cloture": 59621.6,
-   "prixDuMoment": 59571.8,
-   "heurePrix": "2026-12-02T10:50:38.000Z",
+   "prixDuMoment": 59558.3,
+   "heurePrix": "2026-12-02T10:55:24.000Z",
    "dernieresClotures": [
     [
      "2026-11-27",
@@ -2605,7 +2605,7 @@
     "gagnants": 2,
     "pireChute": -0.134811
    },
-   "maj": "2026-12-02T10:50:40.259Z"
+   "maj": "2026-12-02T10:55:31.112Z"
   },
   "ETH-USD": {
    "nom": "Ethereum",
@@ -2613,8 +2613,8 @@
    "frais": 0.15,
    "derniereSeance": "2026-12-01",
    "cloture": 1661.65,
-   "prixDuMoment": 1664.47,
-   "heurePrix": "2026-12-02T10:50:36.000Z",
+   "prixDuMoment": 1663.35,
+   "heurePrix": "2026-12-02T10:55:15.000Z",
    "dernieresClotures": [
     [
      "2026-11-27",
@@ -2661,7 +2661,7 @@
     "gagnants": 3,
     "pireChute": -0.311029
    },
-   "maj": "2026-12-02T10:50:40.261Z"
+   "maj": "2026-12-02T10:55:31.114Z"
   },
   "SOL-USD": {
    "nom": "Solana",
@@ -5620,9 +5620,9 @@
  "contexte": {
   "vix": {
    "nom": "VIX (indice de la peur)",
-   "valeur": 19.69,
-   "variationJour": 0.0223377,
-   "heure": "2026-12-02T10:35:31.000Z"
+   "valeur": 19.73,
+   "variationJour": 0.0244155,
+   "heure": "2026-12-02T10:40:16.000Z"
   },
   "taux10ansUS": {
    "nom": "Taux US à 10 ans (%)",
@@ -5632,11 +5632,11 @@
   },
   "dollarIndex": {
    "nom": "Indice dollar (DXY)",
-   "valeur": 104.746,
-   "variationJour": 0.00023874,
-   "heure": "2026-12-02T10:40:38.000Z"
+   "valeur": 104.768,
+   "variationJour": 0.000448797,
+   "heure": "2026-12-02T10:45:29.000Z"
   },
-  "maj": "2026-12-02T10:50:40.553Z"
+  "maj": "2026-12-02T10:55:31.353Z"
  },
  "testPasse": {
   "note": "Stratégie actuelle rejouée sur environ 1 à 2 ans de vrais prix, 100 € engagés à chaque trade, frais compris. Résultat moyen par marché, comparé à « acheter et garder ».",
